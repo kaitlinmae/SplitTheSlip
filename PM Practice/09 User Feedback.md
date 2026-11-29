@@ -52,24 +52,35 @@ Wrap-up questions:
 
 | # | Date | Tester | Phone | Task 1 time (sec) | Finished task 1 (on their own / with a hint / didn't finish) | What they said | Problems seen | Would use it (yes / maybe / no) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | | | | |
+| 1 | Nov 28 | Tester 1 | | | | "I thought taking it from the camera was the only option"; "I couldn't do 2 for Selina and 1 for Keslin" | P1, P2 | |
 | 2 | | | | | | | | |
 | 3 | | | | | | | | |
 | 4 | | | | | | | | |
 | 5 | | | | | | | | |
 
-## Themes
+## Problems found
 
-After 3 or more sessions, group what you heard. A theme needs at least 2 testers.
+Each row is what got in a tester's way, why it happened, and the change it led to.
 
-| Theme | Testers (of 5) | Example quote |
-| --- | --- | --- |
-| | | |
+How feedback becomes a change:
+
+1. **Session log:** write down what the tester did and said.
+2. **Problems found:** name what got in their way and why it happens.
+3. **Actions:** pick the fix, ship it, and log it in the Bug and Feedback Log, Decision Log and Release Notes.
+4. **Retest:** check the fix with the next tester before marking it solved.
+
+A problem seen by 2 or more testers is a pattern; fix those first. Severity: High = wrong money or can't finish, Medium = slows them down or confuses them, Low = cosmetic.
+
+| # | Problem (what got in their way) | Evidence | Why it happens | Impact | Testers (of 5) | Severity | Fix | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P2 | Couldn't split an item with a quantity unevenly (3 tacos: 2 for Selina, 1 for Keslin) | Tester 1: "I couldn't do 2 for Selina and 1 for Keslin so the numbers for that was a bit off." | Shared items always split evenly between the people tapped | Wrong totals get sent to friends | 1 | High | Per-person counts (− / +) on items with a quantity (v1.4.0) | Shipped |
+| P1 | Didn't know a photo already in the library would work | Tester 1: "When I first saw scan I thought taking it from the camera was the only option til I clicked on it." | "Scan" means camera; the button never mentioned the library | People who photographed the receipt earlier may not try the app | 1 | Medium | Renamed to "Add receipt photo" + "Take a photo or choose one from your library" (v1.3.4) | Shipped |
 
 ## Actions
 
 Log problems in the Bug and Feedback Log, choices in the Decision Log, shipped changes in the Release Notes.
 
-| Change | From theme | Logged as | Status |
+| Change | Problem | Logged as | Status |
 | --- | --- | --- | --- |
-| | | | |
+| Renamed "Scan receipt photo" to "Add receipt photo" | P1 | Bug #26, release 1.3.4 | Shipped |
+| Per-person counts (− / +) on items with a quantity | P2 | Bug #27, decision #43, release 1.4.0 | Shipped |
