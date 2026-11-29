@@ -10,7 +10,7 @@ Every issue found through owner testing and the release review, with its root ca
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
-| 28 | Hard to tell who paid in the People step (user feedback) | Payer only had a faint lavender outline and a purple star next to grey stars | Solid purple chip with a "★ Paid" label; outline ☆ on everyone else | Medium | Fixed |
+| 28 | Hard to tell who paid in the People step (user feedback) | Payer only had a faint lavender outline and a purple star next to grey stars | Solid purple chip with a filled ★; outline ☆ on everyone else ("Paid" label dropped in 1.4.2) | Medium | Fixed |
 | 27 | Can't split a multi-quantity item unevenly (3 tacos: 2 for one person, 1 for another), so totals were off | Shared items always split evenly between the people tapped | Items with a quantity get per-person counts (− / +); Send waits until they add up | High | Fixed |
 | 26 | "Scan receipt photo" read as camera-only; tester didn't know the photo library worked (user feedback) | "Scan" means camera to most people | Renamed to "Add receipt photo" + "Take a photo or choose one from your library" | Medium | Fixed |
 | 25 | Same receipt showed $255.29 again on the phone | A garbled "Subtotal" on the phone's photo wasn't recognised, so $122 was added as an item; no way to tell which version the phone had | Labels close to "Subtotal" count; a line equal to the items above it, followed by a slightly larger total, becomes the subtotal; version shown in footer | High | Fixed (awaiting phone retest) |

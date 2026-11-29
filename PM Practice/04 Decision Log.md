@@ -2,12 +2,13 @@
 
 Nov 26, 2026 · Kaitlin Mae Frani
 
-43 product and technical decisions from the Nov 24 requirements session, the Nov 26 build and the Tier 1 feature brief, newest first, with the options weighed and the reason for each. Decision #28 reversed #6, and #29 confirmed it after the owner revisited the original reasoning.
+44 product and technical decisions from the Nov 24 requirements session, the Nov 26 build and the Tier 1 feature brief, newest first, with the options weighed and the reason for each. Decision #28 reversed #6, and #29 confirmed it after the owner revisited the original reasoning.
 
 ## Decisions
 
 | # | Date | Decision | Options considered | Why |
 | --- | --- | --- | --- | --- |
+| 44 | Nov 28 | Mark the payer with a solid chip and filled ★, no word | "★ Paid"; "Paid the bill"; "Got the bill"; "Payer" | "Paid" can read as "settled up" in a bill-splitting app; the star plus the hint and the bar's "Alex paid $X" carry the meaning without a label |
 | 43 | Nov 28 | Per-person counts (− / +) on items with a quantity, with "$X each" shown | "Split into N" separate lines; tap a name again to add shares | Matches how people think ("I had 2"), fewer taps, list stays short; tap-again would be hidden. Counts must add up before Send so no one gets a wrong total |
 | 42 | Nov 28 | Trust line "Free · No sign-up · Nothing to download"; privacy explained in a footer Privacy sheet and a "✓ Double-checked" moment | "Read on your phone, with AI backup"; "Tricky receipts get a second read from AI" | Sell what removes friction (no install, no account). Mentioning AI or "tricky receipts" next to the CTA adds doubt; the old privacy claim was no longer true |
 | 41 | Nov 28 | Claude double-checks automatically when the first on-device pass doesn't add up (replaces #39's ask-first button) | Keep the "Read it with Claude" button | Users don't know what the button means mid-bill; automatic is also faster (1 pass + Claude vs up to 6 passes). Limits and the $5 cap still apply |

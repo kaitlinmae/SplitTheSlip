@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.4.2 | Nov 28 | Payer chip keeps the solid purple and a filled ★ but drops the word "Paid", which could be read as "already paid me back". The bottom bar still says "Alex paid $X" |
 | 1.4.1 | Nov 28 | Clearer payer: the person who paid gets a solid purple chip with a "★ Paid" label; everyone else shows an outline ☆ to tap. Before, the payer only had a faint outline and a slightly darker star |
 | 1.4.0 | Nov 28 | **Split by count.** Items that start with a quantity ("3 Al Pastor Tacos") let you tap a name and use − / + to set how many each person had (2 for Selina, 1 for Keslin). Shows "$5.00 each" and "1 of 3 left to assign"; Send waits until the counts add up. Everyone still shares it evenly. From Tester 1's feedback |
 | 1.3.4 | Nov 28 | "Scan receipt photo" is now "Add receipt photo", with "Take a photo or choose one from your library" under it on the welcome screen (Tester 1 thought scanning was camera-only) |

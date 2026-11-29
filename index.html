@@ -114,7 +114,7 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .person{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:var(--chip);border:1.5px solid transparent;font-weight:500}
 .person.payer{background:var(--accent-text);border-color:var(--accent-text);color:var(--chip-on-ink)}
 .person.payer button{color:var(--chip-on-ink)}
-.paidtag{font-size:12px;font-weight:600;background:var(--paper);color:var(--accent-text);border-radius:999px;padding:3px 9px;margin:0 2px 0 6px;white-space:nowrap}
+.paidtag{min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
 .person button{border:0;background:transparent;cursor:pointer;min-width:32px;min-height:32px;border-radius:50%;color:var(--quiet)}
 .person .star{font-size:17px}
 .addp{display:flex;gap:8px}
@@ -287,7 +287,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.4.1</p>
+   <p class="ver">v1.4.2</p>
   </div>
  </div>
 </div>
@@ -418,7 +418,7 @@ function fitAllNames(){ document.querySelectorAll('textarea.iname').forEach(fitN
 window.addEventListener('resize', fitAllNames);
 function renderPeople(){
   $('people').innerHTML = S.people.map(p=>`<span class="person ${S.payer===p.id?'payer':''}">${esc(p.name)}
-    ${S.payer===p.id ? '<span class="paidtag" aria-label="Paid the bill">★ Paid</span>' : `<button type="button" class="star" data-act="payer" data-p="${p.id}" aria-pressed="false" aria-label="${esc(p.name)} paid">☆</button>`}
+    ${S.payer===p.id ? '<span class="paidtag" role="img" aria-label="Paid the bill">★</span>' : `<button type="button" class="star" data-act="payer" data-p="${p.id}" aria-pressed="false" aria-label="${esc(p.name)} paid">☆</button>`}
     <button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<span class="status">No one added yet.</span>';
 }
 function renderSettings(){
