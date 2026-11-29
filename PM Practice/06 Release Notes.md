@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.3.4 | Nov 28 | "Scan receipt photo" is now "Add receipt photo", with "Take a photo or choose one from your library" under it on the welcome screen (Tester 1 thought scanning was camera-only) |
 | 1.3.3 | Nov 28 | Link-preview image updated to "Free · no sign-up · nothing to download" (the old image still said "your photo never leaves your phone"); renamed to og-v2.png so apps fetch the new one |
 | 1.3.2 | Nov 28 | Bottom bar's second line is clearer: "Alex paid $133.29" instead of "Alex paid · updates as you tap", and "3 items left to assign" instead of "3 items not assigned yet" |
 | 1.3.1 | Nov 28 | Version number moved from the footer into the Privacy sheet, so it's out of users' way but still easy for testers to check |

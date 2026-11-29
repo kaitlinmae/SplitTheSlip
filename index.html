@@ -12,7 +12,7 @@
 <meta name="copyright" content="© 2026 Kaitlin Mae Frani. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Split the Slip · Split any bill in 30 seconds</title>
-<meta name="description" content="Snap the receipt, tap who had what, send everyone their total. Free, no sign-up, nothing to download.">
+<meta name="description" content="Add the receipt, tap who had what, send everyone their total. Free, no sign-up, nothing to download.">
 <meta name="theme-color" content="#7b5ccc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Split the Slip">
@@ -150,6 +150,7 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .w-title{font-size:34px;line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:600}
 .w-sub{margin:0 0 10px;color:var(--quiet);font-size:15px}
 .w-scan{width:100%;justify-content:center;min-height:54px;font-size:17px;gap:8px}
+.w-hint{margin:-2px 0 2px;color:var(--quiet);font-size:13px}
 .w-trust{margin:12px 0 0;color:var(--quiet);font-size:13px}
 .linkbtn.quiet{color:var(--quiet);font-weight:500}
 .exbanner{position:sticky;top:8px;z-index:15;display:flex;align-items:center;gap:10px;background:var(--lav);border:1.5px solid var(--accent);border-radius:16px;padding:10px 12px;margin:0 0 14px;box-shadow:0 8px 20px -14px rgba(60,50,90,.45)}
@@ -204,8 +205,9 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <svg class="penny" viewBox="100 88 180 228" width="132" height="168" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><path d="M156 226 h68 v66 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7z" fill="#fff" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><rect x="166" y="238" width="30" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="238" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="250" width="24" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="250" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="262" width="48" height="2" rx="1" fill="#b9a6ee"/><path d="M183 273 l5 5 l10 -10" fill="none" stroke="#3f8f66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="154" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="226" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
   <p class="w-brand">Split the Slip</p>
   <h1 class="w-title">Split any bill<br>in 30 seconds</h1>
-  <p class="w-sub">Snap the receipt, tap who had what, send everyone their total.</p>
-  <label class="btn primary w-scan scanbtn" for="file" role="button" tabindex="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan your receipt</label>
+  <p class="w-sub">Add the receipt, tap who had what, send everyone their total.</p>
+  <label class="btn primary w-scan scanbtn" for="file" role="button" tabindex="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Add receipt photo</label>
+  <p class="w-hint">Take a photo or choose one from your library</p>
   <button type="button" class="linkbtn" id="wType">or type it in</button>
   <p class="w-trust">Free · No sign-up · Nothing to download</p>
   <button type="button" class="linkbtn quiet" id="wExample">See an example</button>
@@ -217,7 +219,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div><h1>Split the <span>Slip</span></h1><p class="sub">Snap the receipt, tap who had what, send the totals.</p></div>
  </header>
  <div class="topbar">
-  <label class="btn primary scanbtn" id="uploadBtn" for="file" role="button" tabindex="0">Scan receipt photo</label>
+  <label class="btn primary scanbtn" id="uploadBtn" for="file" role="button" tabindex="0">Add receipt photo</label>
   <button class="btn small" id="reset" type="button">New bill</button>
  </div>
  <div class="cheer" id="scanCheer" role="status" hidden></div>
@@ -242,7 +244,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <h2 id="h-receipt"><span class="n">2</span>Receipt</h2>
   <p class="hint">Tap names to say who had what. Scan a photo at the top, or add items by hand.</p>
   <ul class="items" id="items"></ul>
-  <div class="row" style="margin-top:10px"><button class="btn small" id="addItem" type="button">+ Add item</button><label class="linkbtn scanbtn" id="scanAgain" for="file" role="button" tabindex="0">Scan another photo</label></div>
+  <div class="row" style="margin-top:10px"><button class="btn small" id="addItem" type="button">+ Add item</button><label class="linkbtn scanbtn" id="scanAgain" for="file" role="button" tabindex="0">Add another photo</label></div>
   <div class="check"><span>Items subtotal</span><span class="price" id="subtotal">$0.00</span></div>
   <div class="warnline" id="unassignedWarn" hidden></div>
  </section>
@@ -278,7 +280,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.3.3</p>
+   <p class="ver">v1.3.4</p>
   </div>
  </div>
 </div>
