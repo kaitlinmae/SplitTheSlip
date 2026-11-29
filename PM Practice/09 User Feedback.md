@@ -1,0 +1,75 @@
+# User Feedback
+
+Living copy: the **User Feedback** doc in the PM practice folder on Claude. Fill in sessions there; this file is the template.
+
+## Purpose
+
+Watch 5 real people split a real bill with Split the Slip v1.3 and write down what they do and say. Five testers catch most usability problems; more mostly repeat them.
+
+What we want to learn:
+
+1. Can someone split a bill in under 30 seconds without help (the headline promise)?
+2. Does scanning get the receipt right, and does the automatic double-check make it right when the first read is off?
+3. Do people understand tapping names to assign items, the Everyone chip, and Even vs Proportional?
+4. Would they send the split to their group chat, and would they use it again instead of Venmo's split or a calculator?
+
+## How to run a session
+
+Each session takes about 10 minutes, in person or on a video call with screen share.
+
+1. **Set up:** the tester uses their own phone and a real receipt. Send them https://kaitlinmae.github.io/SplitTheSlip/?v=2
+2. **Open with:** "I'm testing an app, not you. There are no wrong answers. Please think out loud as you go."
+3. **Give the tasks** below one at a time, then stay quiet and watch. Time task 1.
+4. **Write down** what they do, where they pause, and their exact words in quotes.
+5. **End with** the wrap-up questions, then log the session the same day.
+
+Rules so you don't lead them:
+
+- Don't explain the app or point at buttons. If they ask "what do I do?", reply "What would you try?"
+- Only help if they've been stuck for 30 seconds; note that you helped.
+- Ask "why?" and "what did you expect?" instead of "did you like it?"
+- Check **Privacy → version** at the bottom of the app so you know which version they tested.
+
+## Tasks and questions
+
+| # | Task to read out | What to watch for |
+| --- | --- | --- |
+| 1 | "You just ate with 2 friends and you paid. Use this to figure out what everyone owes you." | Time to finish; do they find Scan; do they add people and mark the payer (★) |
+| 2 | "Check that the items match the receipt. Fix anything that's wrong." | Did the scan get it right; did "✓ Double-checked" appear; can they edit a name or price |
+| 3 | "One dish was shared by everyone. Split it." | Do they find the Everyone chip or tap each name |
+| 4 | "Your friend says tax should be split by what people ordered. Change that." | Do they understand Even vs Proportional |
+| 5 | "Send everyone what they owe." | Do they find Send; what do they think of the message |
+
+Wrap-up questions:
+
+1. In one sentence, what does this app do?
+2. What was confusing or slower than you expected?
+3. How do you split bills today? Would you use this instead? Why or why not?
+4. Would you send this link to a friend? What would you say about it?
+5. If you could change one thing, what would it be?
+
+## Session log
+
+| # | Date | Tester | Phone | Task 1 time (sec) | Finished task 1 (on their own / with a hint / didn't finish) | What they said | Problems seen | Would use it (yes / maybe / no) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | | | | | | | | |
+| 2 | | | | | | | | |
+| 3 | | | | | | | | |
+| 4 | | | | | | | | |
+| 5 | | | | | | | | |
+
+## Themes
+
+After 3 or more sessions, group what you heard. A theme needs at least 2 testers.
+
+| Theme | Testers (of 5) | Example quote |
+| --- | --- | --- |
+| | | |
+
+## Actions
+
+Log problems in the Bug and Feedback Log, choices in the Decision Log, shipped changes in the Release Notes.
+
+| Change | From theme | Logged as | Status |
+| --- | --- | --- | --- |
+| | | | |

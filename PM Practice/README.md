@@ -12,6 +12,7 @@ Product management docs for **Split the Slip**, kept through the build from firs
 | 06 | [Release Notes](06%20Release%20Notes.md) | Every release from the first build to v1.0 |
 | 07 | [Launch Readiness Checklist](07%20Launch%20Readiness%20Checklist.md) | What's done for v1.0 and what's left before a wider launch |
 | 08 | [Retrospective](08%20Retrospective.md) | What went well, what didn't, lessons, interview stories and action items |
+| 09 | [User Feedback](09%20User%20Feedback.md) | Script, tasks and log for testing the app with 5 real users |
 
 **Feature Briefs** — proposals that are talked through and prioritized before building:
 
