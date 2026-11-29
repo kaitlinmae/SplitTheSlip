@@ -12,10 +12,14 @@ Product management docs for **Split the Slip**, kept through the build from firs
 | 06 | [Release Notes](06%20Release%20Notes.md) | Every release from the first build to v1.0 |
 | 07 | [Launch Readiness Checklist](07%20Launch%20Readiness%20Checklist.md) | What's done for v1.0 and what's left before a wider launch |
 | 08 | [Retrospective](08%20Retrospective.md) | What went well, what didn't, lessons, interview stories and action items |
-| 09 | [User Feedback](09%20User%20Feedback.md) | Script, tasks and log for testing the app with 5 real users |
 
 **Feature Briefs** — proposals that are talked through and prioritized before building:
 
 - [Tier 1 Conversion](Feature%20Briefs/Tier%201%20Conversion.md): first screen, sticky totals bar, share and app link, payment requests, even split, link preview (shipped as v1.1)
+- [Claude Scanning (Hybrid)](Feature%20Briefs/Claude%20Scanning%20(Hybrid).md): free on-device read first, automatic Claude double-check when it doesn't add up (shipped as v1.2–1.3)
+
+**User Feedback** — testing the app with real people, and what changed because of it:
+
+- [User Feedback](User%20Feedback/User%20Feedback.md): session script, tasks, session log, problems found and actions
 
 Copyright (c) 2026 Kaitlin Mae Frani. All rights reserved. See [LICENSE](../LICENSE).
