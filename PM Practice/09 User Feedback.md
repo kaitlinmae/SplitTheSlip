@@ -73,6 +73,7 @@ A problem seen by 2 or more testers is a pattern; fix those first. Severity: Hig
 
 | # | Problem (what got in their way) | Evidence | Why it happens | Impact | Testers (of 5) | Severity | Fix | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P3 | Unsure who paid the bill in the People step | Feedback: "can be a little misleading or unsure who paid the bill since the star is closely in transparency color" | The payer only had a faint outline and a purple star next to grey stars | People may mark the wrong payer, so the split says the wrong person is owed | 1 | Medium | Solid purple chip with a "★ Paid" label; outline ☆ on everyone else (v1.4.1) | Shipped |
 | P2 | Couldn't split an item with a quantity unevenly (3 tacos: 2 for Selina, 1 for Keslin) | Tester 1: "I couldn't do 2 for Selina and 1 for Keslin so the numbers for that was a bit off." | Shared items always split evenly between the people tapped | Wrong totals get sent to friends | 1 | High | Per-person counts (− / +) on items with a quantity (v1.4.0) | Shipped |
 | P1 | Didn't know a photo already in the library would work | Tester 1: "When I first saw scan I thought taking it from the camera was the only option til I clicked on it." | "Scan" means camera; the button never mentioned the library | People who photographed the receipt earlier may not try the app | 1 | Medium | Renamed to "Add receipt photo" + "Take a photo or choose one from your library" (v1.3.4) | Shipped |
 
@@ -84,3 +85,4 @@ Log problems in the Bug and Feedback Log, choices in the Decision Log, shipped c
 | --- | --- | --- | --- |
 | Renamed "Scan receipt photo" to "Add receipt photo" | P1 | Bug #26, release 1.3.4 | Shipped |
 | Per-person counts (− / +) on items with a quantity | P2 | Bug #27, decision #43, release 1.4.0 | Shipped |
+| Payer gets a solid chip with "★ Paid"; others show ☆ | P3 | Bug #28, release 1.4.1 | Shipped |

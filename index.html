@@ -112,9 +112,11 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .warnline{color:var(--warn);font-size:14px;margin-top:8px}
 .people{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .person{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:var(--chip);border:1.5px solid transparent;font-weight:500}
-.person.payer{border-color:var(--accent)}
+.person.payer{background:var(--accent-text);border-color:var(--accent-text);color:var(--chip-on-ink)}
+.person.payer button{color:var(--chip-on-ink)}
+.paidtag{font-size:12px;font-weight:600;background:var(--paper);color:var(--accent-text);border-radius:999px;padding:3px 9px;margin:0 2px 0 6px;white-space:nowrap}
 .person button{border:0;background:transparent;cursor:pointer;min-width:32px;min-height:32px;border-radius:50%;color:var(--quiet)}
-.person .star[aria-pressed=true]{color:var(--accent-text)}
+.person .star{font-size:17px}
 .addp{display:flex;gap:8px}
 .addp input,.field input{min-height:44px;border:1px solid transparent;border-radius:12px;padding:0 14px;background:var(--chip);font-size:16px;flex:1}
 .addp input:focus,.field input:focus{background:var(--paper);border-color:var(--accent)}
@@ -240,7 +242,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
 
  <section class="slip" aria-labelledby="h-people">
   <h2 id="h-people"><span class="n">1</span>People</h2>
-  <p class="hint">Add everyone at the table. Tap ★ for whoever paid.</p>
+  <p class="hint">Add everyone at the table. Tap ☆ for whoever paid.</p>
   <div class="people" id="people"></div>
   <form class="addp" id="addPerson"><input id="personName" placeholder="Name" autocomplete="off" maxlength="24" aria-label="Person's name"><button class="btn" type="submit">Add</button></form>
  </section>
@@ -285,7 +287,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.4.0</p>
+   <p class="ver">v1.4.1</p>
   </div>
  </div>
 </div>
@@ -416,7 +418,7 @@ function fitAllNames(){ document.querySelectorAll('textarea.iname').forEach(fitN
 window.addEventListener('resize', fitAllNames);
 function renderPeople(){
   $('people').innerHTML = S.people.map(p=>`<span class="person ${S.payer===p.id?'payer':''}">${esc(p.name)}
-    <button type="button" class="star" data-act="payer" data-p="${p.id}" aria-pressed="${S.payer===p.id}" aria-label="${esc(p.name)} paid">★</button>
+    ${S.payer===p.id ? '<span class="paidtag" aria-label="Paid the bill">★ Paid</span>' : `<button type="button" class="star" data-act="payer" data-p="${p.id}" aria-pressed="false" aria-label="${esc(p.name)} paid">☆</button>`}
     <button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<span class="status">No one added yet.</span>';
 }
 function renderSettings(){
@@ -478,7 +480,7 @@ function renderTotals(){
   if(showBar){
     const shown = payer ? owing : r.rows;
     $('oweMain').textContent = shown.length ? shown.map(x=>`${x.name} ${money(x.total)}`).join(' · ') : 'Add someone to split with';
-    $('oweSub').textContent = nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Tap ★ to mark who paid';
+    $('oweSub').textContent = nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Tap ☆ to mark who paid';
   }
   // "Back to start" shows until the visitor starts a bill of their own (example, or a blank bill)
   $('exampleBanner').hidden = !S.sample;
