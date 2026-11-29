@@ -351,11 +351,13 @@ test('quantity: Everyone shares it evenly; a $10 item split 2 + 1 still adds to 
 test('receipt check: matches the printed total with or without the tip', () => {
   const base = { people: people('a', 'b'), items: [{ name: 'Soju', price: 1200, who: ['a'] }, { name: '2 Premiums', price: 11000, who: ['a', 'b'] }], tax: 1129 };
   const noTip = bill({ ...base, receiptTotal: 13329 });
-  assert.deepEqual(receiptCheck(noTip, compute(noTip)), { rt: 13329, diff: 0 });
+  assert.deepEqual(receiptCheck(noTip, compute(noTip)), { rt: 13329, diff: 0, beforeTip: false });
   const withTip = bill({ ...base, tipMode: 'amt', tipAmt: 2000, receiptTotal: 13329 });
   assert.equal(receiptCheck(withTip, compute(withTip)).diff, 0);   // printed total before the tip
+  assert.equal(receiptCheck(withTip, compute(withTip)).beforeTip, true);   // says "before tip"
   const paid = bill({ ...base, tipMode: 'amt', tipAmt: 2000, receiptTotal: 15329 });
   assert.equal(receiptCheck(paid, compute(paid)).diff, 0);         // printed total including the tip
+  assert.equal(receiptCheck(paid, compute(paid)).beforeTip, false);
 });
 
 test('receipt check: says how far off it is, and nothing without a printed total', () => {

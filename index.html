@@ -298,7 +298,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.5.0</p>
+   <p class="ver">v1.5.1</p>
   </div>
  </div>
 </div>
@@ -363,7 +363,7 @@ function compute(s){
 function receiptCheck(s, r){
   const rt = s.receiptTotal; if(!(rt > 0)) return null;
   const pre = r.fullSub + (s.tax||0), best = [pre, r.grand].reduce((a,b)=>Math.abs(rt-b) < Math.abs(rt-a) ? b : a);
-  const diff = rt - best; return {rt, diff: Math.abs(diff) <= 1 ? 0 : diff};
+  const diff = rt - best; return {rt, diff: Math.abs(diff) <= 1 ? 0 : diff, beforeTip: best === pre && r.grand !== pre};
 }
 // ===== CALC END =====
 
@@ -468,7 +468,8 @@ function renderTotals(){
   box.hidden = !rc || editing; $('rtAdd').hidden = !!rc || editing || !S.items.length;
   if(rc){
     box.className = 'rcheck ' + (rc.diff ? 'off' : 'ok');
-    box.innerHTML = `<span>Receipt says ${money(rc.rt)} · ${rc.diff === 0 ? '✓ Matches' : rc.diff > 0 ? `${money(rc.diff)} short. Check the tax or a missing item.` : `${money(-rc.diff)} over. Check for an extra item or a wrong price.`}</span><button type="button" class="linkbtn" id="rtEditBtn">Edit</button>`;
+    const tipNote = rc.beforeTip ? ' before tip' : '';
+    box.innerHTML = `<span>Receipt says ${money(rc.rt)}${tipNote} · ${rc.diff === 0 ? '✓ Matches' : rc.diff > 0 ? `${money(rc.diff)} short. Check the tax or a missing item.` : `${money(-rc.diff)} over. Check for an extra item or a wrong price.`}</span><button type="button" class="linkbtn" id="rtEditBtn">Edit</button>`;
   }
   const w = $('unassignedWarn'); w.hidden = !r.unassigned.length;
   w.textContent = r.unassigned.length ? `${r.unassigned.length} item${r.unassigned.length>1?'s':''} not assigned yet (${money(r.unassigned.reduce((a,i)=>a+i.price,0))}). Tap who had ${r.unassigned.length>1?'them':'it'}.` : '';
