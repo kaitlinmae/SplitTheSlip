@@ -25,6 +25,10 @@ Copies of these licenses:
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 - SIL Open Font License 1.1: https://openfontlicense.org
 
+## Claude re-reads on the website
+
+On the website, when the on-device read doesn't add up and the person taps **Read it with Claude**, the photo is sent through Split the Slip's scan server (`server/scan-worker.js`, a Cloudflare Worker) to Claude (Anthropic) to read. This is subject to Anthropic's terms.
+
 ## Receipt reading inside Claude
 
 When Split the Slip is opened as an artifact inside Claude, receipt photos are read by Claude (Anthropic) instead of Tesseract.js. That feature is only available inside Claude and is subject to Anthropic's terms.

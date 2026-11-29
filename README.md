@@ -17,8 +17,9 @@ Totals are rounded so they always add up to the exact cent. Send stays off until
 
 ## Privacy
 
-- Your bill is saved only in your own browser. Nothing is sent to a server.
-- Receipt photos are read on your device. The photo is never uploaded.
+- Your bill is saved only in your own browser.
+- Receipt photos are read on your device first.
+- If that read doesn't add up, the app offers **Read it with Claude**. Only if you tap it is that one photo sent, through the app's small scan server, to Claude (Anthropic) to read. Each person can do this up to 5 times a day. The photo isn't stored by the scan server.
 - The first scan downloads the free text-reading tool (a few MB), so it needs an internet connection.
 
 ## Tips for better scans

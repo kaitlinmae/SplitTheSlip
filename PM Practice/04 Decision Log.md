@@ -2,12 +2,14 @@
 
 Nov 26, 2026 · Kaitlin Mae Frani
 
-38 product and technical decisions from the Nov 24 requirements session, the Nov 26 build and the Tier 1 feature brief, newest first, with the options weighed and the reason for each. Decision #28 reversed #6, and #29 confirmed it after the owner revisited the original reasoning.
+40 product and technical decisions from the Nov 24 requirements session, the Nov 26 build and the Tier 1 feature brief, newest first, with the options weighed and the reason for each. Decision #28 reversed #6, and #29 confirmed it after the owner revisited the original reasoning.
 
 ## Decisions
 
 | # | Date | Decision | Options considered | Why |
 | --- | --- | --- | --- | --- |
+| 40 | Nov 28 | Claude Haiku 5.5, 5 scans per person per day, $5 monthly spend limit, 3-month key | Sonnet; no limits; auto-reload; 30-day or 1-year key | About $0.0005 a scan; limits and a hard cap stop misuse running up a bill; 3 months balances safety and upkeep |
+| 39 | Nov 28 | Hybrid scanning: free on-device read first, Claude only when it fails and the person taps "Read it with Claude" | Claude for every scan; automatic Claude fallback; on-device only | Most scans stay free and private; ask-first keeps the privacy promise and avoids surprise cost |
 | 38 | Nov 27 | Tax and tip only when the receipt lists them; otherwise $0 | 18% default tip; tax from total − subtotal | A wrong guess quietly overcharges friends. The app flags a total-vs-items gap instead of filling it in |
 | 37 | Nov 27 | Skip $0.00 items when scanning | Keep them as items to assign | They don't change anyone's share, and every item must be assigned before Send, so 14 free all-you-can-eat lines would block sending |
 | 36 | Nov 27 | Original mascot "Penny", a pastel blob holding a receipt, on the first screen, scan result, send screen and app icon | A licensed character (Miffy); "Splitz" the coin; no mascot | The app has no rights to licensed characters; Penny is owned outright and fits the pastel style |

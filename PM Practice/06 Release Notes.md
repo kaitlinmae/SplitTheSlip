@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.2.0 | Nov 28 | **Hybrid scanning.** When the free on-device read doesn't add up (or finds nothing), the app offers "Read it with Claude". Only if tapped, the photo goes through a small Cloudflare server to Claude Haiku 5.5. 5 per person per day, $5/month spend cap. Privacy wording updated |
 | 1.1.6 | Nov 27 | Catches a badly garbled "Subtotal" ("Sublotal", "5ubtota1", or unreadable) so it's never added as an item; shows the version number in the footer so testers can tell whether their phone has the latest copy |
 | 1.1.5 | Nov 27 | Tax and tip come only from the receipt: new bills start at 0% tip (was 18%), a scan with no tax or tip sets both to $0 instead of keeping old values, and tax is no longer filled in from total − subtotal unless the receipt prints a tax line or that amount. If the total is higher than the items with no tax listed, the app says so |
 | 1.1.4 | Nov 27 | Recognises the subtotal by its maths (a line equal to the items above it), catches garbled "Total" labels so the total is never added as an item, and skips $0.00 items such as all-you-can-eat lines; tuned on a third real receipt |
