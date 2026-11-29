@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.3.0 | Nov 28 | **Automatic double-check.** No more "Read it with Claude" button: if the first on-device pass doesn't add up, Claude reads the photo automatically and the app shows "✓ Double-checked" (faster than the old 6 on-device passes). If Claude isn't available, the app quietly falls back. New trust line "Free · No sign-up · Nothing to download", matching share preview, and a Privacy link in the footer |
 | 1.2.1 | Nov 28 | Claude reads no longer show a "left today" countdown; people only hear about the limit if they reach it. The daily limit now resets at midnight Pacific instead of 4 pm (UTC midnight) |
 | 1.2.0 | Nov 28 | **Hybrid scanning.** When the free on-device read doesn't add up (or finds nothing), the app offers "Read it with Claude". Only if tapped, the photo goes through a small Cloudflare server to Claude Haiku 5.5. 5 per person per day, $5/month spend cap. Privacy wording updated |
 | 1.1.6 | Nov 27 | Catches a badly garbled "Subtotal" ("Sublotal", "5ubtota1", or unreadable) so it's never added as an item; shows the version number in the footer so testers can tell whether their phone has the latest copy |

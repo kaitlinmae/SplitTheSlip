@@ -27,7 +27,7 @@ Copies of these licenses:
 
 ## Claude re-reads on the website
 
-On the website, when the on-device read doesn't add up and the person taps **Read it with Claude**, the photo is sent through Split the Slip's scan server (`server/scan-worker.js`, a Cloudflare Worker) to Claude (Anthropic) to read. This is subject to Anthropic's terms.
+On the website, when the on-device read doesn't add up, the photo is automatically sent through Split the Slip's scan server (`server/scan-worker.js`, a Cloudflare Worker) to Claude (Anthropic) to read. This is subject to Anthropic's terms.
 
 ## Receipt reading inside Claude
 

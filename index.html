@@ -12,12 +12,12 @@
 <meta name="copyright" content="© 2026 Kaitlin Mae Frani. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Split the Slip · Split any bill in 30 seconds</title>
-<meta name="description" content="Snap the receipt, tap who had what, send everyone their total. Free, no sign-up, and receipts are read right on your phone.">
+<meta name="description" content="Snap the receipt, tap who had what, send everyone their total. Free, no sign-up, nothing to download.">
 <meta name="theme-color" content="#7b5ccc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Split the Slip">
 <meta property="og:title" content="Split the Slip · Split any bill in 30 seconds">
-<meta property="og:description" content="Free · no sign-up · receipts read on your phone">
+<meta property="og:description" content="Free · no sign-up · nothing to download">
 <meta property="og:url" content="https://kaitlinmae.github.io/SplitTheSlip/">
 <meta property="og:image" content="https://kaitlinmae.github.io/SplitTheSlip/og.png">
 <meta property="og:image:width" content="1200">
@@ -174,6 +174,8 @@ body.has-bar .wrap{padding-bottom:132px}
 .sheet-back{position:fixed;inset:0;z-index:30;background:rgba(40,34,58,.42);display:flex;align-items:flex-end;justify-content:center}
 .sheet{position:relative;background:var(--paper);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box}
 .sheet h2{margin:0;font-size:18px}
+.sheet .prose p{margin:12px 0 0;font-size:15px;line-height:1.5}
+.footlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .sheet .penny{position:absolute;right:56px;top:-46px}
 .sheet .btn.wide{width:100%;justify-content:center;margin-top:10px}
 .msg{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:14px;padding:12px 14px;font:14px/1.5 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
@@ -204,10 +206,10 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <p class="w-sub">Snap the receipt, tap who had what, send everyone their total.</p>
   <label class="btn primary w-scan scanbtn" for="file" role="button" tabindex="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan your receipt</label>
   <button type="button" class="linkbtn" id="wType">or type it in</button>
-  <p class="w-trust">Free · No sign-up · Receipts are read on your phone</p>
+  <p class="w-trust">Free · No sign-up · Nothing to download</p>
   <button type="button" class="linkbtn quiet" id="wExample">See an example</button>
  </div>
- <footer class="foot">© 2026 Kaitlin Mae Frani. All rights reserved. · v1.2.1</footer>
+ <footer class="foot">© 2026 Kaitlin Mae Frani. All rights reserved. · <button type="button" class="footlink" data-privacy>Privacy</button> · v1.3.0</footer>
 </main>
 <div class="wrap" id="app">
  <header>
@@ -220,7 +222,6 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
  <div class="cheer" id="scanCheer" role="status" hidden></div>
  <p class="status topstatus" id="scanStatus" aria-live="polite"></p>
  <div class="choice" id="scanChoice" role="group" aria-label="Add or replace scanned items" hidden></div>
- <div class="choice" id="claudeOffer" role="group" aria-label="Read the receipt again with Claude" hidden><p><strong>Some lines may be off.</strong> Want Claude to read this receipt instead?</p><div class="row"><button type="button" class="btn small primary" id="claudeGo">Read it with Claude</button><button type="button" class="btn small" id="claudeNo">No thanks</button></div><p class="fine">Sends this one photo to Claude to read.</p></div>
  <p class="undo" id="undoBar" role="status" hidden><span id="undoMsg">Bill cleared.</span> <button type="button" class="linkbtn" id="undoBtn">Undo</button></p>
  <div class="exbanner" id="exampleBanner" role="region" aria-label="Example bill" hidden>
   <svg class="penny" viewBox="100 88 180 228" width="34" height="43" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><circle cx="270" cy="140" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="118" cy="250" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
@@ -264,12 +265,21 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="results" id="results"></div>
   <div class="row" style="margin-top:14px"><button class="btn primary" id="openSend" type="button">Send the split</button></div>
  </section>
- <footer class="foot">© 2026 Kaitlin Mae Frani. All rights reserved. · v1.2.1</footer>
+ <footer class="foot">© 2026 Kaitlin Mae Frani. All rights reserved. · <button type="button" class="footlink" data-privacy>Privacy</button> · v1.3.0</footer>
 </div>
 <div class="owebar" id="owebar" hidden><div class="owebar-in">
  <div class="owe-txt" aria-live="polite"><b id="oweMain"></b><small id="oweSub"></small></div>
  <button class="btn primary small" id="barSend" type="button">Send</button>
 </div></div>
+<div class="sheet-back" id="privacySheet" hidden>
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="privTitle">
+  <div class="row" style="justify-content:space-between"><h2 id="privTitle">Privacy</h2><button type="button" class="del" id="closePrivacy" aria-label="Close">×</button></div>
+  <div class="prose">
+   <p>No account needed. Your bill is saved only on this device.</p>
+   <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
+  </div>
+ </div>
+</div>
 <div class="sheet-back" id="sendSheet" hidden>
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sendTitle">
   <svg class="penny" viewBox="100 88 180 228" width="58" height="74" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><circle cx="270" cy="140" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="118" cy="250" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
@@ -490,7 +500,7 @@ function showWelcome(){ $('welcome').hidden=false; $('app').hidden=true; $('oweb
 function hideWelcome(){ if($('welcome').hidden) return; $('welcome').hidden=true; $('app').hidden=false; renderAll(); window.scrollTo(0,0); }
 $('wType').addEventListener('click', ()=>{ S = BLANK(); hideWelcome(); $('personName').focus(); });
 $('wExample').addEventListener('click', ()=>{ S = SAMPLE(); hideWelcome(); });
-function backToStart(){ S = BLANK(); save(); hideUndo(); hideClaudeOffer(); status(''); $('scanCheer').hidden = true; $('scanChoice').hidden = true; showWelcome(); window.scrollTo(0,0); }
+function backToStart(){ S = BLANK(); save(); hideUndo(); status(''); $('scanCheer').hidden = true; $('scanChoice').hidden = true; showWelcome(); window.scrollTo(0,0); }
 $('exBack').addEventListener('click', backToStart);
 $('backStart').addEventListener('click', ()=>{ S = BLANK(); save(); hideUndo(); status(''); $('scanCheer').hidden = true; $('scanChoice').hidden = true; showWelcome(); window.scrollTo(0,0); });
 
@@ -514,6 +524,12 @@ $('barSend').addEventListener('click', openSheet);
 $('openSend').addEventListener('click', openSheet);
 $('closeSend').addEventListener('click', closeSheet);
 $('sendSheet').addEventListener('click', e=>{ if(e.target===$('sendSheet')) closeSheet(); });
+let privFocus = null;
+function closePrivacy(){ $('privacySheet').hidden = true; privFocus?.focus?.(); }
+document.querySelectorAll('[data-privacy]').forEach(b=>b.addEventListener('click', ()=>{ privFocus = b; $('privacySheet').hidden = false; $('closePrivacy').focus(); }));
+$('closePrivacy').addEventListener('click', closePrivacy);
+$('privacySheet').addEventListener('click', e=>{ if(e.target===$('privacySheet')) closePrivacy(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('privacySheet').hidden) closePrivacy(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('sendSheet').hidden) closeSheet(); });
 $('copyBtn').addEventListener('click', copyMessage);
 $('shareBtn').addEventListener('click', async ()=>{
@@ -808,7 +824,7 @@ function turn180(c){
   const o=document.createElement('canvas'); o.width=c.width; o.height=c.height;
   const x=o.getContext('2d'); x.translate(c.width,c.height); x.rotate(Math.PI); x.drawImage(c,0,0); return o;
 }
-async function readWithOcr(file){
+async function readWithOcr(file, opt={}){
   status('Loading receipt reader… the first time takes a few seconds.');
   const T = await loadTesseract();
   status('Cleaning up the photo…');
@@ -841,6 +857,7 @@ async function readWithOcr(file){
       if(window.__ocrDebug) console.log(`OCR TEXT try=${t} conf=${conf} items=${parsed.items.length} checks=${checks}\n`+r.data.text);
       if(!best || score > best.score) best = {parsed, score, cv};
       if(checks || (conf >= 75 && parsed.items.length >= 2)) break;   // good enough, stop here
+      if(opt.quick) break;   // the website hands a weak first pass to Claude instead
       if(t===1 && best.score >= 70 && best.parsed.items.length >= 3) break;
     }
     if(window.__ocrDebug) window.__ocrCanvas = best.cv.toDataURL('image/png');
@@ -921,53 +938,55 @@ async function applyScan(data, usedOcr, opt={}){
   return {passed, choice, prev};
 }
 
-// ---- hybrid: when the free reader's result doesn't add up, offer a Claude re-read ----
+// ---- hybrid: when the free read doesn't add up, Claude double-checks it automatically ----
 const SCAN_URL = 'https://splittheslip-scan.kaitlinfrani.workers.dev';
-let pendingClaude = null;
-function offerClaude(blob, choice, prev){
-  if(!choice || !(window.__scanUrl || (location.protocol === 'https:' && /github\.io$/.test(location.hostname)))) return;
-  pendingClaude = {blob, choice, prev};
-  $('claudeOffer').hidden = false;
-}
-function hideClaudeOffer(){ $('claudeOffer').hidden = true; pendingClaude = null; }
+const canDoubleCheck = () => !!(window.__scanUrl || (location.protocol === 'https:' && /github\.io$/.test(location.hostname)));
 function blobToBase64(blob){
   return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=()=>rej(new Error('encode')); r.readAsDataURL(blob); });
 }
-$('claudeNo').addEventListener('click', hideClaudeOffer);
-$('claudeGo').addEventListener('click', async ()=>{
-  if(!pendingClaude || scanning) return;
-  const {blob, choice, prev} = pendingClaude; hideClaudeOffer();
-  scanning = true; $('file').disabled = true; $('scanCheer').hidden = true; status('Claude is reading your receipt…');
+async function readWithServer(blob){
+  const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 30000);
   try{
-    const res = await fetch(window.__scanUrl || SCAN_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({image: await blobToBase64(blob), mediaType: blob.type || 'image/jpeg'})});
+    const res = await fetch(window.__scanUrl || SCAN_URL, {method:'POST', signal:ctl.signal, headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({image: await blobToBase64(blob), mediaType: blob.type || 'image/jpeg'})});
     const out = await res.json().catch(()=>({}));
-    if(!res.ok){
-      const msg = out.error==='limit' ? 'You’ve used today’s Claude reads. They reset at midnight. For now, check the items against the receipt and fix any by hand.'
-        : out.error==='busy' ? 'Claude reads are paused for today. Check the items against the receipt and fix any by hand.'
-        : 'Claude couldn’t read it right now. Check the items against the receipt and fix any by hand.';
-      status(msg, true); return;
-    }
-    const before = JSON.parse(prev), undoPrev = before.items.length && !before.sample ? prev : null;
-    S = normalize(before);
-    const r = await applyScan(out.data || {}, false, {choice: choice==='ask' ? null : choice, undoPrev});
-    if(r) $('scanStatus').textContent = ($('scanStatus').textContent + ' Read by Claude.').trim();
-  }catch(e){ status('Couldn’t reach Claude. Check your connection, or fix the items by hand.', true); }
-  finally{ scanning = false; $('file').disabled = false; }
-});
+    if(!res.ok || !out.data || !Array.isArray(out.data.items) || !out.data.items.length) throw new Error(out.error || 'server');
+    return out.data;
+  } finally { clearTimeout(timer); }
+}
+// Does a read add up? Items match the printed subtotal, or items + tax (+ tip) match a printed total.
+function scanPasses(d){
+  const items = (Array.isArray(d.items)?d.items:[]).filter(i=>i && isFinite(+i.price));
+  if(!items.length) return false;
+  const c = v => Math.round((+v||0)*100), sum = items.reduce((a,i)=>a+c(i.price),0), sub = c(d.subtotal);
+  if(sub && Math.abs(sub-sum) <= 1) return true;
+  const printed = sum + c(d.tax), totals = (Array.isArray(d.totals) && d.totals.length ? d.totals : [d.total]).map(c).filter(t=>t>0);
+  return totals.some(t => Math.abs(t-printed) <= 1 || Math.abs(t-printed-c(d.tip)) <= 1);
+}
 $('file').addEventListener('change', async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f || scanning) return;
   hideWelcome();
   if(!scanMode){ status('Getting the scanner ready. Try again in a moment.'); return; }
-  const btns=document.querySelectorAll('.scanbtn'); scanning=true; $('file').disabled=true; btns.forEach(b=>{ b.style.pointerEvents='none'; b.setAttribute('aria-disabled','true'); }); $('scanChoice').hidden=true; $('scanCheer').hidden=true; hideClaudeOffer(); status('Reading receipt…');
+  const btns=document.querySelectorAll('.scanbtn'); scanning=true; $('file').disabled=true; btns.forEach(b=>{ b.style.pointerEvents='none'; b.setAttribute('aria-disabled','true'); }); $('scanChoice').hidden=true; $('scanCheer').hidden=true; status('Reading receipt…');
   try{
     const blob = await shrink(f);
-    let data, usedOcr = scanMode==='ocr';
+    let data, usedOcr = scanMode==='ocr', checked = false;
     if(!usedOcr){
       try{ data = await readWithClaude(blob); }
       catch(err){ if(err && err.code==='not_granted'){ scanMode='ocr'; usedOcr=true; data = await readWithOcr(f); } else throw err; }
-    } else data = await readWithOcr(f);
+    } else {
+      // Website: one quick on-device pass; if it doesn't add up, Claude double-checks.
+      // If Claude isn't available (limit, offline), fall back to the full on-device passes.
+      const quick = canDoubleCheck();
+      data = await readWithOcr(f, {quick});
+      if(quick && !scanPasses(data)){
+        status('Double-checking your receipt…');
+        try{ data = await readWithServer(blob); usedOcr = false; checked = true; }
+        catch(_){ data = await readWithOcr(f); }
+      }
+    }
     const r = await applyScan(data, usedOcr);
-    if(r && usedOcr && !r.passed) offerClaude(blob, r.choice, r.prev);
+    if(r && checked) $('scanStatus').textContent = ('✓ Double-checked. ' + $('scanStatus').textContent).trim();
   }catch(err){
     if(err && err.code==='rate_limited'){ status('Too many scans right now. Wait a minute and try again.', true); }
     else status(err && err.message && !/parse|encode/.test(err.message) ? err.message : 'Couldn’t read that receipt. Try again or add items by hand.', true);

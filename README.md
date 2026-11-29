@@ -19,7 +19,8 @@ Totals are rounded so they always add up to the exact cent. Send stays off until
 
 - Your bill is saved only in your own browser.
 - Receipt photos are read on your device first.
-- If that read doesn't add up, the app offers **Read it with Claude**. Only if you tap it is that one photo sent, through the app's small scan server, to Claude (Anthropic) to read. Each person can do this up to 5 times a day (resets at midnight Pacific). The photo isn't stored by the scan server.
+- If that read doesn't add up, the photo is automatically sent, through the app's small scan server, to Claude (Anthropic) for a second read, and the app shows **✓ Double-checked**. Each person gets up to 5 of these a day (resets at midnight Pacific); after that the app keeps the on-device read. The scan server doesn't store photos.
+- Tap **Privacy** at the bottom of the app for the short version.
 - The first scan downloads the free text-reading tool (a few MB), so it needs an internet connection.
 
 ## Tips for better scans
