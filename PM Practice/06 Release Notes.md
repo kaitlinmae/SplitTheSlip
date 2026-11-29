@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.3.2 | Nov 28 | Bottom bar's second line is clearer: "Alex paid $133.29" instead of "Alex paid · updates as you tap", and "3 items left to assign" instead of "3 items not assigned yet" |
 | 1.3.1 | Nov 28 | Version number moved from the footer into the Privacy sheet, so it's out of users' way but still easy for testers to check |
 | 1.3.0 | Nov 28 | **Automatic double-check.** No more "Read it with Claude" button: if the first on-device pass doesn't add up, Claude reads the photo automatically and the app shows "✓ Double-checked" (faster than the old 6 on-device passes). If Claude isn't available, the app quietly falls back. New trust line "Free · No sign-up · Nothing to download", matching share preview, and a Privacy link in the footer |
 | 1.2.1 | Nov 28 | Claude reads no longer show a "left today" countdown; people only hear about the limit if they reach it. The daily limit now resets at midnight Pacific instead of 4 pm (UTC midnight) |
