@@ -13,8 +13,8 @@ const grab = (start, end) => {
   if (!m) throw new Error(`markers ${start}/${end} not found in index.html`);
   return m[1];
 };
-const { alloc, compute, parseReceipt, qtyOf } = new Function(
-  grab('CALC START', 'CALC END') + grab('PARSE START', 'PARSE END') + 'return { alloc, compute, parseReceipt, qtyOf };'
+const { alloc, compute, parseReceipt, qtyOf, receiptCheck } = new Function(
+  grab('CALC START', 'CALC END') + grab('PARSE START', 'PARSE END') + 'return { alloc, compute, parseReceipt, qtyOf, receiptCheck };'
 )();
 
 const people = (...ids) => ids.map(id => ({ id, name: id }));
@@ -346,4 +346,25 @@ test('quantity: Everyone shares it evenly; a $10 item split 2 + 1 still adds to 
   const odd = compute(bill({ people: people('a', 'b'), items: [{ name: '3 Tacos', price: 1000, who: ['a', 'a', 'b'] }] }));
   assert.equal(sum(odd.rows.map(x => x.items)), 1000);
   assert.deepEqual(odd.rows.map(x => x.items), [667, 333]);
+});
+
+test('receipt check: matches the printed total with or without the tip', () => {
+  const base = { people: people('a', 'b'), items: [{ name: 'Soju', price: 1200, who: ['a'] }, { name: '2 Premiums', price: 11000, who: ['a', 'b'] }], tax: 1129 };
+  const noTip = bill({ ...base, receiptTotal: 13329 });
+  assert.deepEqual(receiptCheck(noTip, compute(noTip)), { rt: 13329, diff: 0 });
+  const withTip = bill({ ...base, tipMode: 'amt', tipAmt: 2000, receiptTotal: 13329 });
+  assert.equal(receiptCheck(withTip, compute(withTip)).diff, 0);   // printed total before the tip
+  const paid = bill({ ...base, tipMode: 'amt', tipAmt: 2000, receiptTotal: 15329 });
+  assert.equal(receiptCheck(paid, compute(paid)).diff, 0);         // printed total including the tip
+});
+
+test('receipt check: says how far off it is, and nothing without a printed total', () => {
+  const short = bill({ people: people('a'), items: [{ name: 'Pizza', price: 9594, who: ['a'] }], tax: 0, receiptTotal: 10725 });
+  assert.equal(receiptCheck(short, compute(short)).diff, 1131);   // tax not read
+  const over = bill({ people: people('a'), items: [{ name: 'Pizza', price: 9594, who: ['a'] }, { name: 'Pizza', price: 9594, who: ['a'] }], tax: 1131, receiptTotal: 10725 });
+  assert.equal(receiptCheck(over, compute(over)).diff, -9594);    // an item read twice
+  const none = bill({ people: people('a'), items: [{ name: 'Pizza', price: 9594, who: ['a'] }] });
+  assert.equal(receiptCheck(none, compute(none)), null);
+  const cent = bill({ people: people('a'), items: [{ name: 'Pizza', price: 9594, who: ['a'] }], tax: 1131, receiptTotal: 10726 });
+  assert.equal(receiptCheck(cent, compute(cent)).diff, 0);        // a cent of rounding still matches
 });

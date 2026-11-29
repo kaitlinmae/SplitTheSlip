@@ -13,7 +13,7 @@ Split the Slip is a free web app for splitting a restaurant bill with friends. I
 3. **Tax and tip:** enter the tax and a tip (% or $). Choose **Proportional** (people who ordered more pay more) or **Even**.
 4. **Who owes what:** everyone's total stays in the bar at the bottom as you tap. Tap a name for the full breakdown, then tap **Send** to share the split to your group chat or copy it.
 
-Totals are rounded so they always add up to the exact cent. Send stays off until every item has been assigned, so nobody gets sent a wrong amount. Tap **Everyone** on a shared dish to split it across the whole table.
+After a scan, the app compares its total with the total printed on the receipt and shows **✓ Matches** or how much is off. Totals are rounded so they always add up to the exact cent. Send stays off until every item has been assigned, so nobody gets sent a wrong amount. Tap **Everyone** on a shared dish to split it across the whole table.
 
 ## Privacy
 

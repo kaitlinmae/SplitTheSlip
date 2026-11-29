@@ -110,6 +110,14 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .qnote.warn{color:var(--warn)}.qnote.ok{color:var(--good)}
 .check{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);font-weight:600}
 .warnline{color:var(--warn);font-size:14px;margin-top:8px}
+.rcheck{margin-top:10px;padding:9px 12px;border-radius:12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rcheck.ok{background:var(--mint);color:var(--good)}
+.rcheck.off{background:var(--peach);color:var(--warn)}
+.rcheck .linkbtn{min-height:28px;font-size:13px;color:inherit;padding:0}
+.rtedit{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.rtedit label{flex:1;min-width:150px;color:var(--quiet)}
+.rtedit input{width:96px}
+.rtadd{font-size:13.5px;margin-top:6px;padding:0}
 .people{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .person{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:var(--chip);border:1.5px solid transparent;font-weight:500}
 .person.payer{background:var(--accent-text);border-color:var(--accent-text);color:var(--chip-on-ink)}
@@ -267,6 +275,9 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   </div>
   <p class="warnline" id="propNote" hidden>Proportional shares of tax and tip show up as you assign items to people.</p>
   <div class="check"><span>Bill total</span><span class="price" id="grand">$0.00</span></div>
+  <div class="rcheck" id="receiptCheck" role="status" hidden></div>
+  <div class="rtedit" id="rtEdit" hidden><label for="rtInput">Total printed on the receipt</label><input id="rtInput" class="price" inputmode="decimal" placeholder="0.00"><button type="button" class="btn small" id="rtDone">Done</button></div>
+  <button type="button" class="linkbtn rtadd" id="rtAdd" hidden>Check against the receipt total</button>
  </section>
 
  <section class="slip" aria-labelledby="h-res">
@@ -287,7 +298,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.4.2</p>
+   <p class="ver">v1.5.0</p>
   </div>
  </div>
 </div>
@@ -347,6 +358,13 @@ function compute(s){
   const rows = P.map((p,i)=>({id:p.id, name:p.name, items:itemCents[i], tax:taxC[i], tip:tipC[i], total:itemCents[i]+taxC[i]+tipC[i], lines:lines[i]}));
   return {rows, fullSub, assignedSub, tip, grand: fullSub+(s.tax||0)+tip, unassigned};
 }
+// Compare the app's total with the receipt's printed total (cents). The printed total may or may not
+// include the tip, so it matches either items + tax or the full bill. diff > 0: the app is short.
+function receiptCheck(s, r){
+  const rt = s.receiptTotal; if(!(rt > 0)) return null;
+  const pre = r.fullSub + (s.tax||0), best = [pre, r.grand].reduce((a,b)=>Math.abs(rt-b) < Math.abs(rt-a) ? b : a);
+  const diff = rt - best; return {rt, diff: Math.abs(diff) <= 1 ? 0 : diff};
+}
 // ===== CALC END =====
 
 const $ = id => document.getElementById(id);
@@ -357,7 +375,7 @@ const uid = () => Math.random().toString(36).slice(2,9);
 
 const SAMPLE = () => {
   const a={id:uid(),name:'Alex'}, s={id:uid(),name:'Sam'}, j={id:uid(),name:'Jordan'};
-  return {sample:true, people:[a,s,j], payer:a.id, tax:612, tipPct:18, tipAmt:0, tipMode:'pct', taxSplit:'even', tipSplit:'even',
+  return {sample:true, people:[a,s,j], payer:a.id, tax:612, receiptTotal:9007, tipPct:18, tipAmt:0, tipMode:'pct', taxSplit:'even', tipSplit:'even',
    items:[{id:uid(),name:'Spicy tuna roll',price:1450,who:[a.id]},{id:uid(),name:'Chicken ramen',price:1695,who:[s.id]},
           {id:uid(),name:'Wagyu don',price:2800,who:[j.id]},{id:uid(),name:'Edamame',price:650,who:[a.id,s.id,j.id]},
           {id:uid(),name:'Sake carafe',price:1800,who:[a.id,j.id]}]};
@@ -374,6 +392,7 @@ function normalize(s){
   if(!['pct','amt'].includes(s.tipMode)) s.tipMode = b.tipMode;
   for(const k of ['taxSplit','tipSplit']) if(!['prop','even'].includes(s[k])) s[k] = 'even';
   if(!s.people.some(p=>p.id===s.payer)) s.payer = s.people[0]?.id || null;
+  s.receiptTotal = Number.isFinite(s.receiptTotal) && s.receiptTotal > 0 ? Math.round(s.receiptTotal) : null;
   return s;
 }
 let S, loadFailed = false; try{ S = normalize(JSON.parse(localStorage.getItem('splitslip'))) }catch(e){ S = BLANK(); }
@@ -445,6 +464,12 @@ function renderTotals(){
   const r = compute(S);
   $('subtotal').textContent = money(r.fullSub);
   $('grand').textContent = money(r.grand);
+  const rc = receiptCheck(S, r), box = $('receiptCheck'), editing = !$('rtEdit').hidden;
+  box.hidden = !rc || editing; $('rtAdd').hidden = !!rc || editing || !S.items.length;
+  if(rc){
+    box.className = 'rcheck ' + (rc.diff ? 'off' : 'ok');
+    box.innerHTML = `<span>Receipt says ${money(rc.rt)} · ${rc.diff === 0 ? '✓ Matches' : rc.diff > 0 ? `${money(rc.diff)} short. Check the tax or a missing item.` : `${money(-rc.diff)} over. Check for an extra item or a wrong price.`}</span><button type="button" class="linkbtn" id="rtEditBtn">Edit</button>`;
+  }
   const w = $('unassignedWarn'); w.hidden = !r.unassigned.length;
   w.textContent = r.unassigned.length ? `${r.unassigned.length} item${r.unassigned.length>1?'s':''} not assigned yet (${money(r.unassigned.reduce((a,i)=>a+i.price,0))}). Tap who had ${r.unassigned.length>1?'them':'it'}.` : '';
   const unIds = new Set(r.unassigned.map(i=>i.id)); document.querySelectorAll('.item[data-id]').forEach(li=>li.classList.toggle('unassigned', unIds.has(li.dataset.id)));
@@ -524,6 +549,12 @@ $('addPerson').addEventListener('submit', e=>{
 });
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; S[g.dataset.key]=b.dataset.v; renderSettings(); renderTotals(); save(); }));
 $('tax').addEventListener('input', e=>{ S.tax=toCents(e.target.value); renderTotals(); save(); });
+function openRtEdit(){ $('rtEdit').hidden = false; $('rtInput').value = S.receiptTotal ? (S.receiptTotal/100).toFixed(2) : ''; renderTotals(); $('rtInput').focus(); }
+function closeRtEdit(){ const c = toCents($('rtInput').value); S.receiptTotal = c > 0 ? c : null; $('rtEdit').hidden = true; renderTotals(); save(); }
+$('rtAdd').addEventListener('click', openRtEdit);
+$('receiptCheck').addEventListener('click', e=>{ if(e.target.id==='rtEditBtn') openRtEdit(); });
+$('rtDone').addEventListener('click', closeRtEdit);
+$('rtInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); closeRtEdit(); } });
 $('tip').addEventListener('input', e=>{ if(S.tipMode==='pct') S.tipPct=parseFloat(e.target.value)||0; else S.tipAmt=toCents(e.target.value); renderTotals(); save(); });
 ['tax','tip'].forEach(id=>$(id).addEventListener('blur', renderSettings));
 let undoTimer = null;
@@ -951,7 +982,11 @@ async function applyScan(data, usedOcr, opt={}){
   const hasOwn = !S.sample && S.items.length>0;
   const choice = opt.choice || (hasOwn ? (status(''), await askAddOrReplace(items.length, S.items.length)) : 'replace');
   const prev = JSON.stringify(S);
+  const scanTotals = (Array.isArray(data.totals) ? data.totals : []).concat(+data.total>0 ? [data.total] : []).map(t=>Math.round((+t||0)*100)).filter(t=>t>0);
+  const itemsCents = items.reduce((a,i)=>a+i.price,0), dataTotal = Math.round((+data.total||0)*100);
+  const printedTotal = dataTotal >= itemsCents - 1 ? dataTotal : (scanTotals.filter(t=>t >= itemsCents - 1).sort((a,b)=>a-b)[0] || 0);
   if(choice==='add'){
+    S.receiptTotal = S.receiptTotal && printedTotal ? S.receiptTotal + printedTotal : null;
     S.items = [...S.items, ...items];
     S.tax = (S.tax||0) + taxC;
     if(tipC){ if(S.tipMode!=='amt'){ S.tipMode='amt'; S.tipAmt=0; } S.tipAmt = (S.tipAmt||0) + tipC; }
@@ -959,6 +994,7 @@ async function applyScan(data, usedOcr, opt={}){
     const keepPeople = S.sample ? [] : S.people;
     S = {...(S.sample?BLANK():S), sample:false, people:keepPeople, payer:keepPeople.some(p=>p.id===S.payer)?S.payer:(keepPeople[0]?.id||null), items};
     S.tax = taxC;   // not on the receipt -> $0, never a guess or a leftover
+    S.receiptTotal = printedTotal || null;
     if(tipPctR){ S.tipMode='pct'; S.tipPct=tipPctR; S.tipAmt=0; } else if(tipC){ S.tipMode='amt'; S.tipAmt=tipC; S.tipPct=0; } else { S.tipMode='pct'; S.tipPct=0; S.tipAmt=0; }
   }
   renderAll();

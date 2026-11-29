@@ -29,7 +29,7 @@ Points measure size, not hours: 1 = an hour or two, 2 = half a day, 3 = a day, 5
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | B01 | As the PM, I want 4 more people to test the app, so I know the P1–P3 fixes worked and can find new problems | E5 | User Feedback | Must | 3 | In sprint |
 | 2 | B02 | As a user with a hard receipt, I want the Claude double-check to actually run, so my items come out right | E2 | Release 1.3.0 | Must | 1 | In sprint |
-| 3 | B03 | As a payer, I want to see "Receipt says $133.29 ✓ Matches" next to the bill total, so I know nothing was missed | E1 | Bugs #23–25 | Must | 5 | In sprint |
+| 3 | B03 | As a payer, I want to see "Receipt says $133.29 ✓ Matches" next to the bill total, so I know nothing was missed | E1 | Bugs #23–25 | Must | 5 | Done (v1.5.0) |
 | 4 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Launch checklist, Retro | Must | 2 | In sprint |
 | 5 | B05 | As the owner, I want the Claude key replaced before it expires (Feb 28, 2027) | E6 | Decision #40 | Must | 1 | Ready |
 | 6 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20 | Should | 2 | Ready |
@@ -56,6 +56,8 @@ Points measure size, not hours: 1 = an hour or two, 2 = half a day, 3 = a day, 5
 - **B02 Confirm the Claude double-check works live (1):** latest worker deployed; worker URL shows {"error":"method"}; a hard receipt shows "✓ Double-checked"; Console charge under $0.01.
 - **B03 Receipt-total check (5):** "Receipt says $X ✓ Matches" when items + tax + tip equal the printed total; the difference in amber when not; typed bills can enter or skip a total; works on all 4 real receipts, tests added.
 - **B04 Android and in-app browsers (2):** full split works on Android Chrome; link works inside Instagram and iMessage; problems logged.
+
+**Stretch goal:** if all 4 are done early, pull in B06 (breakdown cents, 2 points), which serves the same goal. B07 (screen readers) goes to the top of Sprint 2.
 
 **Sprint review (Dec 6):** demo the receipt-total check to a tester and log their reaction.
 
