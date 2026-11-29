@@ -54,7 +54,8 @@ export default {
 
     // Daily limits (per person and for everyone). KV counts can be off by one under
     // heavy traffic; the Console spend limit is the hard stop.
-    const day = new Date().toISOString().slice(0, 10);
+    // The day rolls over at midnight Pacific time (en-CA formats as YYYY-MM-DD)
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     const userKey = `u:${day}:${ip}`, allKey = `all:${day}`;
     const [used, usedAll] = (await Promise.all([env.SCANS.get(userKey), env.SCANS.get(allKey)])).map(v => +v || 0);

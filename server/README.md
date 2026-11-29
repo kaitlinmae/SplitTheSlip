@@ -14,7 +14,7 @@ Cloudflare dashboard (Worker → **Edit code** → **Deploy**). It is not deploy
 ## Protection
 
 - Only accepts requests from `https://kaitlinmae.github.io`.
-- 5 Claude scans per person (IP address) per day, 300 a day for everyone (`PER_DAY`, `DAILY_CAP`).
+- 5 Claude scans per person (IP address) per day, 300 a day for everyone (`PER_DAY`, `DAILY_CAP`). Days reset at midnight Pacific.
 - The Claude Console's monthly spend limit ($5) is the hard stop.
 - The app sends only the photo; the instructions to Claude live here, so the server can't be used as a general Claude proxy.
 
