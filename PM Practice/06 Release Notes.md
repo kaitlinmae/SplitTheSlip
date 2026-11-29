@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.4.0 | Nov 28 | **Split by count.** Items that start with a quantity ("3 Al Pastor Tacos") let you tap a name and use − / + to set how many each person had (2 for Selina, 1 for Keslin). Shows "$5.00 each" and "1 of 3 left to assign"; Send waits until the counts add up. Everyone still shares it evenly. From Tester 1's feedback |
 | 1.3.4 | Nov 28 | "Scan receipt photo" is now "Add receipt photo", with "Take a photo or choose one from your library" under it on the welcome screen (Tester 1 thought scanning was camera-only) |
 | 1.3.3 | Nov 28 | Link-preview image updated to "Free · no sign-up · nothing to download" (the old image still said "your photo never leaves your phone"); renamed to og-v2.png so apps fetch the new one |
 | 1.3.2 | Nov 28 | Bottom bar's second line is clearer: "Alex paid $133.29" instead of "Alex paid · updates as you tap", and "3 items left to assign" instead of "3 items not assigned yet" |

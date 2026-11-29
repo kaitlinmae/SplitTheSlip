@@ -103,6 +103,11 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .chip[aria-pressed=true]{background:var(--accent-text);border-color:var(--accent-text);color:var(--chip-on-ink)}
 .chip[aria-pressed=true]::before{content:"✓ "}
 .share-note{font-size:12.5px;color:var(--quiet);margin-left:4px;align-self:center}
+.chip.qty{display:inline-flex;align-items:center;gap:6px;padding:0 4px 0 14px;background:var(--accent-text);border-color:var(--accent-text);color:var(--chip-on-ink);cursor:default}
+.chip.qty .st{width:30px;height:30px;border-radius:999px;border:0;background:rgba(255,255,255,.24);color:inherit;font:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.chip.qty .n{min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
+.qnote{flex-basis:100%;font-size:12.5px;color:var(--quiet);margin-top:2px}
+.qnote.warn{color:var(--warn)}.qnote.ok{color:var(--good)}
 .check{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);font-weight:600}
 .warnline{color:var(--warn);font-size:14px;margin-top:8px}
 .people{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -216,7 +221,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
 </main>
 <div class="wrap" id="app">
  <header>
-  <div><h1>Split the <span>Slip</span></h1><p class="sub">Snap the receipt, tap who had what, send the totals.</p></div>
+  <div><h1>Split the <span>Slip</span></h1><p class="sub">Add the receipt, tap who had what, send the totals.</p></div>
  </header>
  <div class="topbar">
   <label class="btn primary scanbtn" id="uploadBtn" for="file" role="button" tabindex="0">Add receipt photo</label>
@@ -280,7 +285,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.3.4</p>
+   <p class="ver">v1.4.0</p>
   </div>
  </div>
 </div>
@@ -299,6 +304,13 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
 <script>
 {
 // ===== CALC START =====
+// "3 Al Pastor Tacos" -> 3. Items with a quantity of 2+ are split by count (who repeats a person per unit),
+// unless shared evenly with Everyone. "12 oz Steak" is a size, not a quantity.
+function qtyOf(it){
+  const m = /^\s*(\d{1,2})\s*[x×]?\s+(\S+)/i.exec(it.name||''); if(!m) return 0;
+  if(/^(oz|lb|lbs|g|kg|ml|cl|l|in|inch|pc|pcs|piece|pieces|"|')\b/i.test(m[2])) return 0;
+  const q = +m[1]; return q >= 2 && q <= 20 ? q : 0;
+}
 function alloc(raw, total){
   // largest-remainder rounding: integer cents summing exactly to total
   const fl = raw.map(Math.floor); let left = total - fl.reduce((a,b)=>a+b,0);
@@ -311,10 +323,11 @@ function compute(s){
   const rawItems = new Array(n).fill(0), lines = P.map(()=>[]);
   let assignedSub = 0, unassigned = [];
   for(const it of s.items){
-    const who = it.who.filter(id=>idx.has(id));
-    if(!who.length){ unassigned.push(it); continue; }
+    const who = it.who.filter(id=>idx.has(id)), q = qtyOf(it), byCount = q && !it.shared;
+    if(!who.length || (byCount && who.length !== q)){ unassigned.push(it); continue; }
     assignedSub += it.price;
-    for(const id of who){ const i = idx.get(id); rawItems[i] += it.price/who.length; lines[i].push({name:it.name, price:it.price, k:who.length}); }
+    const counts = new Map(); for(const id of who) counts.set(id, (counts.get(id)||0) + 1);
+    for(const [id,c] of counts){ const i = idx.get(id); rawItems[i] += it.price*c/who.length; lines[i].push({name:it.name, price:it.price, k:who.length, c, byCount}); }
   }
   const itemCents = n ? alloc(rawItems, assignedSub) : [];
   const fullSub = s.items.reduce((a,it)=>a+it.price,0);
@@ -353,7 +366,7 @@ function normalize(s){
   if(!s || typeof s!=='object' || !Array.isArray(s.items)) return BLANK();
   const b = BLANK(); s = {...b, ...s};
   s.people = (Array.isArray(s.people)?s.people:[]).filter(p=>p && typeof p.id==='string' && typeof p.name==='string');
-  s.items = s.items.filter(i=>i && typeof i.id==='string').map(i=>({id:i.id, name:typeof i.name==='string'?i.name:'', price:Number.isFinite(i.price)?Math.round(i.price):0, who:Array.isArray(i.who)?i.who.filter(x=>typeof x==='string'):[]}));
+  s.items = s.items.filter(i=>i && typeof i.id==='string').map(i=>({id:i.id, name:typeof i.name==='string'?i.name:'', price:Number.isFinite(i.price)?Math.round(i.price):0, who:Array.isArray(i.who)?i.who.filter(x=>typeof x==='string'):[], ...(i.shared?{shared:true}:{})}));
   for(const k of ['tax','tipAmt']) s[k] = Number.isFinite(s[k]) ? Math.max(0,Math.round(s[k])) : 0;
   s.tipPct = Number.isFinite(s.tipPct) ? Math.min(100,Math.max(0,s.tipPct)) : b.tipPct;
   if(!['pct','amt'].includes(s.tipMode)) s.tipMode = b.tipMode;
@@ -368,17 +381,34 @@ const APP_URL = 'https://kaitlinmae.github.io/SplitTheSlip';
 let appLinkOn = true; try{ appLinkOn = localStorage.getItem('splitslip_applink') !== '0'; }catch(e){}
 const save = () => { try{ localStorage.setItem('splitslip', JSON.stringify(S)) }catch(e){} };
 
+function itemDone(it){ const who = it.who.filter(id=>S.people.some(p=>p.id===id)), q = qtyOf(it); return !!who.length && (!q || it.shared || who.length===q); }
+function itemChips(it){
+    const who = it.who.filter(id=>S.people.some(p=>p.id===id)), q = qtyOf(it);
+    const all = q ? !!it.shared : S.people.length>1 && S.people.every(p=>who.includes(p.id));
+    const personChip = p=>{
+      if(!q) return `<button type="button" class="chip" data-act="assign" data-item="${it.id}" data-p="${p.id}" aria-pressed="${who.includes(p.id)}">${esc(p.name)}</button>`;
+      const c = it.shared ? 0 : who.filter(x=>x===p.id).length;
+      if(!c) return `<button type="button" class="chip" data-act="qadd" data-item="${it.id}" data-p="${p.id}" aria-pressed="false">${esc(p.name)}</button>`;
+      return `<span class="chip qty" role="group" aria-label="${esc(p.name)} had ${c}">${esc(p.name)}<button type="button" class="st" data-act="qminus" data-item="${it.id}" data-p="${p.id}" aria-label="One less for ${esc(p.name)}">−</button><span class="n">${c}</span><button type="button" class="st" data-act="qplus" data-item="${it.id}" data-p="${p.id}" aria-label="One more for ${esc(p.name)}">+</button></span>`;
+    };
+    const chips = S.people.map(personChip).join('')
+      + (S.people.length>1 ? `<button type="button" class="chip everyone" data-act="everyone" data-item="${it.id}" aria-pressed="${all}" aria-label="Everyone had ${esc(it.name||'this item')}">Everyone</button>` : '');
+    const used = it.shared ? 0 : who.length, left = q - used, each = q ? money(Math.round(it.price/q)) + ' each' : '';
+    const qnote = !q || !S.people.length ? '' : it.shared ? `<span class="qnote">Shared evenly · ${each}</span>`
+      : used === 0 ? `<span class="qnote">Tap who had them · ${each}</span>`
+      : left > 0 ? `<span class="qnote warn">${left} of ${q} left to assign · ${each}</span>`
+      : left < 0 ? `<span class="qnote warn">That’s ${-left} more than ${q}. Take ${-left} away.</span>`
+      : `<span class="qnote ok">✓ All ${q} assigned · ${each}</span>`;
+    return `<div class="chips">${chips || '<span class="share-note">Add people above to assign this item.</span>'}${!q && who.length>1?`<span class="share-note">shared ${who.length} ways</span>`:''}${qnote}</div>`;
+}
 function renderItems(){
   $('items').innerHTML = S.items.map(it=>{
-    const who = it.who.filter(id=>S.people.some(p=>p.id===id));
-    const all = S.people.length>1 && S.people.every(p=>who.includes(p.id));
-    const chips = S.people.map(p=>`<button type="button" class="chip" data-act="assign" data-item="${it.id}" data-p="${p.id}" aria-pressed="${who.includes(p.id)}">${esc(p.name)}</button>`).join('')
-      + (S.people.length>1 ? `<button type="button" class="chip everyone" data-act="everyone" data-item="${it.id}" aria-pressed="${all}" aria-label="Everyone had ${esc(it.name||'this item')}">Everyone</button>` : '');
-    return `<li class="item ${who.length?'':'unassigned'}" data-id="${it.id}">
+    const q = qtyOf(it);
+    return `<li class="item ${itemDone(it)?'':'unassigned'}" data-id="${it.id}" data-q="${q}">
       <div class="itop"><textarea class="iname" data-f="name" rows="1" aria-label="Item name" placeholder="Item">${esc(it.name)}</textarea>
       <input class="price" data-f="price" inputmode="decimal" value="${(it.price/100).toFixed(2)}" aria-label="Price">
       <button type="button" class="del" data-act="del" data-item="${it.id}" aria-label="Delete ${esc(it.name)}">×</button></div>
-      <div class="chips">${chips || '<span class="share-note">Add people above to assign this item.</span>'}${who.length>1?`<span class="share-note">shared ${who.length} ways</span>`:''}</div></li>`;
+      ${itemChips(it)}</li>`;
   }).join('') || '<li class="item status">No items yet.</li>';
 }
 function fitName(el){ el.style.height='auto'; el.style.height=Math.max(40, el.scrollHeight+2)+'px'; }
@@ -415,12 +445,12 @@ function renderTotals(){
   $('grand').textContent = money(r.grand);
   const w = $('unassignedWarn'); w.hidden = !r.unassigned.length;
   w.textContent = r.unassigned.length ? `${r.unassigned.length} item${r.unassigned.length>1?'s':''} not assigned yet (${money(r.unassigned.reduce((a,i)=>a+i.price,0))}). Tap who had ${r.unassigned.length>1?'them':'it'}.` : '';
-  document.querySelectorAll('.item').forEach(li=>{ const it=S.items.find(i=>i.id===li.dataset.id); if(it) li.classList.toggle('unassigned', !it.who.some(id=>S.people.some(p=>p.id===id))); });
+  const unIds = new Set(r.unassigned.map(i=>i.id)); document.querySelectorAll('.item[data-id]').forEach(li=>li.classList.toggle('unassigned', unIds.has(li.dataset.id)));
   const payer = S.people.find(p=>p.id===S.payer);
   const openIds = new Set([...document.querySelectorAll('.stub[open]')].map(d=>d.dataset.id));
   $('results').innerHTML = r.rows.map(x=>{
     const isPayer = x.id===S.payer;
-    const lines = x.lines.map(l=>`<div><span>${esc(l.name)}${l.k>1?` <span class="muted">(${money(l.price)} ÷ ${l.k})</span>`:''}</span><span class="price">${money(Math.round(l.price/l.k))}</span></div>`).join('');
+    const lines = x.lines.map(l=>`<div><span>${esc(l.name)}${l.byCount?` <span class="muted">(${l.c} of ${l.k})</span>`:l.k>1?` <span class="muted">(${money(l.price)} ÷ ${l.k})</span>`:''}</span><span class="price">${money(Math.round(l.price*l.c/l.k))}</span></div>`).join('');
     return `<details class="stub ${isPayer?'payer':''}" data-id="${esc(x.id)}" ${openIds.has(x.id)?'open':''}><summary><span class="who">${esc(x.name)}<small>${isPayer?'Paid the bill':payer?`Owes ${esc(payer.name)}`:'Share'}</small></span><span class="amt price">${money(x.total)}</span></summary>
       <div class="brk">${lines||'<div class="muted">No items assigned</div>'}
       <div class="muted"><span>Items</span><span class="price">${money(x.items)}</span></div>
@@ -462,7 +492,15 @@ document.addEventListener('click', e=>{
   const act=b.dataset.act;
   if(act==='del' || act==='rmp') touch();   // tapping names/Everyone/★ just explores; removing things makes it your bill
   if(act==='assign'){ const it=S.items.find(i=>i.id===b.dataset.item); const p=b.dataset.p; it.who = it.who.includes(p)? it.who.filter(x=>x!==p) : [...it.who,p]; b.setAttribute('aria-pressed', it.who.includes(p)); renderItemsKeepFocus(b); }
-  if(act==='everyone'){ const it=S.items.find(i=>i.id===b.dataset.item); const all=S.people.every(p=>it.who.includes(p.id)); it.who = all ? [] : S.people.map(p=>p.id);
+  if(act==='qadd' || act==='qplus' || act==='qminus'){ const it=S.items.find(i=>i.id===b.dataset.item), p=b.dataset.p;
+    if(it.shared){ it.shared=false; it.who=[]; }
+    if(act==='qminus'){ const k=it.who.lastIndexOf(p); if(k>=0) it.who.splice(k,1); } else it.who.push(p);
+    renderItems(); fitAllNames(); renderTotals(); save();
+    (document.querySelector(`[data-act="${act}"][data-item="${it.id}"][data-p="${p}"]`) || document.querySelector(`[data-item="${it.id}"][data-p="${p}"]`))?.focus(); }
+  if(act==='everyone' && qtyOf(S.items.find(i=>i.id===b.dataset.item))){ const it=S.items.find(i=>i.id===b.dataset.item);
+    if(it.shared){ it.shared=false; it.who=[]; } else { it.shared=true; it.who=S.people.map(p=>p.id); }
+    renderItems(); fitAllNames(); renderTotals(); save(); document.querySelector(`[data-act="everyone"][data-item="${it.id}"]`)?.focus(); }
+  else if(act==='everyone'){ const it=S.items.find(i=>i.id===b.dataset.item); const all=S.people.every(p=>it.who.includes(p.id)); it.who = all ? [] : S.people.map(p=>p.id);
     renderItems(); fitAllNames(); renderTotals(); save(); document.querySelector(`[data-act="everyone"][data-item="${it.id}"]`)?.focus(); }
   if(act==='del'){ S.items = S.items.filter(i=>i.id!==b.dataset.item); renderAll(); }
   if(act==='payer'){ S.payer = b.dataset.p; renderAll(); }
@@ -476,7 +514,7 @@ $('items').addEventListener('input', e=>{
   renderTotals(); save();
 });
 $('items').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('textarea.iname')){ e.preventDefault(); e.target.blur(); } });
-$('items').addEventListener('change', e=>{ if(e.target.dataset.f==='price'){ const li=e.target.closest('.item'); const it=S.items.find(i=>i.id===li.dataset.id); e.target.value=(it.price/100).toFixed(2); } });
+$('items').addEventListener('change', e=>{ if(e.target.dataset.f==='name'){ const li=e.target.closest('.item'), it=S.items.find(i=>i.id===li.dataset.id); if(it && qtyOf(it) !== +li.dataset.q){ li.dataset.q = qtyOf(it); li.querySelector('.chips').outerHTML = itemChips(it); renderTotals(); save(); } } if(e.target.dataset.f==='price'){ const li=e.target.closest('.item'); const it=S.items.find(i=>i.id===li.dataset.id); e.target.value=(it.price/100).toFixed(2); } });
 $('addItem').addEventListener('click', ()=>{ touch(); const it={id:uid(),name:'',price:0,who:[]}; S.items.push(it); renderAll(); document.querySelector(`.item[data-id="${it.id}"] .iname`)?.focus(); });
 $('addPerson').addEventListener('submit', e=>{
   e.preventDefault(); const name=$('personName').value.trim(); if(!name) return; touch();

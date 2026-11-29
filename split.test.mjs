@@ -13,8 +13,8 @@ const grab = (start, end) => {
   if (!m) throw new Error(`markers ${start}/${end} not found in index.html`);
   return m[1];
 };
-const { alloc, compute, parseReceipt } = new Function(
-  grab('CALC START', 'CALC END') + grab('PARSE START', 'PARSE END') + 'return { alloc, compute, parseReceipt };'
+const { alloc, compute, parseReceipt, qtyOf } = new Function(
+  grab('CALC START', 'CALC END') + grab('PARSE START', 'PARSE END') + 'return { alloc, compute, parseReceipt, qtyOf };'
 )();
 
 const people = (...ids) => ids.map(id => ({ id, name: id }));
@@ -315,4 +315,35 @@ test('parser: a badly garbled "Subtotal" is never added as an item', () => {
   assert.deepEqual(r.items.map(i => i.price), [12, 110, 5]);
   assert.equal(r.subtotal, 127);
   assert.equal(r.tax, 11.29);
+});
+
+test('quantity: reads the count at the start of a name, not sizes', () => {
+  assert.equal(qtyOf({ name: '3 Al Pastor Tacos' }), 3);
+  assert.equal(qtyOf({ name: '2x Iced Tea' }), 2);
+  assert.equal(qtyOf({ name: '1 Strawberry Soju' }), 0);
+  assert.equal(qtyOf({ name: '12 oz Ribeye' }), 0);
+  assert.equal(qtyOf({ name: 'Edamame' }), 0);
+});
+
+test('quantity: 2 tacos for Selina and 1 for Keslin splits by count', () => {
+  const s = bill({ people: people('sel', 'kes'), items: [{ name: '3 Al Pastor Tacos', price: 1500, who: ['sel', 'sel', 'kes'] }, { name: '1 Horchata', price: 400, who: ['kes'] }] });
+  const r = compute(s);
+  assert.deepEqual(r.rows.map(x => x.items), [1000, 900]);
+  assert.equal(r.unassigned.length, 0);
+});
+
+test('quantity: counts that do not add up leave the item unassigned (Send stays locked)', () => {
+  const short = compute(bill({ people: people('sel', 'kes'), items: [{ name: '3 Al Pastor Tacos', price: 1500, who: ['sel', 'kes'] }] }));
+  assert.equal(short.unassigned.length, 1);
+  assert.deepEqual(short.rows.map(x => x.items), [0, 0]);
+  const over = compute(bill({ people: people('sel', 'kes'), items: [{ name: '3 Al Pastor Tacos', price: 1500, who: ['sel', 'sel', 'kes', 'kes'] }] }));
+  assert.equal(over.unassigned.length, 1);
+});
+
+test('quantity: Everyone shares it evenly; a $10 item split 2 + 1 still adds to the cent', () => {
+  const even = compute(bill({ people: people('a', 'b'), items: [{ name: '3 Tacos', price: 1500, who: ['a', 'b'], shared: true }] }));
+  assert.deepEqual(even.rows.map(x => x.items), [750, 750]);
+  const odd = compute(bill({ people: people('a', 'b'), items: [{ name: '3 Tacos', price: 1000, who: ['a', 'a', 'b'] }] }));
+  assert.equal(sum(odd.rows.map(x => x.items)), 1000);
+  assert.deepEqual(odd.rows.map(x => x.items), [667, 333]);
 });
