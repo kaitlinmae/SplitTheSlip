@@ -12,6 +12,7 @@ Product management docs for **Split the Slip**, kept through the build from firs
 | 06 | [Release Notes](06%20Release%20Notes.md) | Every release from the first build to v1.0 |
 | 07 | [Launch Readiness Checklist](07%20Launch%20Readiness%20Checklist.md) | What's done for v1.0 and what's left before a wider launch |
 | 08 | [Retrospective](08%20Retrospective.md) | What went well, what didn't, lessons, interview stories and action items |
+| 09 | [Product Backlog](09%20Product%20Backlog.md) | Ranked user stories with epics, priority, points, Sprint 1 plan and agile rituals |
 
 **Feature Briefs** — proposals that are talked through and prioritized before building:
 
