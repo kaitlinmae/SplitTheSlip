@@ -298,7 +298,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.5.1</p>
+   <p class="ver">v1.5.2</p>
   </div>
  </div>
 </div>
@@ -689,6 +689,7 @@ function parseReceipt(text){
     let m = null; for(const x of line.matchAll(PRICE)){ if(/\d/.test(x[2]) || x[0].includes('$')) m = x; }
     if(/sub\s*-?\s*total/i.test(line)) pastItems = true;
     if(/\b(tax|hst|gst|pst|vat)\b/i.test(line)) taxSeen = true;
+    if(/\btip\b|gratuity/i.test(line) && !/suggest|%/i.test(line)) out.tipSeen = true;
     if(!m){ const nm = cleanName(line); pending = looksLikeName(nm) && !/^\d+[\/:]/.test(line) ? nm : ''; continue; }
     const digits = fixDigits(m[2])+'.'+fixDigits(m[3]);
     if(!/^\d+\.\d\d$/.test(digits)) continue;
@@ -706,6 +707,9 @@ function parseReceipt(text){
           if(!out.tip) out.tip = Math.round((c-a)*100)/100;
           out.totals.push(a, c); out.total = out.total || a; continue;
         }
+        // The amount was garbled ("7.25 $16.77 $124.02" for 107.25): tip + an earlier total = payment
+        const known = out.totals.find(t => Math.abs(c - b - t) <= 0.01 && t > b);
+        if(known && !out.tip){ out.tip = b; out.totals.push(c); continue; }
       }
     }
     let name = cleanName(rawName);
@@ -1040,9 +1044,12 @@ function scanPasses(d){
   const items = (Array.isArray(d.items)?d.items:[]).filter(i=>i && isFinite(+i.price));
   if(!items.length) return false;
   const c = v => Math.round((+v||0)*100), sum = items.reduce((a,i)=>a+c(i.price),0), sub = c(d.subtotal);
+  const printed = sum + c(d.tax), tip = c(d.tip), totals = (Array.isArray(d.totals) && d.totals.length ? d.totals : [d.total]).map(c).filter(t=>t>0);
+  // A "Tip" line with no tip read, or a printed total bigger than items + tax + tip, means something was missed.
+  if(d.tipSeen && !tip && !(+d.tipPct > 0)) return false;
+  if(totals.some(t => t > printed + tip + 1 && t <= sum * 1.6)) return false;
   if(sub && Math.abs(sub-sum) <= 1) return true;
-  const printed = sum + c(d.tax), totals = (Array.isArray(d.totals) && d.totals.length ? d.totals : [d.total]).map(c).filter(t=>t>0);
-  return totals.some(t => Math.abs(t-printed) <= 1 || Math.abs(t-printed-c(d.tip)) <= 1);
+  return totals.some(t => Math.abs(t-printed) <= 1 || Math.abs(t-printed-tip) <= 1);
 }
 $('file').addEventListener('change', async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f || scanning) return;

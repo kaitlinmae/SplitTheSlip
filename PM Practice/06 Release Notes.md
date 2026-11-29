@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.5.2 | Nov 28 | Finds the tip on Amount / Tip / Payment rows even when the amount is garbled ("7.25 $16.77 $124.02"), so the deep-dish receipt now reads tax $11.31, tip $16.77, bill $124.02. A read that sees a Tip line but no tip, or a total bigger than items + tax + tip, now goes to the Claude double-check instead of passing |
 | 1.5.1 | Nov 28 | Receipt check says "Receipt says $90.07 before tip · ✓ Matches" when the printed total doesn't include the tip, so it no longer looks like it disagrees with a Bill total that does |
 | 1.5.0 | Nov 28 | **Receipt-total check (backlog B03, Sprint 1).** After a scan, a line under Bill total compares the app with the receipt's printed total: green "✓ Matches", or amber "$11.31 short. Check the tax or a missing item." / "$X over". Typed bills can add the printed total with "Check against the receipt total", or skip it |
 | 1.4.2 | Nov 28 | Payer chip keeps the solid purple and a filled ★ but drops the word "Paid", which could be read as "already paid me back". The bottom bar still says "Alex paid $X" |

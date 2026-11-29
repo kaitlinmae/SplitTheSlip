@@ -370,3 +370,15 @@ test('receipt check: says how far off it is, and nothing without a printed total
   const cent = bill({ people: people('a'), items: [{ name: 'Pizza', price: 9594, who: ['a'] }], tax: 1131, receiptTotal: 10726 });
   assert.equal(receiptCheck(cent, compute(cent)).diff, 0);        // a cent of rounding still matches
 });
+
+test('parser: tip row with a garbled amount ("7.25 $16.77 $124.02") still finds the tip', () => {
+  const r = parseReceipt(`1 Pizza $95.94
+Subtotal $95.94
+Tax $11.31
+Total $107.25
+mort Tie Payment
+7.25 $16.77 $124.02`);
+  assert.equal(r.tip, 16.77);
+  assert.equal(r.tax, 11.31);
+  assert.ok(r.totals.includes(124.02));
+});

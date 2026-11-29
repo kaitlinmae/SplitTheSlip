@@ -6,10 +6,11 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-24 of 28 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
+25 of 29 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
+| 29 | Tip and paid total ($124.02) not detected from the Amount / Tip / Payment row | The reader lost the "10" in $107.25, so tip + amount didn't add up; and since items matched the subtotal, the read counted as good and Claude never double-checked | Match tip + an already-found total to the payment; reads with a missed tip or an unexplained bigger total go to Claude | High | Fixed |
 | 28 | Hard to tell who paid in the People step (user feedback) | Payer only had a faint lavender outline and a purple star next to grey stars | Solid purple chip with a filled ★; outline ☆ on everyone else ("Paid" label dropped in 1.4.2) | Medium | Fixed |
 | 27 | Can't split a multi-quantity item unevenly (3 tacos: 2 for one person, 1 for another), so totals were off | Shared items always split evenly between the people tapped | Items with a quantity get per-person counts (− / +); Send waits until they add up | High | Fixed |
 | 26 | "Scan receipt photo" read as camera-only; tester didn't know the photo library worked (user feedback) | "Scan" means camera to most people | Renamed to "Add receipt photo" + "Take a photo or choose one from your library" | Medium | Fixed |
