@@ -6,10 +6,22 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-28 of 31 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
+33 of 43 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
+| 43 | On iPhone SE, the tab-name box slides under the Send title when scrolling, with no divider | The scrolling area has no top edge | Fold into B29 (slim Send) | Low | Open |
+| 42 | In landscape, the Send screen opens scrolled down, leaving the "Saved on this phone" hint without its fields | Focus jumps to the Share/Copy button, scrolling past the fields | Fold into B29 | Low | Open |
+| 41 | No thousands separator: "$1250.00" | Money formatting didn't group digits | Shows "$1,250.00" everywhere, in the app and the message (v1.8.1) | Low | Fixed |
+| 40 | Payer chip stretches the full width with an empty purple pill | The chip fills its row | Backlog B34 | Low | Open |
+| 39 | Bottom bar cuts off mid-name with big groups ("Kesli…") | It lists every person | Backlog B35 | Low | Open |
+| 38 | Tap targets under 44px: − / + count buttons 30px, × remove 32px, footer Privacy link 19px tall | Sized for looks, not fingers | Backlog story (raise to 44px) | Low | Open |
+| 37 | In phone landscape, the welcome screen's main button is entirely off-screen | Penny and the headline fill the short screen | Fold into B31 (welcome thumb zone) | Medium | Open |
+| 36 | Share/Copy button cut off at the bottom of the Send screen on every phone, with no hint to scroll; on iPhone SE half the preview is hidden too | The setup fields push the button below the scrolling area's edge | Fold into B29; a sticky button is the quick fix | Medium | Open |
+| 35 | Step 4 cramped with long payer names: "Owes Maximiliana Rodríguez-" breaks at the hyphen; amount touches the arrow on small Androids | Long subtitle and tight spacing | "Owes" uses the first name on one line; more room before the arrow (v1.8.1) | Medium | Fixed |
+| 34 | Names silently cut at 24 characters, mid-word ("Maximiliana Rodríguez-Fe") | Name fields had a 24-character limit | Limit 40; long names end with "…" on chips but stay whole in totals and the message (v1.8.1) | Medium | Fixed |
+| 33 | Duplicate names accepted ("Sam", "Sam", "sam "), so the message lists two "Sam" lines | No check for repeats | Blocked, ignoring capitals and spaces, with "Sam is already here. Add a last initial…" (v1.8.1) | High | Fixed |
+| 32 | A comma in a price makes it 100× too big: "12,50" became $1,250.00 | Commas were stripped as thousands separators | "12,50" now means $12.50; "1,250" still means $1,250 (v1.8.1) | High | Fixed |
 | 31 | Penny covers the "Back to start" button when the Send screen opens (example bill) | Penny sits above the sheet at a fixed spot, over the banner behind it | Penny moved inside the Send screen's header (B32, v1.8.0) | Low | Fixed |
 | 30 | Still confusing who paid vs who's splitting in step 1 (second tester) | One list mixed the payer with everyone else; the star had to be learned | Step 1 split into "Who paid the bill?" and "Who's splitting it?"; payer name remembered | Medium | Fixed |
 | 29 | Tip and paid total ($124.02) not detected from the Amount / Tip / Payment row | The reader lost the "10" in $107.25, so tip + amount didn't add up; and since items matched the subtotal, the read counted as good and Claude never double-checked | Match tip + an already-found total to the payment; reads with a missed tip or an unexplained bigger total go to Claude | High | Fixed |

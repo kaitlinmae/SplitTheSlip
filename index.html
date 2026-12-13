@@ -120,7 +120,9 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .rtedit input{width:96px}
 .rtadd{font-size:13.5px;margin-top:6px;padding:0}
 .people{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.person{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:var(--chip);border:1.5px solid transparent;font-weight:500}
+.person{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:var(--chip);border:1.5px solid transparent;font-weight:500;max-width:100%;min-width:0}
+.person .pn,.person .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .person.payer{background:var(--accent-text);border-color:var(--accent-text);color:var(--chip-on-ink)}
 .person.payer button{color:var(--chip-on-ink)}
 .paidtag{min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
@@ -145,7 +147,9 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .stub{border:0;background:var(--chip);border-radius:16px;overflow:hidden}
 .stub summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;cursor:pointer;min-height:56px}
 .stub summary::-webkit-details-marker{display:none}
-.stub .who{font-weight:600}
+.stub .who{font-weight:600;flex:1;min-width:0}
+.stub .who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stub .amt{flex:none}
 .stub .who small{display:block;font-weight:400;color:var(--quiet);font-size:13px}
 .stub .amt{font-size:clamp(20px,6vw,24px);font-weight:500}
 .stub.payer{background:var(--mint);box-shadow:inset 0 0 0 1.5px var(--good)}
@@ -211,7 +215,7 @@ body.has-bar .wrap{padding-bottom:132px}
 .payrow{display:grid;gap:8px}
 .payfield{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;font-size:14px;color:var(--quiet)}
 .shint{font-size:12.5px;color:var(--quiet);margin:6px 0 0}
-.stub .chev{color:var(--quiet);font-size:20px;line-height:1;transition:transform .2s;margin-left:-4px}
+.stub .chev{color:var(--quiet);font-size:20px;line-height:1;transition:transform .2s;margin-left:2px;flex:none}
 .stub[open] .chev{transform:rotate(90deg)}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--quiet);cursor:pointer}
 .toggle input{position:absolute;opacity:0;width:1px;height:1px}
@@ -275,7 +279,8 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
    <h3 class="ph3" id="h-others">Who's splitting it?</h3>
    <p class="hint">Add everyone else at the table.</p>
    <div class="people" id="people" role="group" aria-labelledby="h-others"></div>
-   <form class="addp" id="addPerson"><input id="personName" placeholder="Name" autocomplete="off" maxlength="24" aria-label="Add someone who's splitting"><button class="btn" type="submit">Add</button></form>
+   <form class="addp" id="addPerson"><input id="personName" placeholder="Name" autocomplete="off" maxlength="40" aria-label="Add someone who's splitting"><button class="btn" type="submit">Add</button></form>
+   <p class="status warnline" id="peopleMsg" aria-live="polite" hidden></p>
   </div>
  </section>
 
@@ -322,7 +327,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.8.0</p>
+   <p class="ver">v1.8.1</p>
   </div>
  </div>
 </div>
@@ -412,8 +417,15 @@ function lineCents(raw, total){
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = c => (c<0?'-':'')+'$'+(Math.abs(c)/100).toFixed(2);
-const toCents = v => { const x = parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isFinite(x) ? Math.round(x*100) : 0; };
+const money = c => (c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const toCents = v => {
+  let t = String(v).trim();
+  if(/^-?\$?\s*\d+,\d{1,2}$/.test(t)) t = t.replace(',', '.');   // "12,50" from a comma keypad means 12.50
+  const x = parseFloat(t.replace(/[^0-9.\-]/g,'')); return isFinite(x) ? Math.round(x*100) : 0;
+};
+const tidyName = v => String(v||'').replace(/\s+/g,' ').trim();
+const sameName = (a, b) => tidyName(a).toLowerCase() === tidyName(b).toLowerCase();
+function peopleMsg(t){ const el = $('peopleMsg'); if(el){ el.textContent = t; el.hidden = !t; } }
 const uid = () => Math.random().toString(36).slice(2,9);
 
 const SAMPLE = () => {
@@ -507,12 +519,12 @@ function renderPeople(){
     const mode = payerMode || (S.me || myName || S.sample ? 'other' : 'new');
     const val = payerMode==='edit' && payer ? esc(payer.name) : '';
     const ph = mode==='other' ? 'Who paid?' : 'Your name';
-    h = `<form class="addp" id="payerForm" data-mode="${payerMode==='edit'?'edit':mode}"><input id="payerName" value="${val}" placeholder="${ph}" autocomplete="off" maxlength="24" aria-label="${payerMode==='edit'?'Edit name':ph}"><button class="btn" type="submit">${payerMode==='edit'?'Save':'Set'}</button></form>`;
+    h = `<form class="addp" id="payerForm" data-mode="${payerMode==='edit'?'edit':mode}"><input id="payerName" value="${val}" placeholder="${ph}" autocomplete="off" maxlength="40" aria-label="${payerMode==='edit'?'Edit name':ph}"><button class="btn" type="submit">${payerMode==='edit'?'Save':'Set'}</button></form>`;
     const pickable = payerMode==='edit' ? [] : others;
     if(pickable.length || payerMode) h += `<div class="paypick">${pickable.length?'Or pick someone:':''}${pickable.map(p=>`<button type="button" class="chip" data-act="pickpayer" data-p="${p.id}">${esc(p.name)}</button>`).join('')}${payerMode && payer?'<button type="button" class="linkbtn" data-act="cancelpayer">Cancel</button>':''}</div>`;
   }
   $('payerBox').innerHTML = h;
-  $('people').innerHTML = others.map(p=>`<span class="person">${esc(p.name)}<button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<span class="status">No one added yet.</span>';
+  $('people').innerHTML = others.map(p=>`<span class="person"><span class="pn">${esc(p.name)}</span><button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<span class="status">No one added yet.</span>';
 }
 function renderSettings(){
   document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', S[g.dataset.key]===b.dataset.v)));
@@ -520,7 +532,7 @@ function renderSettings(){
   if(document.activeElement!==$('tip')) $('tip').value = S.tipMode==='pct' ? (S.tipPct||'') : (S.tipAmt ? (S.tipAmt/100).toFixed(2) : '');
 }
 let lastSummary = '';
-const short = c => c%100===0 ? '$'+(c/100) : money(c);
+const short = c => c%100===0 ? (c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US') : money(c);
 function buildMessage(r, payer, owing){
   const intro = S.place ? `🧾 The split is in! ${S.place} tab:` : '🧾 The split is in!';
   const head = payer ? `${intro} ${payer.name} paid ${short(r.grand)}` : `${intro} ${short(r.grand)} total`;
@@ -557,7 +569,7 @@ function renderTotals(){
     const isPayer = x.id===S.payer;
     const cents = lineCents(x.lines.map(l=>l.price*l.c/l.k), x.items);
     const lines = x.lines.map((l,i)=>`<div><span>${esc(l.name)}${l.byCount?` <span class="muted">(${l.c} of ${l.k})</span>`:l.k>1?` <span class="muted">(${money(l.price)} ÷ ${l.k})</span>`:''}</span><span class="price">${money(cents[i])}</span></div>`).join('');
-    return `<details class="stub ${isPayer?'payer':''}" data-id="${esc(x.id)}" ${openIds.has(x.id)?'open':''}><summary><span class="who">${esc(x.name)}<small>${isPayer?'Paid the bill':payer?`Owes ${esc(payer.name)}`:'Share'}</small></span><span class="amt price">${money(x.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
+    return `<details class="stub ${isPayer?'payer':''}" data-id="${esc(x.id)}" ${openIds.has(x.id)?'open':''}><summary><span class="who">${esc(x.name)}<small>${isPayer?'Paid the bill':payer?`Owes ${esc(payer.name.split(' ')[0])}`:'Share'}</small></span><span class="amt price">${money(x.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
       <div class="brk">${lines||'<div class="muted">No items assigned</div>'}
       <div class="muted"><span>Items</span><span class="price">${money(x.items)}</span></div>
       <div class="muted"><span>Tax (${S.taxSplit==='prop'?'proportional':'even'})</span><span class="price">${money(x.tax)}</span></div>
@@ -626,16 +638,21 @@ $('items').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.match
 $('items').addEventListener('change', e=>{ if(e.target.dataset.f==='name'){ const li=e.target.closest('.item'), it=S.items.find(i=>i.id===li.dataset.id); if(it && qtyOf(it) !== +li.dataset.q){ li.dataset.q = qtyOf(it); li.querySelector('.chips').outerHTML = itemChips(it); renderTotals(); save(); } } if(e.target.dataset.f==='price'){ const li=e.target.closest('.item'); const it=S.items.find(i=>i.id===li.dataset.id); e.target.value=(it.price/100).toFixed(2); } });
 $('addItem').addEventListener('click', ()=>{ touch(); const it={id:uid(),name:'',price:0,who:[]}; S.items.push(it); renderAll(); document.querySelector(`.item[data-id="${it.id}"] .iname`)?.focus(); });
 $('addPerson').addEventListener('submit', e=>{
-  e.preventDefault(); const name=$('personName').value.trim(); if(!name) return; touch();
+  e.preventDefault(); const name=tidyName($('personName').value); if(!name) return;
+  const dup = S.people.find(p=>sameName(p.name, name));
+  if(dup){ peopleMsg(`${dup.name} is already here. Add a last initial to tell them apart, like "${dup.name} K."`); $('personName').select(); return; }
+  peopleMsg(''); touch();
   const p={id:uid(),name}; S.people.push(p); $('personName').value=''; renderAll(); $('personName').focus();
 });
 // Who paid: 'new' = your name (remembered), 'edit' = rename the payer (remembered if it's you), 'other' = someone else paid this time
 $('payerBox').addEventListener('submit', e=>{
-  e.preventDefault(); const f = e.target, name = $('payerName').value.trim(); if(!name) return; touch();
+  e.preventDefault(); const f = e.target, name = tidyName($('payerName').value); if(!name) return;
   const mode = f.dataset.mode, payer = S.people.find(p=>p.id===S.payer);
+  if(mode==='edit' && payer && S.people.some(p=>p.id!==payer.id && sameName(p.name, name))){ peopleMsg(`${name} is already in the list. Use a different name, like "${name} K."`); $('payerName').select(); return; }
+  peopleMsg(''); touch();
   if(mode==='edit' && payer){ payer.name = name; if(S.me===payer.id || !myName) { S.me = payer.id; rememberMe(name); } }
   else {
-    const same = S.people.find(p=>p.name.toLowerCase()===name.toLowerCase());
+    const same = S.people.find(p=>sameName(p.name, name));
     const p = same || {id:uid(), name}; if(!same) S.people.unshift(p);
     S.payer = p.id;
     if(mode==='new'){ S.me = p.id; rememberMe(name); }
