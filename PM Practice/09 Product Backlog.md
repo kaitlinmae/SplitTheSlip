@@ -35,7 +35,7 @@ Re-ranked Dec 12 after adding B21–B26 (Kaitlin's ideas, Keslin's and Lillian's
 | 3 | B03 | As a payer, I want "Receipt says $X ✓ Matches" next to the bill total | E1 | Bugs #23–25 | Must | 5 | Done (v1.5.0) |
 | 4 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Launch checklist, Retro | Must | 2 | In sprint |
 | 5 | B26 | As a payer, I want step 1 to ask "Who paid the bill?" separately from "Who's splitting it?", with my name remembered | E1 | User Feedback P3 (2 testers) | Must | 3 | Done (v1.6.0) |
-| 7 | B05 | As the owner, I want the Claude key replaced before Feb 28, 2027 | E6 | Decision #40 | Must | 1 | Ready |
+| 6 | B05 | As the owner, I want the Claude key replaced before Feb 28, 2027 | E6 | Decision #40 | Must | 1 | Ready |
 | 7 | B07 | As a screen reader user, I want clear labels and calm progress updates | E6 | Bug #19 | Should | 2 | Ready |
 | 8 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20 | Should | 2 | Ready |
 | 9 | B24 | As a user on the totals step, I want an arrow showing each person's breakdown expands | E6 | Keslin | Should | 1 | Ready |
