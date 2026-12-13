@@ -15,7 +15,7 @@ Every issue found through owner testing and the release review, with its root ca
 | 41 | No thousands separator: "$1250.00" | Money formatting didn't group digits | Shows "$1,250.00" everywhere, in the app and the message (v1.8.1) | Low | Fixed |
 | 40 | Payer chip stretches the full width with an empty purple pill | The chip fills its row | Backlog B34 | Low | Open |
 | 39 | Bottom bar cuts off mid-name with big groups ("Kesli…") | It lists every person | Backlog B35 | Low | Open |
-| 38 | Tap targets under 44px: − / + count buttons 30px, × remove 32px, footer Privacy link 19px tall | Sized for looks, not fingers | Backlog story (raise to 44px) | Low | Open |
+| 38 | Tap targets under 44px: − / + count buttons 30px, × remove 32px, footer Privacy link 19px tall | Sized for looks, not fingers | Backlog B41 (raise to 44px) | Low | Open |
 | 37 | In phone landscape, the welcome screen's main button is entirely off-screen | Penny and the headline fill the short screen | Fold into B31 (welcome thumb zone) | Medium | Open |
 | 36 | Share/Copy button cut off at the bottom of the Send screen on every phone, with no hint to scroll; on iPhone SE half the preview is hidden too | The setup fields push the button below the scrolling area's edge | Fold into B29; a sticky button is the quick fix | Medium | Open |
 | 35 | Step 4 cramped with long payer names: "Owes Maximiliana Rodríguez-" breaks at the hyphen; amount touches the arrow on small Androids | Long subtitle and tight spacing | "Owes" uses the first name on one line; more room before the arrow (v1.8.1) | Medium | Fixed |

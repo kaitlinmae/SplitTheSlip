@@ -70,6 +70,7 @@ Re-ranked Dec 12 after the Sprint 1 review and two UI/UX reviews (Review 1: conv
 | 38 | B18 | As a new user, I want one step at a time | E3 | Roadmap | Could | 8 | Backlog | Nov 28 |
 | 39 | B19 | As a user, I want consistent icons and spacing | E6 | Roadmap | Could | 3 | Backlog | Nov 28 |
 | 40 | B20 | As a returning user, I want a native iPhone app | E3 | Roadmap | Won't (for now) | — | Backlog | Nov 28 |
+| 41 | B41 | As a user, I want every button to be at least 44px to tap (− / + counts, × remove, Privacy link) | E6 | Visual regression pass (bug #38) | Should | 1 | Ready | Dec 12 |
 
 **Proposed next sprints** (decided at each review): **Sprint 3, the loop:** B27 personal link, B28 prefilled Venmo button, B16 funnel counts (10 points), plus quick fixes B32 and B30. **Sprint 4, shareability:** B29 slim Send, B17 share card, B37 send celebration (10 points). **Then:** B38 mark paid and nudge, polish (B31, B33, B35, B36, B34, B40), B39. Split the 8-pointers (B21, B13, B25, B18) before any sprint. Test B28 on real iPhones and Androids.
 
