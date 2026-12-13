@@ -35,10 +35,10 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 
 | Rank | ID | User story | Epic | Source | Priority | Points | Status | Created |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Carried from Sprint 1; v1.8.2 passes in emulators; real Android phone check left | Must | 2 | In sprint | Nov 28 |
-| 2 | B16 | As the PM, I want privacy-friendly counts of visits, splits sent, link opens and friends who start their own split | E5 | Reviews 1–3; Sprint 4 | Must | 3 | Backlog | Nov 28 |
-| 3 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian; replaces B23; Sprint 4 | Must | 5 | Backlog | Dec 12 |
-| 4 | B28 | As a friend on my page, I want "Pay Kaitlin $26.20 on Venmo" with the amount filled in | E4 | Review 2; all 5 testers; Sprint 4 | Must | 2 | Backlog | Dec 12 |
+| 1 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Carried from Sprint 1; v1.8.2 passes in emulators; real Android phone check left | Must | 2 | Ready | Nov 28 |
+| 2 | B16 | As the PM, I want privacy-friendly counts of visits, splits sent, link opens and friends who start their own split | E5 | Reviews 1–3; Sprint 4 | Must | 3 | In sprint | Nov 28 |
+| 3 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian; replaces B23; Sprint 4 | Must | 5 | In sprint | Dec 12 |
+| 4 | B28 | As a friend on my page, I want "Pay Kaitlin $26.20 on Venmo" with the amount filled in | E4 | Review 2; all 5 testers; Sprint 4 | Must | 2 | In sprint | Dec 12 |
 | 5 | B42 | As a payer who eats with the same friends, I want to add "the usual crew" in one tap | E3 | Review 3 (repeat use) | Should | 3 | Backlog | Dec 12 |
 | 6 | B29 | As a payer, I want Send to show the preview and Share right away, and Tax & tip as one line with settings behind an arrow | E7 | Review 1 #2, #6; merges B33 | Should | 5 | Backlog | Dec 12 |
 | 7 | B44 | As a payer, I want my recent splits saved on this phone, so I can reopen last Friday's bill | E4 | Review 3; needed before B38 | Should | 3 | Backlog | Dec 12 |
@@ -56,7 +56,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 | 19 | B13 | As a big group, I want to tap a person and see and pick their items in one place | E3 | Roadmap (cut from 8 to 3) | Could | 3 | Backlog | Nov 28 |
 | 20 | B17 | As a payer, I want to share the split as a picture card | E7 | Decision #10; Review 2; only if B16 shows links aren't opened | Could | 5 | Backlog | Nov 28 |
 
-**Sprint 3, looks designed: shipped Dec 12 as v1.9.0** (B45, B31, B37, 10 points), built ahead of its dates without the rituals; its success test (3 new people tap the main button within 10 seconds, 2 call it polished) is still to run. **Next, Sprint 4, one closed loop** (the first sprint run with real planning, review and retro): B16 counts, B27 personal link, B28 prefilled Venmo button (10 points). Success: one friend opens their link, pays, and starts their own split. **Then:** B42 saved groups, B29 slim Send, B44 recent splits and B38 mark paid. B17 only if B16 shows people aren't opening links. Test B28 on real iPhones and Androids.
+**Sprint 3, looks designed: shipped Dec 12 as v1.9.0** (B45, B31, B37, 10 points), built ahead of its dates without the rituals; its success test (3 new people tap the main button within 10 seconds, 2 call it polished) is still to run. **Sprint 4, one closed loop: planned Dec 13 for Dec 14–20** (see Sprint 4 plan): B16 counts, B27 personal link, B28 prefilled Venmo button (10 points). Success: one friend opens their link, pays, and starts their own split. **Then:** B42 saved groups, B29 slim Send, B44 recent splits and B38 mark paid. B17 only if B16 shows people aren't opening links. Test B28 on real iPhones and Androids.
 
 ## Shipped and removed
 
@@ -132,6 +132,47 @@ Learned: all 5 testers asked for a way to get paid back (answers B11, makes B15 
 - **Stretch:** B06 (shipped early in v1.8.0), then B04 (2).
 
 **Success measure:** 2+ testers pay back using the message link; task 1 timed for every tester.
+
+## Sprint 4 plan
+
+**Sprint goal:** one closed loop. A friend opens their own link, pays you back in one tap, and you can see it happen in the numbers. **Dates:** Mon Dec 14 – Sun Dec 20. **Planned:** 10 points (B16, B27, B28), plus 2 carry-over tests with no points. **Planned on:** Sun Dec 13, the first sprint run with every ritual.
+
+**Order of work:** B16 first, so link opens are counted from day one; then B27; then B28. Test the Venmo button on real phones by Wednesday.
+
+**B16 · Usage counts** (3 points, Must)
+
+- [ ] The app sends anonymous counts to the scan server: welcome views, splits started, splits sent, personal links opened, and splits started by someone who arrived from a shared link
+- [ ] Stored as daily totals only: no names, items, amounts, IP addresses or device IDs
+- [ ] The example bill is counted separately
+- [ ] A stats link only you can open (secret key) shows the last 7 and 30 days
+- [ ] The Privacy sheet says what's counted, in one plain line
+
+**B27 · Each friend's own link** (5 points, Must)
+
+- [ ] Each friend's line in the message ends with their own link
+- [ ] The link holds only that friend's share (items, tax and tip, total), plus who paid and the tab name; nothing is stored on a server
+- [ ] Opening it shows a "Your share" page: Penny, tab name, who paid, their items and total, and "Split your own bill"
+- [ ] Under 500 characters for a 6-item share
+- [ ] Opens correctly in Safari, Chrome and the Instagram in-app browser
+
+**B28 · Pay in one tap** (2 points, Must)
+
+- [ ] With Venmo saved: "Pay Kaitlin $26.20 on Venmo" opens Venmo with the amount and a note filled in
+- [ ] With Zelle saved: the email or phone with a Copy button
+- [ ] Tested on a real iPhone and a real Android phone with the Venmo app
+
+**Carried over** (no points):
+
+- [ ] Sprint 2 review test: 2 testers pay you back through the message; time task 1 in each session
+- [ ] Sprint 3 success test: 3 new people tap the main button within 10 seconds; at least 2 call it polished or ask what it's called
+
+Not carried: B04's real-phone check (back to Ready), the home-screen offer check, and the Sprint 3 review write-up.
+
+**Success measure:** by Dec 20, at least one friend opens their link and pays through the Venmo button, and the counts show the link open.
+
+**Daily check-in** (2 minutes, in your notes): finished yesterday, doing today, what's in the way.
+
+**Sprint review, Sun Dec 20:** demo the full loop with a tester, then show the week's counts. **Retro:** one thing to keep, one to change.
 
 ## Definition of Ready and Done
 
