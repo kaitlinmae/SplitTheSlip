@@ -125,6 +125,11 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .paidtag{min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
 .person button{border:0;background:transparent;cursor:pointer;min-width:32px;min-height:32px;border-radius:50%;color:var(--quiet)}
 .person .star{font-size:17px}
+.pgroup+.pgroup{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.ph3{font-size:16px;font-weight:600;margin:0 0 2px}
+.payrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.person .pname{background:none;border:0;color:inherit;font:inherit;padding:0;min-width:0;min-height:32px;border-radius:6px;cursor:text;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.55)}
+.paypick{margin-top:10px;font-size:13.5px;color:var(--quiet);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .addp{display:flex;gap:8px}
 .addp input,.field input{min-height:44px;border:1px solid transparent;border-radius:12px;padding:0 14px;background:var(--chip);font-size:16px;flex:1}
 .addp input:focus,.field input:focus{background:var(--paper);border-color:var(--accent)}
@@ -250,9 +255,17 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
 
  <section class="slip" aria-labelledby="h-people">
   <h2 id="h-people"><span class="n">1</span>People</h2>
-  <p class="hint">Add everyone at the table. Tap ☆ for whoever paid.</p>
-  <div class="people" id="people"></div>
-  <form class="addp" id="addPerson"><input id="personName" placeholder="Name" autocomplete="off" maxlength="24" aria-label="Person's name"><button class="btn" type="submit">Add</button></form>
+  <div class="pgroup">
+   <h3 class="ph3" id="h-payer">Who paid the bill?</h3>
+   <p class="hint">Usually you. This is who everyone pays back.</p>
+   <div id="payerBox" role="group" aria-labelledby="h-payer"></div>
+  </div>
+  <div class="pgroup">
+   <h3 class="ph3" id="h-others">Who's splitting it?</h3>
+   <p class="hint">Add everyone else at the table.</p>
+   <div class="people" id="people" role="group" aria-labelledby="h-others"></div>
+   <form class="addp" id="addPerson"><input id="personName" placeholder="Name" autocomplete="off" maxlength="24" aria-label="Add someone who's splitting"><button class="btn" type="submit">Add</button></form>
+  </div>
  </section>
 
  <section class="slip" aria-labelledby="h-receipt">
@@ -298,7 +311,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.5.2</p>
+   <p class="ver">v1.6.0</p>
   </div>
  </div>
 </div>
@@ -380,7 +393,7 @@ const SAMPLE = () => {
           {id:uid(),name:'Wagyu don',price:2800,who:[j.id]},{id:uid(),name:'Edamame',price:650,who:[a.id,s.id,j.id]},
           {id:uid(),name:'Sake carafe',price:1800,who:[a.id,j.id]}]};
 };
-const BLANK = () => ({sample:false, people:[], payer:null, tax:0, tipPct:0, tipAmt:0, tipMode:'pct', taxSplit:'even', tipSplit:'even', items:[]});
+const BLANK = () => ({sample:false, people:[], payer:null, me:null, tax:0, tipPct:0, tipAmt:0, tipMode:'pct', taxSplit:'even', tipSplit:'even', items:[]});
 
 function normalize(s){
   if(!s || typeof s!=='object' || !Array.isArray(s.items)) return BLANK();
@@ -391,7 +404,8 @@ function normalize(s){
   s.tipPct = Number.isFinite(s.tipPct) ? Math.min(100,Math.max(0,s.tipPct)) : b.tipPct;
   if(!['pct','amt'].includes(s.tipMode)) s.tipMode = b.tipMode;
   for(const k of ['taxSplit','tipSplit']) if(!['prop','even'].includes(s[k])) s[k] = 'even';
-  if(!s.people.some(p=>p.id===s.payer)) s.payer = s.people[0]?.id || null;
+  if(!s.people.some(p=>p.id===s.payer)) s.payer = null;
+  if(!s.people.some(p=>p.id===s.me)) s.me = null;
   s.receiptTotal = Number.isFinite(s.receiptTotal) && s.receiptTotal > 0 ? Math.round(s.receiptTotal) : null;
   return s;
 }
@@ -400,6 +414,11 @@ let S, loadFailed = false; try{ S = normalize(JSON.parse(localStorage.getItem('s
 const isFresh = s => !!s.sample || (!s.items.length && !s.people.length);
 const APP_URL = 'https://kaitlinmae.github.io/SplitTheSlip';
 let appLinkOn = true; try{ appLinkOn = localStorage.getItem('splitslip_applink') !== '0'; }catch(e){}
+// Your name, remembered on this device only, so you're the payer on every new bill by default
+let myName = ''; try{ myName = localStorage.getItem('splitslip_me') || ''; }catch(e){}
+function rememberMe(name){ myName = name; try{ localStorage.setItem('splitslip_me', name); }catch(e){} }
+function ensureMe(){ if(S.sample || S.people.length || !myName) return; const p = {id:uid(), name:myName}; S.people.push(p); S.payer = p.id; S.me = p.id; }
+let payerMode = null;   // null | 'edit' (rename the payer) | 'other' (someone else paid)
 const save = () => { try{ localStorage.setItem('splitslip', JSON.stringify(S)) }catch(e){} };
 
 function itemDone(it){ const who = it.who.filter(id=>S.people.some(p=>p.id===id)), q = qtyOf(it); return !!who.length && (!q || it.shared || who.length===q); }
@@ -436,9 +455,21 @@ function fitName(el){ el.style.height='auto'; el.style.height=Math.max(40, el.sc
 function fitAllNames(){ document.querySelectorAll('textarea.iname').forEach(fitName); }
 window.addEventListener('resize', fitAllNames);
 function renderPeople(){
-  $('people').innerHTML = S.people.map(p=>`<span class="person ${S.payer===p.id?'payer':''}">${esc(p.name)}
-    ${S.payer===p.id ? '<span class="paidtag" role="img" aria-label="Paid the bill">★</span>' : `<button type="button" class="star" data-act="payer" data-p="${p.id}" aria-pressed="false" aria-label="${esc(p.name)} paid">☆</button>`}
-    <button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<span class="status">No one added yet.</span>';
+  const payer = S.people.find(p=>p.id===S.payer), others = S.people.filter(p=>p.id!==S.payer);
+  let h;
+  if(payer && !payerMode){
+    h = `<div class="payrow"><span class="person payer"><button type="button" class="pname" data-act="editpayer" aria-label="${esc(payer.name)} paid the bill. Edit name">${esc(payer.name)}</button><span class="paidtag" role="img" aria-label="Paid the bill">★</span><button type="button" data-act="rmp" data-p="${payer.id}" aria-label="Remove ${esc(payer.name)}">×</button></span>`
+      + `<button type="button" class="linkbtn" data-act="otherpaid">Someone else paid</button></div>`;
+  } else {
+    const mode = payerMode || (S.me || myName || S.sample ? 'other' : 'new');
+    const val = payerMode==='edit' && payer ? esc(payer.name) : '';
+    const ph = mode==='other' ? 'Who paid?' : 'Your name';
+    h = `<form class="addp" id="payerForm" data-mode="${payerMode==='edit'?'edit':mode}"><input id="payerName" value="${val}" placeholder="${ph}" autocomplete="off" maxlength="24" aria-label="${payerMode==='edit'?'Edit name':ph}"><button class="btn" type="submit">${payerMode==='edit'?'Save':'Set'}</button></form>`;
+    const pickable = payerMode==='edit' ? [] : others;
+    if(pickable.length || payerMode) h += `<div class="paypick">${pickable.length?'Or pick someone:':''}${pickable.map(p=>`<button type="button" class="chip" data-act="pickpayer" data-p="${p.id}">${esc(p.name)}</button>`).join('')}${payerMode && payer?'<button type="button" class="linkbtn" data-act="cancelpayer">Cancel</button>':''}</div>`;
+  }
+  $('payerBox').innerHTML = h;
+  $('people').innerHTML = others.map(p=>`<span class="person">${esc(p.name)}<button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<span class="status">No one added yet.</span>';
 }
 function renderSettings(){
   document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', S[g.dataset.key]===b.dataset.v)));
@@ -506,7 +537,7 @@ function renderTotals(){
   if(showBar){
     const shown = payer ? owing : r.rows;
     $('oweMain').textContent = shown.length ? shown.map(x=>`${x.name} ${money(x.total)}`).join(' · ') : 'Add someone to split with';
-    $('oweSub').textContent = nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Tap ☆ to mark who paid';
+    $('oweSub').textContent = nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Add who paid in step 1';
   }
   // "Back to start" shows until the visitor starts a bill of their own (example, or a blank bill)
   $('exampleBanner').hidden = !S.sample;
@@ -531,8 +562,11 @@ document.addEventListener('click', e=>{
   else if(act==='everyone'){ const it=S.items.find(i=>i.id===b.dataset.item); const all=S.people.every(p=>it.who.includes(p.id)); it.who = all ? [] : S.people.map(p=>p.id);
     renderItems(); fitAllNames(); renderTotals(); save(); document.querySelector(`[data-act="everyone"][data-item="${it.id}"]`)?.focus(); }
   if(act==='del'){ S.items = S.items.filter(i=>i.id!==b.dataset.item); renderAll(); }
-  if(act==='payer'){ S.payer = b.dataset.p; renderAll(); }
-  if(act==='rmp'){ S.people = S.people.filter(p=>p.id!==b.dataset.p); if(S.payer===b.dataset.p) S.payer = S.people[0]?.id||null; renderAll(); }
+  if(act==='payer' || act==='pickpayer'){ S.payer = b.dataset.p; payerMode = null; renderAll(); save(); }
+  if(act==='editpayer'){ payerMode = 'edit'; renderPeople(); $('payerName').focus(); $('payerName').select(); }
+  if(act==='otherpaid'){ payerMode = 'other'; renderPeople(); $('payerName').focus(); }
+  if(act==='cancelpayer'){ payerMode = null; renderPeople(); }
+  if(act==='rmp'){ S.people = S.people.filter(p=>p.id!==b.dataset.p); if(S.payer===b.dataset.p){ S.payer = null; payerMode = null; } if(S.me===b.dataset.p) S.me = null; renderAll(); }
 });
 function renderItemsKeepFocus(btn){ const sel=`[data-item="${btn.dataset.item}"][data-p="${btn.dataset.p}"]`; renderItems(); fitAllNames(); renderTotals(); save(); document.querySelector(sel)?.focus(); }
 $('items').addEventListener('input', e=>{
@@ -546,7 +580,20 @@ $('items').addEventListener('change', e=>{ if(e.target.dataset.f==='name'){ cons
 $('addItem').addEventListener('click', ()=>{ touch(); const it={id:uid(),name:'',price:0,who:[]}; S.items.push(it); renderAll(); document.querySelector(`.item[data-id="${it.id}"] .iname`)?.focus(); });
 $('addPerson').addEventListener('submit', e=>{
   e.preventDefault(); const name=$('personName').value.trim(); if(!name) return; touch();
-  const p={id:uid(),name}; S.people.push(p); if(!S.payer) S.payer=p.id; $('personName').value=''; renderAll(); $('personName').focus();
+  const p={id:uid(),name}; S.people.push(p); $('personName').value=''; renderAll(); $('personName').focus();
+});
+// Who paid: 'new' = your name (remembered), 'edit' = rename the payer (remembered if it's you), 'other' = someone else paid this time
+$('payerBox').addEventListener('submit', e=>{
+  e.preventDefault(); const f = e.target, name = $('payerName').value.trim(); if(!name) return; touch();
+  const mode = f.dataset.mode, payer = S.people.find(p=>p.id===S.payer);
+  if(mode==='edit' && payer){ payer.name = name; if(S.me===payer.id || !myName) { S.me = payer.id; rememberMe(name); } }
+  else {
+    const same = S.people.find(p=>p.name.toLowerCase()===name.toLowerCase());
+    const p = same || {id:uid(), name}; if(!same) S.people.unshift(p);
+    S.payer = p.id;
+    if(mode==='new'){ S.me = p.id; rememberMe(name); }
+  }
+  payerMode = null; renderAll(); save();
 });
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; S[g.dataset.key]=b.dataset.v; renderSettings(); renderTotals(); save(); }));
 $('tax').addEventListener('input', e=>{ S.tax=toCents(e.target.value); renderTotals(); save(); });
@@ -566,7 +613,7 @@ function showUndo(msg, prev){
 }
 $('reset').addEventListener('click', ()=>{
   const prev = S.sample ? null : JSON.stringify(S);
-  S = BLANK(); status(''); $('scanCheer').hidden=true; $('scanChoice').hidden=true; $('fallbackBox').innerHTML=''; renderAll();
+  S = BLANK(); payerMode = null; ensureMe(); status(''); $('scanCheer').hidden=true; $('scanChoice').hidden=true; $('fallbackBox').innerHTML=''; renderAll();
   if(prev) showUndo('Bill cleared.', prev);
 });
 document.querySelectorAll('.scanbtn').forEach(b=>b.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(!scanning) $('file').click(); } }));
@@ -574,9 +621,9 @@ document.querySelectorAll('.scanbtn').forEach(b=>b.addEventListener('keydown', e
 // ---- first screen ----
 function showWelcome(){ $('welcome').hidden=false; $('app').hidden=true; $('owebar').hidden=true; document.body.classList.remove('has-bar'); }
 function hideWelcome(){ if($('welcome').hidden) return; $('welcome').hidden=true; $('app').hidden=false; renderAll(); window.scrollTo(0,0); }
-$('wType').addEventListener('click', ()=>{ S = BLANK(); hideWelcome(); $('personName').focus(); });
+$('wType').addEventListener('click', ()=>{ S = BLANK(); ensureMe(); hideWelcome(); (S.payer ? $('personName') : $('payerName'))?.focus(); });
 $('wExample').addEventListener('click', ()=>{ S = SAMPLE(); hideWelcome(); });
-function backToStart(){ S = BLANK(); save(); hideUndo(); status(''); $('scanCheer').hidden = true; $('scanChoice').hidden = true; showWelcome(); window.scrollTo(0,0); }
+function backToStart(){ S = BLANK(); payerMode = null; save(); hideUndo(); status(''); $('scanCheer').hidden = true; $('scanChoice').hidden = true; showWelcome(); window.scrollTo(0,0); }
 $('exBack').addEventListener('click', backToStart);
 $('backStart').addEventListener('click', ()=>{ S = BLANK(); save(); hideUndo(); status(''); $('scanCheer').hidden = true; $('scanChoice').hidden = true; showWelcome(); window.scrollTo(0,0); });
 
@@ -997,7 +1044,8 @@ async function applyScan(data, usedOcr, opt={}){
     if(tipC){ if(S.tipMode!=='amt'){ S.tipMode='amt'; S.tipAmt=0; } S.tipAmt = (S.tipAmt||0) + tipC; }
   } else {
     const keepPeople = S.sample ? [] : S.people;
-    S = {...(S.sample?BLANK():S), sample:false, people:keepPeople, payer:keepPeople.some(p=>p.id===S.payer)?S.payer:(keepPeople[0]?.id||null), items};
+    S = {...(S.sample?BLANK():S), sample:false, people:keepPeople, payer:keepPeople.some(p=>p.id===S.payer)?S.payer:null, items};
+    ensureMe();
     S.tax = taxC;   // not on the receipt -> $0, never a guess or a leftover
     S.receiptTotal = printedTotal || null;
     if(tipPctR){ S.tipMode='pct'; S.tipPct=tipPctR; S.tipAmt=0; } else if(tipC){ S.tipMode='amt'; S.tipAmt=tipC; S.tipPct=0; } else { S.tipMode='pct'; S.tipPct=0; S.tipAmt=0; }

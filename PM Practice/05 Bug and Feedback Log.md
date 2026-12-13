@@ -6,10 +6,11 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-25 of 29 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
+26 of 30 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
+| 30 | Still confusing who paid vs who's splitting in step 1 (second tester) | One list mixed the payer with everyone else; the star had to be learned | Step 1 split into "Who paid the bill?" and "Who's splitting it?"; payer name remembered | Medium | Fixed |
 | 29 | Tip and paid total ($124.02) not detected from the Amount / Tip / Payment row | The reader lost the "10" in $107.25, so tip + amount didn't add up; and since items matched the subtotal, the read counted as good and Claude never double-checked | Match tip + an already-found total to the payment; reads with a missed tip or an unexplained bigger total go to Claude | High | Fixed |
 | 28 | Hard to tell who paid in the People step (user feedback) | Payer only had a faint lavender outline and a purple star next to grey stars | Solid purple chip with a filled ★; outline ☆ on everyone else ("Paid" label dropped in 1.4.2) | Medium | Fixed |
 | 27 | Can't split a multi-quantity item unevenly (3 tacos: 2 for one person, 1 for another), so totals were off | Shared items always split evenly between the people tapped | Items with a quantity get per-person counts (− / +); Send waits until they add up | High | Fixed |
