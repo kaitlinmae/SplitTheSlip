@@ -321,7 +321,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.7.0</p>
+   <p class="ver">v1.7.1</p>
   </div>
  </div>
 </div>
@@ -513,7 +513,7 @@ function renderSettings(){
 let lastSummary = '';
 const short = c => c%100===0 ? '$'+(c/100) : money(c);
 function buildMessage(r, payer, owing){
-  const intro = S.place ? `🧾 ${S.place} tab:` : '🧾 The split is in!';
+  const intro = S.place ? `🧾 The split is in! ${S.place} tab:` : '🧾 The split is in!';
   const head = payer ? `${intro} ${payer.name} paid ${short(r.grand)}` : `${intro} ${short(r.grand)} total`;
   return [head,
     ...(payer ? owing : r.rows).map(x=>`${x.name}: ${short(x.total)}`),
