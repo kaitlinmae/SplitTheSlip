@@ -2,12 +2,14 @@
 
 Nov 26, 2026 · Kaitlin Mae Frani
 
-46 product and technical decisions from the Nov 24 requirements session, the Nov 26 build and the Tier 1 feature brief, newest first, with the options weighed and the reason for each. Decision #28 reversed #6, and #29 confirmed it after the owner revisited the original reasoning.
+48 product and technical decisions from the Nov 24 requirements session, the Nov 26 build and the Tier 1 feature brief, newest first, with the options weighed and the reason for each. Decision #28 reversed #6, and #29 confirmed it after the owner revisited the original reasoning.
 
 ## Decisions
 
 | # | Date | Decision | Options considered | Why |
 | --- | --- | --- | --- | --- |
+| 48 | Dec 12 | Keep the pastel palette and Penny's personality, but give each colour one meaning; Penny used at key moments (scanning, sending) | One colour for everything (Review 1); shrinking Penny 40% | A group-chat product spreads through character and screenshots; the problem was colour without meaning, not colour |
+| 47 | Dec 12 | Keep the "Add app link" switch, and make the link worth keeping on (each friend's own breakdown and a pay button) | Remove the switch to force the link (Review 1) | Hiding the off switch reads as a dark pattern; a useful link gets shared on its own |
 | 46 | Dec 12 | Pay-back info: Venmo and Zelle (either or both), set up on the Send step, one profile link for the group, added only when you paid | Cash App too; per-person amount links; setup in step 1 | All 5 testers asked for pay-back; Venmo and Zelle are what testers named. Amount links aren't reliable across apps; someone else's bill shouldn't carry your handle |
 | 45 | Dec 12 | Split step 1 into "Who paid the bill?" and "Who's splitting it?"; remember the payer's name on the device; "Someone else paid" changes only this bill | Keep one list with stars; add a "Me" button; ask for the payer's name every time | 2 testers confused payer and people; two separate questions match how people think. Remembering the name saves typing; changing the payer once shouldn't overwrite "you" |
 | 44 | Nov 28 | Mark the payer with a solid chip and filled ★, no word | "★ Paid"; "Paid the bill"; "Got the bill"; "Payer" | "Paid" can read as "settled up" in a bill-splitting app; the star plus the hint and the bar's "Alex paid $X" carry the meaning without a label |
