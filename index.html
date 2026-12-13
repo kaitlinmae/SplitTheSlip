@@ -44,18 +44,17 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:520px;margin:0 auto;padding:28px 16px 64px}
-header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 4px 18px}
-h1{font-size:30px;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.02em}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 12px}
+h1{font-size:22px;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.02em}
 h1 span{color:var(--accent-text)}
 .sub{color:var(--quiet);margin:4px 0 0;font-size:15px}
 .slip{background:var(--paper);border-radius:20px;padding:22px 20px;margin-bottom:16px;
  box-shadow:0 1px 2px rgba(60,50,90,.04),0 10px 28px -18px rgba(60,50,90,.2)}
 h2{font-size:17px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:10px}
 h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lav);color:var(--ink);font-size:13px;font-weight:600;flex:none}
-section:nth-of-type(2) h2 .n{background:var(--peach)}
-section:nth-of-type(3) h2 .n{background:var(--mint)}
-section:nth-of-type(4) h2 .n{background:var(--sky)}
+h2 .n.done{background:var(--mint);color:var(--good);font-size:14px}
+/* Colour jobs: purple = tap this or selected · mint = done, settled, matches · peach/amber = check this · lavender = neutral */
 .hint{color:var(--quiet);font-size:14px;margin:0 0 14px}
 .mono,.price{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
 button,input,select{font:inherit;color:inherit}
@@ -109,6 +108,8 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .del::after,.chip.qty .st::after,.person button:not(.pname)::after,.rcheck .linkbtn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 .chip.qty .st,.person button:not(.pname),.rcheck .linkbtn{position:relative}
 .chip.qty .st{flex:none}
+.chip.qty{max-width:100%}
+.chip.qty .qn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip.qty .n{min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
 .qnote{flex-basis:100%;font-size:12.5px;color:var(--quiet);margin-top:2px}
 .qnote.warn{color:var(--warn)}.qnote.ok{color:var(--good)}
@@ -171,16 +172,20 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .foot{text-align:center;font-size:12.5px;color:var(--quiet);margin:28px 0 0}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px 24px;box-sizing:border-box;text-align:center}
+.welcome{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center}
 .welcome[hidden],.owebar[hidden],.sheet-back[hidden],.cheer[hidden]{display:none}
-.w-inner{max-width:360px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;margin:auto 0}
+.w-inner{max-width:360px;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px}
+.w-top{display:flex;flex-direction:column;align-items:center;gap:10px;margin:auto 0}
+.w-actions{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.w-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.w-alt .btn{width:100%;justify-content:center}
 .w-brand{margin:6px 0 0;color:var(--accent-text);font-weight:600;font-size:14px}
 .w-title{font-size:34px;line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:600}
 .w-sub{margin:0 0 10px;color:var(--quiet);font-size:15px}
 .w-scan{width:100%;justify-content:center;min-height:54px;font-size:17px;gap:8px}
 .w-hint{margin:-2px 0 2px;color:var(--quiet);font-size:13px}
-@media (max-height:520px){.welcome{padding:14px 20px 12px}.welcome .penny{width:62px;height:79px}.w-inner{gap:6px}.w-title{font-size:24px}.w-title br{display:none}.w-sub{margin-bottom:4px}.w-scan{min-height:48px}.welcome .foot{margin-top:10px}}
-.w-trust{margin:12px 0 0;color:var(--quiet);font-size:13px}
+@media (max-height:520px){.welcome{padding:14px 20px 12px}.welcome .penny{width:62px;height:79px}.w-inner,.w-top,.w-actions{gap:6px}.w-title{font-size:24px}.w-title br{display:none}.w-sub{margin-bottom:4px}.w-scan{min-height:48px}.welcome .foot{margin-top:10px}}
+.w-trust{margin:4px 0 0;color:var(--quiet);font-size:13px}
 .linkbtn.quiet{color:var(--quiet);font-weight:500}
 .exbanner{position:sticky;top:8px;z-index:15;display:flex;align-items:center;gap:10px;background:var(--lav);border:1.5px solid var(--accent);border-radius:16px;padding:10px 12px;margin:0 0 14px;box-shadow:0 8px 20px -14px rgba(60,50,90,.45)}
 .exbanner .penny{flex:none}
@@ -209,6 +214,22 @@ body.has-bar .wrap{padding-bottom:132px}
 .sheet .prose .ver{margin-top:16px;font-size:12px;color:var(--quiet)}
 .footlink{background:none;border:0;padding:14px 6px;margin:-14px -6px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .sheet .penny{position:absolute;right:58px;top:6px;width:40px;height:51px}
+.sheet.is-sent .sbody,.sheet.is-sent .sfoot,.sheet.is-sent>.penny,.sheet.is-sent #sendTitle{display:none}
+.sheet.is-sent>.row{justify-content:flex-end!important}
+.sent{text-align:center;padding:0 4px 4px;display:flex;flex-direction:column;align-items:center}
+.sent[hidden]{display:none}
+.sent-penny svg{display:block;width:96px;height:122px;margin:0 auto}
+.sent-title{margin:6px 0 0;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.sent-amt{margin:10px 0 0;padding:8px 16px;border-radius:999px;background:var(--mint);color:var(--good);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.sent-amt:empty{display:none}
+.sent-sub{margin:8px 0 0;color:var(--quiet);font-size:14px}
+.a2hs{width:100%;margin-top:18px;padding:14px;border-radius:16px;background:var(--lav)}
+.a2hs[hidden]{display:none}
+.a2hs-t{margin:0;font-size:14.5px;font-weight:500}
+.a2hs-ios{margin:8px 0 0;font-size:14px}
+.a2hs .linkbtn{margin-top:4px}
+.sent .btn.wide{margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.sent:not([hidden]) .sent-penny svg{animation:hop .6s ease-out}}
 .sheet .btn.wide{width:100%;justify-content:center;margin-top:10px}
 .msg{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:14px;padding:12px 14px;font:14px/1.5 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
 .msg .lnk{color:var(--quiet)}
@@ -245,21 +266,23 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
 <input type="file" id="file" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
 <main class="welcome" id="welcome" hidden>
  <div class="w-inner">
+ <div class="w-top">
   <svg class="penny" viewBox="100 88 180 228" width="132" height="168" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><path d="M156 226 h68 v66 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7z" fill="#fff" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><rect x="166" y="238" width="30" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="238" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="250" width="24" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="250" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="262" width="48" height="2" rx="1" fill="#b9a6ee"/><path d="M183 273 l5 5 l10 -10" fill="none" stroke="#3f8f66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="154" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="226" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
   <p class="w-brand">Split the Slip</p>
   <h1 class="w-title">Split any bill <br>in 30 seconds</h1>
   <p class="w-sub">Add the receipt, tap who had what, send everyone their total.</p>
+ </div>
+ <div class="w-actions">
   <label class="btn primary w-scan scanbtn" for="file" role="button" tabindex="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Add receipt photo</label>
   <p class="w-hint">Take a photo or choose one from your library</p>
-  <button type="button" class="linkbtn" id="wType">or type it in</button>
+  <div class="w-alt"><button type="button" class="btn" id="wType">Type it in</button><button type="button" class="btn" id="wExample">See an example</button></div>
   <p class="w-trust">Free · No sign-up · Nothing to download</p>
-  <button type="button" class="linkbtn quiet" id="wExample">See an example</button>
  </div>
  <footer class="foot">© 2026 Kaitlin Mae Frani. All rights reserved. · <button type="button" class="footlink" data-privacy>Privacy</button></footer>
 </main>
 <div class="wrap" id="app">
  <header>
-  <div><h1>Split the <span>Slip</span></h1><p class="sub">Add the receipt, tap who had what, send the totals.</p></div>
+  <h1>Split the <span>Slip</span></h1>
  </header>
  <div class="topbar">
   <label class="btn primary scanbtn" id="uploadBtn" for="file" role="button" tabindex="0">Add receipt photo</label>
@@ -277,7 +300,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
  <p class="sample startnote" id="sampleNote"><button type="button" class="linkbtn" id="backStart">← Back to start</button></p>
 
  <section class="slip" aria-labelledby="h-people">
-  <h2 id="h-people"><span class="n">1</span>People</h2>
+  <h2 id="h-people"><span class="n" data-n="1">1</span>People</h2>
   <div class="pgroup">
    <h3 class="ph3" id="h-payer">Who paid the bill?</h3>
    <p class="hint">Usually you. This is who everyone pays back.</p>
@@ -293,7 +316,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
  </section>
 
  <section class="slip" aria-labelledby="h-receipt">
-  <h2 id="h-receipt"><span class="n">2</span>Receipt</h2>
+  <h2 id="h-receipt"><span class="n" data-n="2">2</span>Receipt</h2>
   <p class="hint">Tap names to say who had what. Scan a photo at the top, or add items by hand.</p>
   <ul class="items" id="items"></ul>
   <div class="row" style="margin-top:10px"><button class="btn small" id="addItem" type="button">+ Add item</button><label class="linkbtn scanbtn" id="scanAgain" for="file" role="button" tabindex="0">Add another photo</label></div>
@@ -302,7 +325,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
  </section>
 
  <section class="slip" aria-labelledby="h-tax">
-  <h2 id="h-tax"><span class="n">3</span>Tax &amp; tip</h2>
+  <h2 id="h-tax"><span class="n" data-n="3">3</span>Tax &amp; tip</h2>
   <p class="hint">Even splits tax and tip equally. Proportional means you pay more if you ordered more.</p>
   <div class="settings">
    <div class="setting"><label class="lbl" for="tax">Tax</label>
@@ -318,7 +341,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
  </section>
 
  <section class="slip" aria-labelledby="h-res">
-  <h2 id="h-res"><span class="n">4</span>Who owes what</h2>
+  <h2 id="h-res"><span class="n" data-n="4">4</span>Who owes what</h2>
   <p class="hint">Tap a name to see the math.</p>
   <div class="results" id="results"></div>
   <div class="row" style="margin-top:14px"><button class="btn primary" id="openSend" type="button">Send the split</button></div>
@@ -335,7 +358,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.8.3</p>
+   <p class="ver">v1.9.0</p>
   </div>
  </div>
 </div>
@@ -361,6 +384,20 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <button class="btn wide" id="copyBtn" type="button">Copy text</button>
   <p class="copied" id="copied" aria-live="polite" style="margin:8px 0 0;text-align:center"></p>
   <div id="fallbackBox"></div>
+  </div>
+  <div class="sent" id="sentView" role="status" hidden>
+   <div class="sent-penny" aria-hidden="true"></div>
+   <p class="sent-title" id="sentTitle">Sent! 🎉</p>
+   <p class="sent-amt" id="sentAmt"></p>
+   <p class="sent-sub" id="sentSub"></p>
+   <div class="a2hs" id="a2hs" hidden>
+    <p class="a2hs-t">Keep Split the Slip one tap away for next time.</p>
+    <button type="button" class="btn primary wide" id="a2hsBtn" hidden>Add to home screen</button>
+    <p class="a2hs-ios" id="a2hsIos" hidden>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span>, then <b>Add to Home Screen</b>.</p>
+    <button type="button" class="linkbtn quiet" id="a2hsNo">Not now</button>
+   </div>
+   <button type="button" class="btn wide" id="sentDone">Done</button>
+   <button type="button" class="linkbtn" id="sentBack">Back to the message</button>
   </div>
  </div>
 </div>
@@ -494,7 +531,7 @@ function itemChips(it){
       if(!q) return `<button type="button" class="chip" data-act="assign" data-item="${it.id}" data-p="${p.id}" aria-pressed="${who.includes(p.id)}">${esc(p.name)}</button>`;
       const c = it.shared ? 0 : who.filter(x=>x===p.id).length;
       if(!c) return `<button type="button" class="chip" data-act="qadd" data-item="${it.id}" data-p="${p.id}" aria-pressed="false">${esc(p.name)}</button>`;
-      return `<span class="chip qty" role="group" aria-label="${esc(p.name)} had ${c}">${esc(p.name)}<button type="button" class="st" data-act="qminus" data-item="${it.id}" data-p="${p.id}" aria-label="One less for ${esc(p.name)}">−</button><span class="n">${c}</span><button type="button" class="st" data-act="qplus" data-item="${it.id}" data-p="${p.id}" aria-label="One more for ${esc(p.name)}">+</button></span>`;
+      return `<span class="chip qty" role="group" aria-label="${esc(p.name)} had ${c}"><span class="qn">${esc(p.name)}</span><button type="button" class="st" data-act="qminus" data-item="${it.id}" data-p="${p.id}" aria-label="One less for ${esc(p.name)}">−</button><span class="n">${c}</span><button type="button" class="st" data-act="qplus" data-item="${it.id}" data-p="${p.id}" aria-label="One more for ${esc(p.name)}">+</button></span>`;
     };
     const chips = S.people.map(personChip).join('')
       + (S.people.length>1 ? `<button type="button" class="chip everyone" data-act="everyone" data-item="${it.id}" aria-pressed="${all}" aria-label="Everyone had ${esc(it.name||'this item')}">Everyone</button>` : '');
@@ -534,7 +571,7 @@ function renderPeople(){
     if(pickable.length || payerMode) h += `<div class="paypick">${pickable.length?'Or pick someone:':''}${pickable.map(p=>`<button type="button" class="chip" data-act="pickpayer" data-p="${p.id}">${esc(p.name)}</button>`).join('')}${payerMode && payer?'<button type="button" class="linkbtn" data-act="cancelpayer">Cancel</button>':''}</div>`;
   }
   $('payerBox').innerHTML = h;
-  $('people').innerHTML = others.map(p=>`<span class="person"><span class="pn">${esc(p.name)}</span><button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<span class="status">No one added yet.</span>';
+  $('people').innerHTML = others.map(p=>`<span class="person"><span class="pn">${esc(p.name)}</span><button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || `<span class="status">${payer ? 'Just you so far. Who else ate?' : 'No one added yet.'}</span>`;
 }
 function renderSettings(){
   document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', S[g.dataset.key]===b.dataset.v)));
@@ -597,6 +634,8 @@ function renderTotals(){
   }
   $('propNote').hidden = !(nU && S.people.length && ((S.taxSplit==='prop' && S.tax) || (S.tipSplit==='prop' && r.tip)));
   const canSend = !!lastSummary && !nU && owing.length > 0;
+  const step = (id, ok) => { const n = document.querySelector(`#${id} .n`); if(!n) return; n.classList.toggle('done', !!ok); n.textContent = ok ? '✓' : n.dataset.n; n.setAttribute('aria-label', ok ? `Step ${n.dataset.n}, done` : `Step ${n.dataset.n}`); };
+  step('h-people', payer && S.people.length > 1); step('h-receipt', S.items.length && !nU); step('h-tax', S.items.length && !nU && !(rc && rc.diff)); step('h-res', canSend);
   const waitLabel = nU ? `Assign ${nU} item${nU>1?'s':''} first` : '';
   $('openSend').disabled = !canSend; $('openSend').textContent = waitLabel || 'Send the split';
   $('barSend').disabled = !canSend; $('barSend').textContent = waitLabel || 'Send';
@@ -609,7 +648,8 @@ function renderTotals(){
     $('oweMain').textContent = !shown.length ? 'Add someone to split with'
       : (payer && shown.length >= 3) ? `${shown.length} friends owe ${owedTo} ${money(shown.reduce((a,x)=>a+x.total,0))}`
       : shown.map(x=>`${x.name} ${money(x.total)}`).join(' · ');
-    $('oweSub').textContent = nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Add who paid in step 1';
+    const oneLeft = nU===1 && tidyName(r.unassigned[0].name);
+    $('oweSub').textContent = oneLeft ? `Who had the ${oneLeft.length>28 ? oneLeft.slice(0,27)+'…' : oneLeft}? 👀` : nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Add who paid in step 1';
   }
   // "Back to start" shows until the visitor starts a bill of their own (example, or a blank bill)
   $('exampleBanner').hidden = !S.sample;
@@ -708,7 +748,7 @@ $('backStart').addEventListener('click', ()=>{ S = BLANK(); save(); hideUndo(); 
 let lastFocus = null;
 async function copyMessage(){
   $('copied').textContent=''; $('fallbackBox').innerHTML='';
-  const done = () => { $('copied').textContent='Copied! Paste it in your group chat.'; };
+  const done = () => { $('copied').textContent='Copied! Paste it in your group chat.'; celebrate('copy'); };
   try{ await navigator.clipboard.writeText(lastSummary); done(); return; }catch(e){}
   if(legacyCopy(lastSummary)){ done(); return; }
   const t=document.createElement('textarea'); t.className='fallback'; t.value=lastSummary; t.readOnly=true; t.setAttribute('aria-label','Message to copy'); $('fallbackBox').appendChild(t); t.focus(); t.setSelectionRange(0, t.value.length); $('copied').textContent='Press and hold the text below to copy it.';
@@ -729,10 +769,35 @@ function openSheet(){
   renderPayHint(); renderTotals(); renderPreview();
   $('shareBtn').hidden = !navigator.share;
   $('copyBtn').classList.toggle('primary', !navigator.share);
-  $('sendSheet').hidden = false; const sb = document.querySelector('#sendSheet .sbody'); sb.scrollTop = 0; sb.classList.remove('scrolled');
+  endSent(); $('sendSheet').hidden = false; const sb = document.querySelector('#sendSheet .sbody'); sb.scrollTop = 0; sb.classList.remove('scrolled');
   ($('shareBtn').hidden ? $('copyBtn') : $('shareBtn')).focus({preventScroll:true});
 }
-function closeSheet(){ $('sendSheet').hidden = true; lastFocus?.focus?.(); }
+function closeSheet(){ $('sendSheet').hidden = true; endSent(); lastFocus?.focus?.(); }
+// ---- B37: celebrate after sending, then offer the home screen once ----
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt = e; });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const iosSafari = /iP(hone|ad|od)/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|Line\/|TikTok|Snapchat/.test(ua);
+function a2hsSeen(){ try{ return localStorage.getItem('splitslip_a2hs') === '1'; }catch(e){ return true; } }
+function a2hsDone(){ try{ localStorage.setItem('splitslip_a2hs','1'); }catch(e){} $('a2hs').hidden = true; }
+function celebrate(how){
+  const r = compute(S), payer = S.people.find(p=>p.id===S.payer), owing = r.rows.filter(x=>x.id!==S.payer);
+  const back = owing.reduce((a,x)=>a+x.total,0), mine = payer && (payer.id===S.me || (!S.me && !S.sample));
+  $('sentTitle').textContent = how==='copy' ? 'Copied! 🎉' : 'Sent! 🎉';
+  $('sentAmt').textContent = payer && back ? (mine ? `You'll get ${money(back)} back` : `${payer.name} gets ${money(back)} back`) : '';
+  $('sentSub').textContent = how==='copy' ? 'Paste it in your group chat.' : `${owing.length} friend${owing.length===1?'':'s'} can see what they owe.`;
+  const pen = document.querySelector('.welcome .penny');
+  if(pen && !$('sentView').querySelector('svg')) { const c = pen.cloneNode(true); c.setAttribute('class','sent-svg'); c.removeAttribute('width'); c.removeAttribute('height'); document.querySelector('.sent-penny').appendChild(c); }
+  const offer = !isStandalone() && !a2hsSeen() && !S.sample && (installEvt || iosSafari);
+  $('a2hs').hidden = !offer; $('a2hsBtn').hidden = !installEvt; $('a2hsIos').hidden = !!installEvt || !iosSafari;
+  document.querySelector('#sendSheet .sheet').classList.add('is-sent'); $('sentView').hidden = false; $('sentDone').focus({preventScroll:true});
+}
+function endSent(){ document.querySelector('#sendSheet .sheet').classList.remove('is-sent'); $('sentView').hidden = true; }
+$('sentDone').addEventListener('click', closeSheet);
+$('sentBack').addEventListener('click', ()=>{ endSent(); $('copyBtn').focus({preventScroll:true}); });
+$('a2hsNo').addEventListener('click', a2hsDone);
+$('a2hsBtn').addEventListener('click', async ()=>{ const e = installEvt; installEvt = null; if(!e) return; try{ e.prompt(); await e.userChoice; }catch(_){} a2hsDone(); });
 $('barSend').addEventListener('click', openSheet);
 $('openSend').addEventListener('click', openSheet);
 $('closeSend').addEventListener('click', closeSheet);
@@ -747,7 +812,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('privacyShee
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('sendSheet').hidden) closeSheet(); });
 $('copyBtn').addEventListener('click', copyMessage);
 $('shareBtn').addEventListener('click', async ()=>{
-  try{ await navigator.share({text: lastSummary}); }
+  try{ await navigator.share({text: lastSummary}); celebrate('share'); }
   catch(e){ if(!e || e.name!=='AbortError') copyMessage(); }
 });
 function renderPayHint(){
@@ -782,7 +847,13 @@ setTimeout(useOcr, 8000);
 
 // Pinned exact versions + integrity hash: a new or tampered release can't change what runs here.
 const TESS = {base:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1', core:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1', sri:'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'};
-let tessP = null;
+let tessP = null, warmW = null;
+const ocrLog = m=>{ if(m.status==='recognizing text' && scanning) status(`Reading receipt… ${Math.round((m.progress||0)*100)}%`); };
+const newWorker = T => T.createWorker('eng', 1, {workerPath:TESS.base+'/dist/worker.min.js', corePath:TESS.core, logger: ocrLog});
+// Start the reader as soon as someone reaches for "Add receipt photo", so it loads while they pick a photo.
+function warmReader(){ if(warmW || scanning) return; warmW = loadTesseract().then(newWorker).catch(()=>{ warmW = null; return null; }); }
+document.querySelectorAll('.scanbtn').forEach(b=>['pointerdown','focus'].forEach(ev=>b.addEventListener(ev, warmReader, {passive:true})));
+(window.requestIdleCallback || (f=>setTimeout(f,1500)))(()=>loadTesseract().catch(()=>{}));
 function loadTesseract(){
   if(window.Tesseract) return Promise.resolve(window.Tesseract);
   return tessP || (tessP = new Promise((res,rej)=>{
@@ -1068,8 +1139,8 @@ async function readWithOcr(file, opt={}){
   const T = await loadTesseract();
   status('Cleaning up the photo…');
   await new Promise(r=>setTimeout(r,30));
-  const worker = await T.createWorker('eng', 1, {workerPath:TESS.base+'/dist/worker.min.js', corePath:TESS.core,
-    logger: m=>{ if(m.status==='recognizing text') status(`Reading receipt… ${Math.round((m.progress||0)*100)}%`); }});
+  const warm = warmW; warmW = null;
+  const worker = (warm && await warm) || await newWorker(T);
   try{
     await worker.setParameters({tessedit_pageseg_mode: '6', preserve_interword_spaces:'1'});
     // Try the receipt-only crop straightened, then turned 180°, then a quarter turn either way
