@@ -97,7 +97,7 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .brk .price{padding-left:8px;flex:none}
 .brk div>span:first-child .muted{white-space:nowrap}
 .itop input.price{text-align:right}
-.del{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--quiet);cursor:pointer;font-size:20px;line-height:1}
+.del{position:relative;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--quiet);cursor:pointer;font-size:20px;line-height:1}
 .del:hover{background:var(--chip);color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid transparent;background:var(--chip);cursor:pointer;font-size:14px;font-weight:500;transition:background .15s}
@@ -106,6 +106,9 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .share-note{font-size:12.5px;color:var(--quiet);margin-left:4px;align-self:center}
 .chip.qty{display:inline-flex;align-items:center;gap:6px;padding:0 4px 0 14px;background:var(--accent-text);border-color:var(--accent-text);color:var(--chip-on-ink);cursor:default}
 .chip.qty .st{width:30px;height:30px;border-radius:999px;border:0;background:rgba(255,255,255,.24);color:inherit;font:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.del::after,.chip.qty .st::after,.person button:not(.pname)::after,.rcheck .linkbtn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.chip.qty .st,.person button:not(.pname),.rcheck .linkbtn{position:relative}
+.chip.qty .st{flex:none}
 .chip.qty .n{min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
 .qnote{flex-basis:100%;font-size:12.5px;color:var(--quiet);margin-top:2px}
 .qnote.warn{color:var(--warn)}.qnote.ok{color:var(--good)}
@@ -176,6 +179,7 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .w-sub{margin:0 0 10px;color:var(--quiet);font-size:15px}
 .w-scan{width:100%;justify-content:center;min-height:54px;font-size:17px;gap:8px}
 .w-hint{margin:-2px 0 2px;color:var(--quiet);font-size:13px}
+@media (max-height:520px){.welcome{padding:14px 20px 12px}.welcome .penny{width:62px;height:79px}.w-inner{gap:6px}.w-title{font-size:24px}.w-title br{display:none}.w-sub{margin-bottom:4px}.w-scan{min-height:48px}.welcome .foot{margin-top:10px}}
 .w-trust{margin:12px 0 0;color:var(--quiet);font-size:13px}
 .linkbtn.quiet{color:var(--quiet);font-weight:500}
 .exbanner{position:sticky;top:8px;z-index:15;display:flex;align-items:center;gap:10px;background:var(--lav);border:1.5px solid var(--accent);border-radius:16px;padding:10px 12px;margin:0 0 14px;box-shadow:0 8px 20px -14px rgba(60,50,90,.45)}
@@ -198,21 +202,25 @@ body.has-bar .wrap{padding-bottom:132px}
 .owebar .btn{flex:none}
 .btn:disabled,.btn[aria-disabled=true]{opacity:1;background:var(--chip);color:var(--quiet);cursor:default}
 .sheet-back{position:fixed;inset:0;z-index:30;background:rgba(40,34,58,.42);display:flex;align-items:flex-end;justify-content:center}
-.sheet{position:relative;background:var(--paper);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box}
+.sheet{position:relative;background:var(--paper);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
+.sheet>.row{flex:none}
 .sheet h2{margin:0;font-size:18px}
 .sheet .prose p{margin:12px 0 0;font-size:15px;line-height:1.5}
 .sheet .prose .ver{margin-top:16px;font-size:12px;color:var(--quiet)}
-.footlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.footlink{background:none;border:0;padding:14px 6px;margin:-14px -6px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .sheet .penny{position:absolute;right:58px;top:6px;width:40px;height:51px}
 .sheet .btn.wide{width:100%;justify-content:center;margin-top:10px}
 .msg{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:14px;padding:12px 14px;font:14px/1.5 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
 .msg .lnk{color:var(--quiet)}
 .msg .pay{color:var(--accent-text);font-weight:500}
-.sbody{max-height:calc(86vh - 60px);overflow-y:auto;margin:0 -4px;padding:0 4px}
+.sbody{flex:1 1 auto;min-height:0;overflow-y:auto;margin:10px -18px 0;padding:0 18px 4px;border-top:1px solid transparent;transition:border-color .15s}
+.sbody.scrolled{border-top-color:var(--rule)}
+.sfoot{flex:none;margin:0 -18px;padding:4px 18px 0;border-top:1px solid var(--rule)}
+.sfoot .fallback{min-height:96px;max-height:30vh}
 .slab{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
 .sin{width:100%;box-sizing:border-box;min-height:44px;border:1px solid transparent;border-radius:12px;padding:0 14px;background:var(--chip);font-size:16px;color:var(--ink)}
 .sin:focus{background:var(--paper);border-color:var(--accent);outline:none}
-.payrow{display:grid;gap:8px}
+.payfields{display:grid;gap:8px}
 .payfield{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;font-size:14px;color:var(--quiet)}
 .shint{font-size:12.5px;color:var(--quiet);margin:6px 0 0}
 .stub .chev{color:var(--quiet);font-size:20px;line-height:1;transition:transform .2s;margin-left:2px;flex:none}
@@ -239,7 +247,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
  <div class="w-inner">
   <svg class="penny" viewBox="100 88 180 228" width="132" height="168" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><path d="M156 226 h68 v66 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7z" fill="#fff" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><rect x="166" y="238" width="30" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="238" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="250" width="24" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="250" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="262" width="48" height="2" rx="1" fill="#b9a6ee"/><path d="M183 273 l5 5 l10 -10" fill="none" stroke="#3f8f66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="154" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="226" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
   <p class="w-brand">Split the Slip</p>
-  <h1 class="w-title">Split any bill<br>in 30 seconds</h1>
+  <h1 class="w-title">Split any bill <br>in 30 seconds</h1>
   <p class="w-sub">Add the receipt, tap who had what, send everyone their total.</p>
   <label class="btn primary w-scan scanbtn" for="file" role="button" tabindex="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Add receipt photo</label>
   <p class="w-hint">Take a photo or choose one from your library</p>
@@ -327,7 +335,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.8.2</p>
+   <p class="ver">v1.8.3</p>
   </div>
  </div>
 </div>
@@ -339,18 +347,20 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <label class="slab" for="placeName">Name the tab</label>
   <input class="sin" id="placeName" placeholder="Restaurant (optional)" autocomplete="off" maxlength="40">
   <p class="slab" id="payLab">How should friends pay you back?</p>
-  <div class="payrow" role="group" aria-labelledby="payLab">
+  <div class="payfields" role="group" aria-labelledby="payLab">
    <label class="payfield"><span>Venmo</span><input class="sin" id="payVenmo" placeholder="@username" autocomplete="off" autocapitalize="off" maxlength="40"></label>
    <label class="payfield"><span>Zelle</span><input class="sin" id="payZelle" placeholder="Email or phone" autocomplete="off" autocapitalize="off" maxlength="60"></label>
   </div>
   <p class="shint" id="payHint"></p>
   <label class="toggle" id="payToggle"><span>Add pay-back info to this message</span><input type="checkbox" id="payOn" checked><span class="sw" aria-hidden="true"></span></label>
+  <label class="toggle"><span>Add app link</span><input type="checkbox" id="appLink"><span class="sw" aria-hidden="true"></span></label>
   <div class="msg" id="msgPreview"></div>
+  </div>
+  <div class="sfoot">
   <button class="btn primary wide" id="shareBtn" type="button">Share to group chat</button>
   <button class="btn wide" id="copyBtn" type="button">Copy text</button>
   <p class="copied" id="copied" aria-live="polite" style="margin:8px 0 0;text-align:center"></p>
   <div id="fallbackBox"></div>
-  <label class="toggle"><span>Add app link</span><input type="checkbox" id="appLink"><span class="sw" aria-hidden="true"></span></label>
   </div>
  </div>
 </div>
@@ -595,7 +605,10 @@ function renderTotals(){
   $('owebar').hidden = !showBar; document.body.classList.toggle('has-bar', showBar);
   if(showBar){
     const shown = payer ? owing : r.rows;
-    $('oweMain').textContent = shown.length ? shown.map(x=>`${x.name} ${money(x.total)}`).join(' · ') : 'Add someone to split with';
+    const owedTo = payer ? (payer.id===S.me ? 'you' : payer.name) : '';
+    $('oweMain').textContent = !shown.length ? 'Add someone to split with'
+      : (payer && shown.length >= 3) ? `${shown.length} friends owe ${owedTo} ${money(shown.reduce((a,x)=>a+x.total,0))}`
+      : shown.map(x=>`${x.name} ${money(x.total)}`).join(' · ');
     $('oweSub').textContent = nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Add who paid in step 1';
   }
   // "Back to start" shows until the visitor starts a bill of their own (example, or a blank bill)
@@ -716,12 +729,14 @@ function openSheet(){
   renderPayHint(); renderTotals(); renderPreview();
   $('shareBtn').hidden = !navigator.share;
   $('copyBtn').classList.toggle('primary', !navigator.share);
-  $('sendSheet').hidden = false; ($('shareBtn').hidden ? $('copyBtn') : $('shareBtn')).focus();
+  $('sendSheet').hidden = false; const sb = document.querySelector('#sendSheet .sbody'); sb.scrollTop = 0; sb.classList.remove('scrolled');
+  ($('shareBtn').hidden ? $('copyBtn') : $('shareBtn')).focus({preventScroll:true});
 }
 function closeSheet(){ $('sendSheet').hidden = true; lastFocus?.focus?.(); }
 $('barSend').addEventListener('click', openSheet);
 $('openSend').addEventListener('click', openSheet);
 $('closeSend').addEventListener('click', closeSheet);
+document.querySelector('#sendSheet .sbody').addEventListener('scroll', e=>e.target.classList.toggle('scrolled', e.target.scrollTop > 2), {passive:true});
 $('sendSheet').addEventListener('click', e=>{ if(e.target===$('sendSheet')) closeSheet(); });
 let privFocus = null;
 function closePrivacy(){ $('privacySheet').hidden = true; privFocus?.focus?.(); }

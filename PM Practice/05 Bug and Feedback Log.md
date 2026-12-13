@@ -6,19 +6,19 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-34 of 44 issues are fixed, 8 are open (each tied to a backlog story), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), 32–43 from a visual regression pass on Dec 12, and 44 from in-app browser testing (B04).
+41 of 44 issues are fixed, 1 is open (#19, screen readers, backlog B07), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), 32–43 from a visual regression pass on Dec 12, and 44 from in-app browser testing (B04).
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
 | 44 | Inside Instagram, Copy made you select and copy the message by hand | In-app browsers block the modern clipboard and have no share sheet | Second copy method tried first; the hand-copy box only shows if both are blocked, pre-selected (v1.8.2) | Medium | Fixed |
-| 43 | On iPhone SE, the tab-name box slides under the Send title when scrolling, with no divider | The scrolling area has no top edge | Fold into B29 (slim Send) | Low | Open |
-| 42 | In landscape, the Send screen opens scrolled down, leaving the "Saved on this phone" hint without its fields | Focus jumps to the Share/Copy button, scrolling past the fields | Fold into B29 | Low | Open |
+| 43 | On iPhone SE, the tab-name box slides under the Send title when scrolling, with no divider | The scrolling area has no top edge | Divider appears under the title once the Send screen scrolls (v1.8.3) | Low | Fixed |
+| 42 | In landscape, the Send screen opens scrolled down, leaving the "Saved on this phone" hint without its fields | Focus jumps to the Share/Copy button, scrolling past the fields | Send opens at the top; Share and Copy moved to a footer, so focus no longer scrolls (v1.8.3) | Low | Fixed |
 | 41 | No thousands separator: "$1250.00" | Money formatting didn't group digits | Shows "$1,250.00" everywhere, in the app and the message (v1.8.1) | Low | Fixed |
-| 40 | Payer chip stretches the full width with an empty purple pill | The chip fills its row | Backlog B34 | Low | Open |
-| 39 | Bottom bar cuts off mid-name with big groups ("Kesli…") | It lists every person | Backlog B35 | Low | Open |
-| 38 | Tap targets under 44px: − / + count buttons 30px, × remove 32px, footer Privacy link 19px tall | Sized for looks, not fingers | Backlog B41 (raise to 44px) | Low | Open |
-| 37 | In phone landscape, the welcome screen's main button is entirely off-screen | Penny and the headline fill the short screen | Fold into B31 (welcome thumb zone) | Medium | Open |
-| 36 | Share/Copy button cut off at the bottom of the Send screen on every phone, with no hint to scroll; on iPhone SE half the preview is hidden too | The setup fields push the button below the scrolling area's edge | Fold into B29; a sticky button is the quick fix | Medium | Open |
+| 40 | Payer chip stretches the full width with an empty purple pill | The chip fills its row | Cause was a shared style name with the Send screen; the chip now hugs the name (v1.8.3) | Low | Fixed |
+| 39 | Bottom bar cuts off mid-name with big groups ("Kesli…") | It lists every person | 3+ friends: "5 friends owe you $75.00" (B35, v1.8.3) | Low | Fixed |
+| 38 | Tap targets under 44px: − / + count buttons 30px, × remove 32px, footer Privacy link 19px tall | Sized for looks, not fingers | 44px tap areas on − / +, ×, Edit and Privacy, same look (B41, v1.8.3) | Low | Fixed |
+| 37 | In phone landscape, the welcome screen's main button is entirely off-screen | Penny and the headline fill the short screen | Short screens shrink Penny and the title; button fits in landscape (v1.8.3) | Medium | Fixed |
+| 36 | Share/Copy button cut off at the bottom of the Send screen on every phone, with no hint to scroll; on iPhone SE half the preview is hidden too | The setup fields push the button below the scrolling area's edge | Share and Copy in a footer that stays on screen (B46, v1.8.3) | Medium | Fixed |
 | 35 | Step 4 cramped with long payer names: "Owes Maximiliana Rodríguez-" breaks at the hyphen; amount touches the arrow on small Androids | Long subtitle and tight spacing | "Owes" uses the first name on one line; more room before the arrow (v1.8.1) | Medium | Fixed |
 | 34 | Names silently cut at 24 characters, mid-word ("Maximiliana Rodríguez-Fe") | Name fields had a 24-character limit | Limit 40; long names end with "…" on chips but stay whole in totals and the message (v1.8.1) | Medium | Fixed |
 | 33 | Duplicate names accepted ("Sam", "Sam", "sam "), so the message lists two "Sam" lines | No check for repeats | Blocked, ignoring capitals and spaces, with "Sam is already here. Add a last initial…" (v1.8.1) | High | Fixed |
