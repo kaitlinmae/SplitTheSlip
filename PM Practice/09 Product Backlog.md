@@ -4,9 +4,11 @@ Nov 28, 2026 · Kaitlin Mae Frani · Living copy: the **Product Backlog** doc in
 
 ## How this backlog works
 
-The single ranked list of everything Split the Slip could do next: 40 stories from the PM docs, user feedback and two UI/UX reviews, with the top 4 planned as Sprint 1 (Nov 30 – Dec 6).
+The single ranked list of what Split the Slip builds next: 26 open stories from the PM docs, user feedback and three UI/UX reviews. Finished stories move to **Shipped and removed** below the list, so the top 5 rows are always the next week or two of work. Sprint 1 closed Dec 12 with 9 of 11 points done; Sprint 2 runs Dec 14–20.
 
-Where items come from: the Bug and Feedback Log (open bugs #19, #20), the Decision Log (deferred features #2, #10, #11, #32), the Product Roadmap (Tier 2 and 3), User Feedback, and unchecked items in the Launch Readiness Checklist and Retrospective.
+**North star:** splits sent per week, plus friends who start their own split after opening one. Every story should move one of these two numbers; if it doesn't, it's a Could. Must is kept for the current and next sprint only.
+
+Where items come from: the Bug and Feedback Log, the Decision Log, the Product Roadmap, User Feedback, the UI/UX reviews, and unchecked items in the Launch Readiness Checklist and Retrospective.
 
 The agile loop, once a week: **refine** (add and size stories) → **plan** (sprint goal, ~10–12 points) → **build and ship** (Definition of Done) → **review and retro** (show a tester, log what you learn).
 
@@ -14,65 +16,81 @@ Points measure size, not hours: 1 = an hour or two, 2 = half a day, 3 = a day, 5
 
 ## Epics
 
+Each story belongs to one of 8 epics. Upkeep with no change users can see sits in E8 and is labelled "Chore".
+
 | Epic | Outcome | Stories |
 | --- | --- | --- |
-| E1 Trust the totals | Everyone believes the numbers are right before they send them | 6 |
-| E2 Accurate scanning | Most receipts read right on the first try, on any phone | 5 |
-| E3 Faster splitting | A big group, or a night with several receipts, can be split in under a minute | 6 |
-| E4 Getting paid back | Friends pay the payer without extra steps, and the payer knows who's paid | 4 |
-| E5 Learn from users | Decisions come from real testers and usage, not guesses | 3 |
-| E6 Quality and upkeep | It looks intentional and polished, works for everyone, and the scan server and key stay healthy | 10 |
+| E1 Trust the totals | Everyone believes the numbers are right before they send them | 2 |
+| E2 Accurate scanning | Most receipts read right on the first try, on any phone | 2 |
+| E3 Faster splitting | A big group, a regular crew, or a night with several receipts can be split in under a minute | 7 |
+| E4 Getting paid back | Friends pay the payer without extra steps, and the payer knows who's paid | 3 |
+| E5 Learn from users | Decisions come from real testers and usage, not guesses | 1 |
+| E6 Design system | It looks designed as one system and works for everyone, on any thumb or screen reader | 3 |
 | E7 Sharing the split | Every message and link is clear, worth opening, and brings new people to the app | 6 |
+| E8 Ops (chores) | The scan server, the Claude key and the test receipts stay healthy | 2 |
 
 ## Product backlog
 
-Re-ranked Dec 12 after the Sprint 1 review and two UI/UX reviews (Review 1: conversion-focused founder; Review 2: Gen Z consumer-social founder, whose takes you chose where they differed). B27–B40 come from those reviews; B16 and B17 moved up.
+Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 review and three UI/UX reviews. Review 3 (a backlog review by the Gen Z founder) pulled the sticky Share fix out of B29, merged overlapping stories, removed four, split the 8-point stories and added B42–B47.
 
 | Rank | ID | User story | Epic | Source | Priority | Points | Status | Created |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | B01 | As the PM, I want 4 more people to test the app | E5 | 5 sessions done (task 1 not timed) | Must | 3 | Done | Nov 28 |
-| 2 | B02 | As a user with a hard receipt, I want the Claude double-check to run | E2 | Console usage (Nov 29) | Must | 1 | Done | Nov 28 |
-| 3 | B03 | As a payer, I want "Receipt says $X ✓ Matches" next to the bill total | E1 | Bugs #23–25; v1.5.0 | Must | 5 | Done | Nov 28 |
-| 4 | B26 | As a payer, I want "Who paid the bill?" separate from "Who's splitting it?" | E1 | Feedback P3; v1.6.0 | Must | 3 | Done | Dec 12 |
-| 5 | B11 | As the PM, I want to know whether getting paid back is the bigger pain | E4 | Answered: all 5 testers | Should | 2 | Done | Nov 28 |
-| 6 | B15 | As a payer, I want Venmo and/or Zelle in the message | E4 | All 5 testers; v1.7.0 | Must | 5 | Done | Nov 28 |
-| 7 | B22 | As a payer, I want the message titled with the restaurant | E7 | Kaitlin; v1.7.0–1.7.1 | Should | 3 | Done | Dec 12 |
-| 8 | B24 | As a user, I want an arrow showing step 4 rows expand | E6 | Keslin; v1.7.0 | Should | 1 | Done | Dec 12 |
-| 9 | B32 | As a payer opening Send, I want Penny to stop covering "Back to start" | E6 | Review 1 (bug #31) | Must | 1 | Done (v1.8.0) | Dec 12 |
-| 10 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20; Sprint 2 stretch | Should | 2 | Done (v1.8.0) | Nov 28 |
-| 11 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Sprint 2 stretch | Must | 2 | Ready | Nov 28 |
-| 12 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian | Must | 5 | Backlog | Dec 12 |
-| 13 | B28 | As a friend on my page, I want "Pay Kaitlin $26.20 on Venmo" with the amount filled in | E4 | Review 2; all 5 testers | Must | 2 | Backlog | Dec 12 |
-| 14 | B16 | As the PM, I want privacy-friendly counts: visits, splits sent, link opens, friends who start their own split | E5 | Reviews 1 and 2 (moved up) | Must | 3 | Backlog | Nov 28 |
-| 15 | B30 | As a visitor, I want one solid purple primary button per screen | E6 | Reviews 1 and 2 | Should | 1 | Done (v1.8.0) | Dec 12 |
-| 16 | B29 | As a payer, I want Send to show the preview and Share right away, with pay-back setup as one line | E7 | Review 1 #2; keep the app-link switch (Review 2) | Should | 3 | Backlog | Dec 12 |
-| 17 | B17 | As a payer, I want to share the split as a picture card | E1 | Decision #10; Review 2 (moved up) | Should | 5 | Backlog | Nov 28 |
-| 18 | B37 | As a payer who just sent, I want a Penny celebration, "You'll get $X back", and an add-to-home-screen offer | E7 | Review 2 | Should | 2 | Backlog | Dec 12 |
-| 19 | B38 | As a payer, I want to mark who's paid and nudge who hasn't | E4 | Review 2 | Should | 5 | Backlog | Dec 12 |
-| 20 | B31 | As a first-time visitor, I want the main button in thumb reach and "See an example" as a real button, Penny still central | E6 | Review 1 #4, adjusted by Review 2 | Should | 2 | Backlog | Dec 12 |
-| 21 | B33 | As a payer, I want Tax & tip collapsed to one line with settings behind an arrow | E3 | Review 1 #6 | Should | 3 | Backlog | Dec 12 |
-| 22 | B35 | As a payer, I want the bottom bar to say "3 friends owe you $72.43" | E1 | Review 1 #10 | Should | 1 | Ready | Dec 12 |
-| 23 | B14 | As two people who shared one piece of a counted item, I want to split that unit | E1 | Keslin, Decision #43 | Should | 3 | Backlog | Nov 28 |
-| 24 | B07 | As a screen reader user, I want clear labels and calm progress updates | E6 | Bug #19 | Should | 2 | Ready | Nov 28 |
-| 25 | B05 | As the owner, I want the Claude key replaced before Feb 28, 2027 | E6 | Decision #40; calendar Feb 20 | Must | 1 | Ready | Nov 28 |
-| 26 | B08 | As the PM, I want 10 real receipt photos to run before every scanner change | E2 | Retrospective | Should | 3 | Ready | Nov 28 |
-| 27 | B09 | As a user, I want the back gesture to return to the start screen | E3 | Nov 28 follow-up | Should | 2 | Ready | Nov 28 |
-| 28 | B39 | As someone scanning, I want items to appear one by one while Penny reads | E2 | Review 2 | Could | 3 | Backlog | Dec 12 |
-| 29 | B36 | As a user, I want each pastel colour to mean one thing (mint = settled) | E6 | Review 2 (instead of one-colour badges) | Could | 2 | Backlog | Dec 12 |
-| 30 | B34 | As a user, I want the payer chip to hug the name and a slimmer app header | E6 | Review 1 #7, #9 | Could | 2 | Backlog | Dec 12 |
-| 31 | B40 | As a user, I want one or two moments of playful copy | E6 | Review 2 | Could | 1 | Backlog | Dec 12 |
-| 32 | B23 | As a payer, I want to send just totals or the full breakdown | E7 | Keslin | Could | 3 | Backlog | Dec 12 |
-| 33 | B10 | As the PM, I want an in-app "Did these totals look right?" prompt | E5 | Roadmap | Should | 3 | Backlog | Nov 28 |
-| 34 | B12 | As a first-time user, I want the photo reader to preload | E2 | Roadmap | Should | 2 | Backlog | Nov 28 |
-| 35 | B21 | As someone out with the same group at several places, I want to stack receipts | E3 | Kaitlin | Should | 8 | Backlog | Dec 12 |
-| 36 | B13 | As a big group, I want to tap a person and pick all their items | E3 | Roadmap | Should | 8 | Backlog | Nov 28 |
-| 37 | B25 | As a friend, I want the link preview to show the split (server-drawn image) | E7 | Lillian; Review 2 | Could | 8 | Backlog | Dec 12 |
-| 38 | B18 | As a new user, I want one step at a time | E3 | Roadmap | Could | 8 | Backlog | Nov 28 |
-| 39 | B19 | As a user, I want consistent icons and spacing | E6 | Roadmap | Could | 3 | Backlog | Nov 28 |
-| 40 | B20 | As a returning user, I want a native iPhone app | E3 | Roadmap | Won't (for now) | — | Backlog | Nov 28 |
-| 41 | B41 | As a user, I want every button to be at least 44px to tap (− / + counts, × remove, Privacy link) | E6 | Visual regression pass (bug #38) | Should | 1 | Ready | Dec 12 |
+| 1 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Carried from Sprint 1; Sprint 2 | Must | 2 | In sprint | Nov 28 |
+| 2 | B46 | As a payer on the Send screen, I want the Share button pinned to the bottom, so I never have to scroll to find it | E7 | Bug #36; Review 3 (pulled out of B29) | Must | 1 | Ready | Dec 12 |
+| 3 | B16 | As the PM, I want privacy-friendly counts of visits, splits sent, link opens and friends who start their own split | E5 | Reviews 1–3 (first in Sprint 3) | Must | 3 | Backlog | Nov 28 |
+| 4 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian; replaces B23 | Must | 5 | Backlog | Dec 12 |
+| 5 | B28 | As a friend on my page, I want "Pay Kaitlin $26.20 on Venmo" with the amount filled in | E4 | Review 2; all 5 testers | Must | 2 | Backlog | Dec 12 |
+| 6 | B42 | As a payer who eats with the same friends, I want to add "the usual crew" in one tap | E3 | Review 3 (repeat use) | Should | 3 | Backlog | Dec 12 |
+| 7 | B29 | As a payer, I want Send to show the preview and Share right away, and Tax & tip as one line with settings behind an arrow | E7 | Review 1 #2, #6; merges B33; bugs #42, #43 | Should | 5 | Backlog | Dec 12 |
+| 8 | B37 | As a payer who just sent, I want a Penny celebration, "You'll get $X back", and an add-to-home-screen offer | E7 | Review 2; covers B20 | Should | 2 | Backlog | Dec 12 |
+| 9 | B44 | As a payer, I want my recent splits saved on this phone, so I can reopen last Friday's bill | E4 | Review 3; needed before B38 | Should | 3 | Backlog | Dec 12 |
+| 10 | B38 | As a payer, I want to mark who's paid and nudge who hasn't | E4 | Review 2; after B44 | Should | 5 | Backlog | Dec 12 |
+| 11 | B45 | As a user, I want the app to look designed as one system: colours with one meaning each, consistent icons and spacing, a payer chip that hugs the name, a slimmer header, one or two playful lines | E6 | Reviews 1–3; merges B19, B34, B36, B40; bug #40 | Should | 5 | Backlog | Dec 12 |
+| 12 | B31 | As a first-time visitor, I want the main button in thumb reach (landscape too), "See an example" as a real button, and the photo reader loading in the background | E3 | Review 1 #4, Review 2; merges B12; bug #37 | Should | 3 | Backlog | Dec 12 |
+| 13 | B35 | As a payer, I want the bottom bar to say "3 friends owe you $72.43" | E1 | Review 1 #10; bug #39 | Should | 1 | Ready | Dec 12 |
+| 14 | B41 | As a user, I want every button to be at least 44px to tap | E6 | Visual regression pass (bug #38) | Should | 1 | Ready | Dec 12 |
+| 15 | B43 | As a user, I want "Removed · Undo" for a few seconds after deleting a person or item | E3 | Review 3 | Should | 1 | Backlog | Dec 12 |
+| 16 | B07 | As a screen reader user, I want clear labels and calm progress updates | E6 | Bug #19 | Should | 2 | Ready | Nov 28 |
+| 17 | B05 | Chore: replace the Claude key before it expires on Feb 28, 2027 | E8 | Decision #40; due Feb 20 | Should | 1 | Ready | Nov 28 |
+| 18 | B08 | Chore: a set of 10 real receipt photos that runs before every scanner change | E8 | Retrospective | Should | 3 | Ready | Nov 28 |
+| 19 | B09 | As a user, I want the back gesture to return to the start screen | E3 | Nov 28 follow-up | Should | 2 | Ready | Nov 28 |
+| 20 | B25 | As a friend, I want my personal link's preview to show the split (server-drawn image) | E7 | Lillian; Review 2; after B27 (cut from 8 to 5) | Could | 5 | Backlog | Dec 12 |
+| 21 | B14 | As two people who shared one piece of a counted item, I want to split that unit | E1 | Keslin, Decision #43 | Could | 3 | Backlog | Nov 28 |
+| 22 | B39 | As someone scanning, I want items to appear one by one while Penny reads | E2 | Review 2 | Could | 3 | Backlog | Dec 12 |
+| 23 | B21 | As someone out with the same group at a second place, I want to add another receipt to the same people | E3 | Kaitlin (split from 8 points) | Could | 3 | Backlog | Dec 12 |
+| 24 | B47 | As that same group, I want one combined total per person across all the receipts | E3 | Split from B21 | Could | 3 | Backlog | Dec 12 |
+| 25 | B13 | As a big group, I want to tap a person and see and pick their items in one place | E3 | Roadmap (cut from 8 to 3) | Could | 3 | Backlog | Nov 28 |
+| 26 | B17 | As a payer, I want to share the split as a picture card | E7 | Decision #10; Review 2; only if B16 shows links aren't opened | Could | 5 | Backlog | Nov 28 |
 
-**Proposed next sprints** (decided at each review): **Sprint 3, the loop:** B27 personal link, B28 prefilled Venmo button, B16 funnel counts (10 points), plus quick fixes B32 and B30. **Sprint 4, shareability:** B29 slim Send, B17 share card, B37 send celebration (10 points). **Then:** B38 mark paid and nudge, polish (B31, B33, B35, B36, B34, B40), B39. Split the 8-pointers (B21, B13, B25, B18) before any sprint. Test B28 on real iPhones and Androids.
+**Proposed next sprints** (decided at each review): **Sprint 3, one closed loop:** B46 sticky Share, B16 counts, B27 personal link, B28 prefilled Venmo button (11 points; if something gives, B28 moves to Sprint 4). Success: one friend opens their link, pays, and starts their own split. **Sprint 4, come back:** B42 saved groups, B29 slim Send, B37 send celebration (10 points). **Then:** B44 recent splits and B38 mark paid, B45 polish pass, B31 first screen. B17 only if B16 shows people aren't opening links. Test B28 on real iPhones and Androids.
+
+## Shipped and removed
+
+**Shipped:** 11 stories, 27 points.
+
+| ID | Story | Points | Shipped |
+| --- | --- | --- | --- |
+| B01 | Run tester sessions | 3 | Sprint 1 (5 sessions) |
+| B02 | Claude double-check running live | 1 | Sprint 1 |
+| B03 | Receipt-total check | 5 | v1.5.0 |
+| B11 | Is getting paid back the bigger pain? (a question, answered by all 5 testers) | 2 | Sprint 1 |
+| B26 | Who paid / who's splitting | 3 | v1.6.0 |
+| B15 | Venmo and Zelle in the message | 5 | v1.7.0 |
+| B22 | Message titled with the restaurant | 3 | v1.7.0–1.7.1 |
+| B24 | Expand arrow on the totals step | 1 | v1.7.0 |
+| B06 | Breakdown lines add up to the cent | 2 | v1.8.0 |
+| B32 | Penny off the Back to start button | 1 | v1.8.0 |
+| B30 | One solid purple button per screen | 1 | v1.8.0 |
+
+**Removed or merged on Dec 12 (Review 3):**
+
+- **B23 removed** (send totals or the full breakdown): B27's personal link carries the detail.
+- **B10 removed** ("Did these totals look right?" prompt): B03's receipt check and B16's counts answer it without an extra step.
+- **B18 removed** (one step at a time): the app already runs in 4 steps.
+- **B20 removed** (native iPhone app): the add-to-home-screen offer in B37 covers most of it (Decision #49).
+- **Merged:** B33 into B29; B12 and bug #37 into B31; B19, B34, B36 and B40 into B45.
+- **Split:** B21 into B21 and B47; B13 cut from 8 to 3 points; B25 cut from 8 to 5.
+- **Pulled out:** the sticky Share button (bug #36) left B29 to become B46.
 
 ## Sprint 1 plan
 
@@ -107,10 +125,10 @@ Learned: all 5 testers asked for a way to get paid back (answers B11, makes B15 
 
 **Goal:** friends can pay the payer back straight from the message. **Dates:** Dec 14–20, 2026. **Planned:** 9 points (Sprint 1 velocity) + 4 stretch.
 
-- **B15 How to pay me, in the message (5):** payer picks Venmo, Cash App or Zelle + handle once (remembered); message ends with a tappable Venmo/Cash App link or the Zelle email/phone (Zelle has no shareable links); can be turned off per message; tested with 2 testers paying back through it.
+- **B15 How to pay me, in the message (5):** payer saves a Venmo handle and/or Zelle email or phone once (remembered; decision #46); message ends with a tappable Venmo link or the Zelle email/phone (Zelle has no shareable links); can be turned off per message; tested with 2 testers paying back through it.
 - **B22 Message titled with the restaurant (3):** name from the receipt when found; editable on the Send step; blank keeps today's message; "🧾 Lou Malnati's tab: Kaitlin paid $124.02".
 - **B24 Expand arrow on the totals step (1):** arrow turns when a breakdown opens; screen readers hear expanded/collapsed.
-- **Stretch:** B06 (2), then B04 (2).
+- **Stretch:** B06 (shipped early in v1.8.0), then B04 (2).
 
 **Success measure:** 2+ testers pay back using the message link; task 1 timed for every tester.
 

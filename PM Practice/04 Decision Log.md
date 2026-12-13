@@ -8,6 +8,7 @@ Nov 26, 2026 · Kaitlin Mae Frani
 
 | # | Date | Decision | Options considered | Why |
 | --- | --- | --- | --- | --- |
+| 49 | Dec 12 | Drop the native iPhone app, plus three other stories (B23 send-mode setting, B10 "Did these totals look right?" prompt, B18 one step at a time); merge overlapping stories | Keep them as Won't / Could rows | Review 3: the add-to-home-screen offer (B37) covers most of a native app; B27's personal link replaces B23; B03's check and B16's counts replace B10; B18 had no specific problem behind it. A shorter list keeps the top 5 rows honest |
 | 48 | Dec 12 | Keep the pastel palette and Penny's personality, but give each colour one meaning; Penny used at key moments (scanning, sending) | One colour for everything (Review 1); shrinking Penny 40% | A group-chat product spreads through character and screenshots; the problem was colour without meaning, not colour |
 | 47 | Dec 12 | Keep the "Add app link" switch, and make the link worth keeping on (each friend's own breakdown and a pay button) | Remove the switch to force the link (Review 1) | Hiding the off switch reads as a dark pattern; a useful link gets shared on its own |
 | 46 | Dec 12 | Pay-back info: Venmo and Zelle (either or both), set up on the Send step, one profile link for the group, added only when you paid | Cash App too; per-person amount links; setup in step 1 | All 5 testers asked for pay-back; Venmo and Zelle are what testers named. Amount links aren't reliable across apps; someone else's bill shouldn't carry your handle |
