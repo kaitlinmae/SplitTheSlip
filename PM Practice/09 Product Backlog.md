@@ -36,16 +36,16 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 | Rank | ID | User story | Epic | Source | Priority | Points | Status | Created |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Carried from Sprint 1; v1.8.2 passes in emulators; real Android phone check left | Must | 2 | In sprint | Nov 28 |
-| 2 | B16 | As the PM, I want privacy-friendly counts of visits, splits sent, link opens and friends who start their own split | E5 | Reviews 1–3 (first in Sprint 3) | Must | 3 | Backlog | Nov 28 |
-| 3 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian; replaces B23 | Must | 5 | Backlog | Dec 12 |
-| 4 | B28 | As a friend on my page, I want "Pay Kaitlin $26.20 on Venmo" with the amount filled in | E4 | Review 2; all 5 testers | Must | 2 | Backlog | Dec 12 |
-| 5 | B42 | As a payer who eats with the same friends, I want to add "the usual crew" in one tap | E3 | Review 3 (repeat use) | Should | 3 | Backlog | Dec 12 |
-| 6 | B29 | As a payer, I want Send to show the preview and Share right away, and Tax & tip as one line with settings behind an arrow | E7 | Review 1 #2, #6; merges B33 | Should | 5 | Backlog | Dec 12 |
-| 7 | B37 | As a payer who just sent, I want a Penny celebration, "You'll get $X back", and an add-to-home-screen offer | E7 | Review 2; covers B20 | Should | 2 | Backlog | Dec 12 |
-| 8 | B44 | As a payer, I want my recent splits saved on this phone, so I can reopen last Friday's bill | E4 | Review 3; needed before B38 | Should | 3 | Backlog | Dec 12 |
-| 9 | B38 | As a payer, I want to mark who's paid and nudge who hasn't | E4 | Review 2; after B44 | Should | 5 | Backlog | Dec 12 |
-| 10 | B45 | As a user, I want the app to look designed as one system: colours with one meaning each, consistent icons and spacing, a payer chip that hugs the name, a slimmer header, one or two playful lines | E6 | Reviews 1–3; merges B19, B34, B36, B40 (payer chip fixed in v1.8.3) | Should | 5 | Backlog | Dec 12 |
-| 11 | B31 | As a first-time visitor, I want the main button in thumb reach (landscape too), "See an example" as a real button, and the photo reader loading in the background | E3 | Review 1 #4, Review 2; merges B12 (landscape fix shipped in v1.8.3) | Should | 3 | Backlog | Dec 12 |
+| 2 | B45 | As a user, I want the app to look designed as one system: colours with one meaning each, consistent icons and spacing, a payer chip that hugs the name, a slimmer header, one or two playful lines | E6 | Reviews 1–3; merges B19, B34, B36, B40 (payer chip fixed in v1.8.3) | Should; Sprint 3 | Must | Backlog | Dec 12 |
+| 3 | B31 | As a first-time visitor, I want the main button in thumb reach (landscape too), "See an example" as a real button, and the photo reader loading in the background | E3 | Review 1 #4, Review 2; merges B12 (landscape fix shipped in v1.8.3) | Should; Sprint 3 | Must | Backlog | Dec 12 |
+| 4 | B37 | As a payer who just sent, I want a Penny celebration, "You'll get $X back", and an add-to-home-screen offer | E7 | Review 2; covers B20 | Should; Sprint 3 | Must | Backlog | Dec 12 |
+| 5 | B16 | As the PM, I want privacy-friendly counts of visits, splits sent, link opens and friends who start their own split | E5 | Reviews 1–3 (first in Sprint 3) | Must; Sprint 4 | 3 | Backlog | Nov 28 |
+| 6 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian; replaces B23 | Must; Sprint 4 | 5 | Backlog | Dec 12 |
+| 7 | B28 | As a friend on my page, I want "Pay Kaitlin $26.20 on Venmo" with the amount filled in | E4 | Review 2; all 5 testers | Must; Sprint 4 | 2 | Backlog | Dec 12 |
+| 8 | B42 | As a payer who eats with the same friends, I want to add "the usual crew" in one tap | E3 | Review 3 (repeat use) | Should | 3 | Backlog | Dec 12 |
+| 9 | B29 | As a payer, I want Send to show the preview and Share right away, and Tax & tip as one line with settings behind an arrow | E7 | Review 1 #2, #6; merges B33 | Should | 5 | Backlog | Dec 12 |
+| 10 | B44 | As a payer, I want my recent splits saved on this phone, so I can reopen last Friday's bill | E4 | Review 3; needed before B38 | Should | 3 | Backlog | Dec 12 |
+| 11 | B38 | As a payer, I want to mark who's paid and nudge who hasn't | E4 | Review 2; after B44 | Should | 5 | Backlog | Dec 12 |
 | 12 | B43 | As a user, I want "Removed · Undo" for a few seconds after deleting a person or item | E3 | Review 3 | Should | 1 | Backlog | Dec 12 |
 | 13 | B07 | As a screen reader user, I want clear labels and calm progress updates | E6 | Bug #19 | Should | 2 | Ready | Nov 28 |
 | 14 | B05 | Chore: replace the Claude key before it expires on Feb 28, 2027 | E8 | Decision #40; due Feb 20 | Should | 1 | Ready | Nov 28 |
@@ -59,7 +59,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 | 22 | B13 | As a big group, I want to tap a person and see and pick their items in one place | E3 | Roadmap (cut from 8 to 3) | Could | 3 | Backlog | Nov 28 |
 | 23 | B17 | As a payer, I want to share the split as a picture card | E7 | Decision #10; Review 2; only if B16 shows links aren't opened | Could | 5 | Backlog | Nov 28 |
 
-**Proposed next sprints** (decided at each review): **Sprint 3, one closed loop:** B16 counts, B27 personal link, B28 prefilled Venmo button (10 points; B46 sticky Share already shipped in v1.8.3). Success: one friend opens their link, pays, and starts their own split. **Sprint 4, come back:** B42 saved groups, B29 slim Send, B37 send celebration (10 points). **Then:** B44 recent splits and B38 mark paid, B45 polish pass, B31 first screen. B17 only if B16 shows people aren't opening links. Test B28 on real iPhones and Androids.
+**Proposed next sprints** (decided at each review): **Sprint 3, looks designed:** B45 design polish pass, B31 first screen and first scan, B37 send celebration (10 points). Goal: a first-time visitor sees an app that looks designed, not thrown together, and finishing a split feels like a moment. Success: 3 people who haven't seen it before tap the main button within 10 seconds, and at least 2 describe it as looking polished or ask what it's called. **Sprint 4, one closed loop:** B16 counts, B27 personal link, B28 prefilled Venmo button (10 points). Success: one friend opens their link, pays, and starts their own split. **Then:** B42 saved groups, B29 slim Send, B44 recent splits and B38 mark paid. B17 only if B16 shows people aren't opening links. Test B28 on real iPhones and Androids.
 
 ## Shipped and removed
 
