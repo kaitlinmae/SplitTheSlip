@@ -382,3 +382,20 @@ mort Tie Payment
   assert.equal(r.tax, 11.31);
   assert.ok(r.totals.includes(124.02));
 });
+
+test('parser: finds the restaurant name at the top, never a food line', () => {
+  assert.equal(parseReceipt(`SAKURA SUSHI BAR
+123 Main St
+Server: Amy  Table 4
+1 Spicy Tuna Roll 14.50
+Total 14.50`).place, 'SAKURA SUSHI BAR');
+  assert.equal(parseReceipt(`Welcome to Olive & Thyme Kitchen
+05/12/2026 7:42 PM
+Pasta 18.00`).place, 'Olive & Thyme Kitchen');
+  // header cut off in the photo: the first line is a food item, after the check number
+  assert.equal(parseReceipt(`Check #1122  Table 17
+bod Medium stuffed DD Chicago classic
+$37.15`).place, undefined);
+  assert.equal(parseReceipt(`Server: Daniel
+Strawberry Soju 12.00`).place, undefined);
+});

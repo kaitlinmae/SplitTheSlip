@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.7.0 | Dec 12 | **Get paid back (Sprint 2: B15, B22, B24).** The Send step asks how friends should pay you back (Venmo and/or Zelle, saved on this phone) and adds "Pay me back" with a tappable Venmo link or your Zelle email/phone, only when you paid; it can be switched off per message. The message is titled with the restaurant ("🧾 Lou Malnati's tab: Kaitlin paid $124.02"), read from the receipt or typed. Step 4 rows show an arrow that turns when a breakdown opens |
 | 1.6.0 | Dec 12 | **Step 1 asks two questions.** "Who paid the bill?" (usually you; your name is remembered on this device and filled in on every new bill) and "Who's splitting it?". "Someone else paid" changes the payer for this bill only; tapping the payer's name edits it. No more stars on everyone (backlog B26, user feedback P3) |
 | 1.5.2 | Nov 28 | Finds the tip on Amount / Tip / Payment rows even when the amount is garbled ("7.25 $16.77 $124.02"), so the deep-dish receipt now reads tax $11.31, tip $16.77, bill $124.02. A read that sees a Tip line but no tip, or a total bigger than items + tax + tip, now goes to the Claude double-check instead of passing |
 | 1.5.1 | Nov 28 | Receipt check says "Receipt says $90.07 before tip · ✓ Matches" when the printed total doesn't include the tip, so it no longer looks like it disagrees with a Bill total that does |

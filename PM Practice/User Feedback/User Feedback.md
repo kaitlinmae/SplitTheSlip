@@ -73,7 +73,7 @@ A problem seen by 2 or more testers is a pattern; fix those first. Severity: Hig
 
 | # | Problem (what got in their way) | Evidence | Why it happens | Impact | Testers (of 5) | Severity | Fix | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P9 | No way to get paid back from the app | All 5 testers asked for a pay-back feature | The message lists amounts but not how to pay | Friends have to ask or switch apps | 5 | High | Backlog B15 (Sprint 2) | In progress |
+| P9 | No way to get paid back from the app | All 5 testers asked for a pay-back feature | The message lists amounts but not how to pay | Friends have to ask or switch apps | 5 | High | B15: Venmo and Zelle in the message (v1.7.0); waiting on testers to pay back through it | Shipped |
 | P8 | The group-chat link preview doesn't show the split | Lillian: "Make the link the overview of receipt when doing the share to group chat." | Every split shares the same preview image | Friends must open the link to see what they owe | 1 | Low | Backlog B25 | To do |
 | P7 | Didn't notice people on the totals step expand | Keslin: "In step 4, add a little accordion carat to indicate it can expand and collapse." | Nothing shows the rows open | Breakdowns go unseen | 1 | Medium | Backlog B24 | To do |
 | P6 | No way to tell friends how to pay you | Keslin: "Add an option to add preferred method of payment such as Venmo or Zelle and their related info." | The message only lists amounts | Repayment is slower | 1 | Medium | Backlog B15 | To do |

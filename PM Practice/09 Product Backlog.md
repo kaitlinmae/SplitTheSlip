@@ -35,9 +35,9 @@ Re-ranked Dec 12 after the Sprint 1 review: all 5 testers asked for a way to get
 | 3 | B03 | As a payer, I want "Receipt says $X ✓ Matches" next to the bill total | E1 | Bugs #23–25; v1.5.0 | Must | 5 | Done | Nov 28 |
 | 4 | B26 | As a payer, I want "Who paid the bill?" separate from "Who's splitting it?", with my name remembered | E1 | Feedback P3 (2 testers); v1.6.0 | Must | 3 | Done | Dec 12 |
 | 5 | B11 | As the PM, I want to know whether getting paid back is the bigger pain | E4 | Answered: all 5 testers asked for it | Should | 2 | Done | Nov 28 |
-| 6 | B15 | As a payer, I want to save how I like to be paid (Venmo, Cash App or Zelle + handle) so the message tells friends how to pay me | E4 | All 5 testers; Decisions #2, #32 | Must | 5 | In sprint | Nov 28 |
-| 7 | B22 | As a payer, I want the message titled with the restaurant ("Lou Malnati's tab") | E7 | Kaitlin | Should | 3 | In sprint | Dec 12 |
-| 8 | B24 | As a user on the totals step, I want an arrow showing each person's breakdown expands | E6 | Keslin | Should | 1 | In sprint | Dec 12 |
+| 6 | B15 | As a payer, I want to save how I like to be paid (Venmo, Cash App or Zelle + handle) so the message tells friends how to pay me | E4 | All 5 testers; Decisions #2, #32; v1.7.0 | Must | 5 | Done | Nov 28 |
+| 7 | B22 | As a payer, I want the message titled with the restaurant ("Lou Malnati's tab") | E7 | Kaitlin; v1.7.0 | Should | 3 | Done | Dec 12 |
+| 8 | B24 | As a user on the totals step, I want an arrow showing each person's breakdown expands | E6 | Keslin; v1.7.0 | Should | 1 | Done | Dec 12 |
 | 9 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20; Sprint 2 stretch | Should | 2 | Ready | Nov 28 |
 | 10 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Carried from Sprint 1; stretch | Must | 2 | Ready | Nov 28 |
 | 11 | B14 | As two people who shared one piece of a counted item, I want to split that one unit | E1 | Keslin (sushi), Decision #43 | Should | 3 | Backlog | Nov 28 |

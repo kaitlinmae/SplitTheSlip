@@ -202,6 +202,16 @@ body.has-bar .wrap{padding-bottom:132px}
 .sheet .btn.wide{width:100%;justify-content:center;margin-top:10px}
 .msg{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:14px;padding:12px 14px;font:14px/1.5 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
 .msg .lnk{color:var(--quiet)}
+.msg .pay{color:var(--accent-text);font-weight:500}
+.sbody{max-height:calc(86vh - 60px);overflow-y:auto;margin:0 -4px;padding:0 4px}
+.slab{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.sin{width:100%;box-sizing:border-box;min-height:44px;border:1px solid transparent;border-radius:12px;padding:0 14px;background:var(--chip);font-size:16px;color:var(--ink)}
+.sin:focus{background:var(--paper);border-color:var(--accent);outline:none}
+.payrow{display:grid;gap:8px}
+.payfield{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;font-size:14px;color:var(--quiet)}
+.shint{font-size:12.5px;color:var(--quiet);margin:6px 0 0}
+.stub .chev{color:var(--quiet);font-size:20px;line-height:1;transition:transform .2s;margin-left:-4px}
+.stub[open] .chev{transform:rotate(90deg)}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--quiet);cursor:pointer}
 .toggle input{position:absolute;opacity:0;width:1px;height:1px}
 .toggle .sw{width:42px;height:24px;border-radius:999px;background:var(--rule);position:relative;flex:none;transition:background .15s}
@@ -311,7 +321,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.6.0</p>
+   <p class="ver">v1.7.0</p>
   </div>
  </div>
 </div>
@@ -319,12 +329,23 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sendTitle">
   <svg class="penny" viewBox="100 88 180 228" width="58" height="74" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><circle cx="270" cy="140" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="118" cy="250" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
   <div class="row" style="justify-content:space-between"><h2 id="sendTitle">Send the split</h2><button type="button" class="del" id="closeSend" aria-label="Close">×</button></div>
+  <div class="sbody">
+  <label class="slab" for="placeName">Name the tab</label>
+  <input class="sin" id="placeName" placeholder="Restaurant (optional)" autocomplete="off" maxlength="40">
+  <p class="slab" id="payLab">How should friends pay you back?</p>
+  <div class="payrow" role="group" aria-labelledby="payLab">
+   <label class="payfield"><span>Venmo</span><input class="sin" id="payVenmo" placeholder="@username" autocomplete="off" autocapitalize="off" maxlength="40"></label>
+   <label class="payfield"><span>Zelle</span><input class="sin" id="payZelle" placeholder="Email or phone" autocomplete="off" autocapitalize="off" maxlength="60"></label>
+  </div>
+  <p class="shint" id="payHint"></p>
+  <label class="toggle" id="payToggle"><span>Add pay-back info to this message</span><input type="checkbox" id="payOn" checked><span class="sw" aria-hidden="true"></span></label>
   <div class="msg" id="msgPreview"></div>
   <button class="btn primary wide" id="shareBtn" type="button">Share to group chat</button>
   <button class="btn wide" id="copyBtn" type="button">Copy text</button>
   <p class="copied" id="copied" aria-live="polite" style="margin:8px 0 0;text-align:center"></p>
   <div id="fallbackBox"></div>
   <label class="toggle"><span>Add app link</span><input type="checkbox" id="appLink"><span class="sw" aria-hidden="true"></span></label>
+  </div>
  </div>
 </div>
 <script>
@@ -407,6 +428,7 @@ function normalize(s){
   if(!s.people.some(p=>p.id===s.payer)) s.payer = null;
   if(!s.people.some(p=>p.id===s.me)) s.me = null;
   s.receiptTotal = Number.isFinite(s.receiptTotal) && s.receiptTotal > 0 ? Math.round(s.receiptTotal) : null;
+  s.place = typeof s.place === 'string' ? s.place.replace(/\s+/g,' ').trim().slice(0,40) : '';
   return s;
 }
 let S, loadFailed = false; try{ S = normalize(JSON.parse(localStorage.getItem('splitslip'))) }catch(e){ S = BLANK(); }
@@ -418,7 +440,19 @@ let appLinkOn = true; try{ appLinkOn = localStorage.getItem('splitslip_applink')
 let myName = ''; try{ myName = localStorage.getItem('splitslip_me') || ''; }catch(e){}
 function rememberMe(name){ myName = name; try{ localStorage.setItem('splitslip_me', name); }catch(e){} }
 function ensureMe(){ if(S.sample || S.people.length || !myName) return; const p = {id:uid(), name:myName}; S.people.push(p); S.payer = p.id; S.me = p.id; }
-let payerMode = null;   // null | 'edit' (rename the payer) | 'other' (someone else paid)
+let payerMode = null;
+// How friends pay you back, remembered on this device only. Added to the message only when you paid.
+let payInfo = {venmo:'', zelle:''}; try{ payInfo = {...payInfo, ...JSON.parse(localStorage.getItem('splitslip_pay')||'{}')}; }catch(e){}
+let payOn = true;
+const venmoHandle = v => String(v||'').trim().replace(/^@+/,'').replace(/^https?:\/\/(www\.)?venmo\.com\/(u\/)?/i,'').replace(/[^A-Za-z0-9_-]/g,'');
+function payLines(payer){
+  if(!payOn || !payer || (S.me && payer.id !== S.me)) return [];
+  const v = venmoHandle(payInfo.venmo), z = String(payInfo.zelle||'').trim();
+  if(v && z) return ['', 'Pay me back:', `Venmo: https://venmo.com/u/${v}`, `Zelle: ${z}`, ''];
+  if(v) return ['', `Pay me back on Venmo: https://venmo.com/u/${v}`, ''];
+  if(z) return ['', `Pay me back on Zelle: ${z}`, ''];
+  return [];
+}   // null | 'edit' (rename the payer) | 'other' (someone else paid)
 const save = () => { try{ localStorage.setItem('splitslip', JSON.stringify(S)) }catch(e){} };
 
 function itemDone(it){ const who = it.who.filter(id=>S.people.some(p=>p.id===id)), q = qtyOf(it); return !!who.length && (!q || it.shared || who.length===q); }
@@ -479,17 +513,19 @@ function renderSettings(){
 let lastSummary = '';
 const short = c => c%100===0 ? '$'+(c/100) : money(c);
 function buildMessage(r, payer, owing){
-  const head = payer ? `🧾 The split is in! ${payer.name} paid ${short(r.grand)}` : `🧾 The split is in! ${short(r.grand)} total`;
+  const intro = S.place ? `🧾 ${S.place} tab:` : '🧾 The split is in!';
+  const head = payer ? `${intro} ${payer.name} paid ${short(r.grand)}` : `${intro} ${short(r.grand)} total`;
   return [head,
     ...(payer ? owing : r.rows).map(x=>`${x.name}: ${short(x.total)}`),
     ...(r.unassigned.length?[`(${r.unassigned.length} item${r.unassigned.length>1?'s':''} unassigned)`]:[]),
+    ...payLines(payer),
     ...(appLinkOn?[`Split with Split the Slip → ${APP_URL}`]:[])
-  ].join('\n');
+  ].join('\n').trim();
 }
 function renderPreview(){
   const el = $('msgPreview'); if(!el) return;
   const lines = lastSummary.split('\n');
-  el.innerHTML = lines.map(l => l.startsWith('Split with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : esc(l)).join('\n');
+  el.innerHTML = lines.map(l => l.startsWith('Split with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : /^(Pay me back|Venmo: |Zelle: )/.test(l) ? `<span class="pay">${esc(l)}</span>` : esc(l)).join('\n');
 }
 function renderTotals(){
   const r = compute(S);
@@ -510,7 +546,7 @@ function renderTotals(){
   $('results').innerHTML = r.rows.map(x=>{
     const isPayer = x.id===S.payer;
     const lines = x.lines.map(l=>`<div><span>${esc(l.name)}${l.byCount?` <span class="muted">(${l.c} of ${l.k})</span>`:l.k>1?` <span class="muted">(${money(l.price)} ÷ ${l.k})</span>`:''}</span><span class="price">${money(Math.round(l.price*l.c/l.k))}</span></div>`).join('');
-    return `<details class="stub ${isPayer?'payer':''}" data-id="${esc(x.id)}" ${openIds.has(x.id)?'open':''}><summary><span class="who">${esc(x.name)}<small>${isPayer?'Paid the bill':payer?`Owes ${esc(payer.name)}`:'Share'}</small></span><span class="amt price">${money(x.total)}</span></summary>
+    return `<details class="stub ${isPayer?'payer':''}" data-id="${esc(x.id)}" ${openIds.has(x.id)?'open':''}><summary><span class="who">${esc(x.name)}<small>${isPayer?'Paid the bill':payer?`Owes ${esc(payer.name)}`:'Share'}</small></span><span class="amt price">${money(x.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
       <div class="brk">${lines||'<div class="muted">No items assigned</div>'}
       <div class="muted"><span>Items</span><span class="price">${money(x.items)}</span></div>
       <div class="muted"><span>Tax (${S.taxSplit==='prop'?'proportional':'even'})</span><span class="price">${money(x.tax)}</span></div>
@@ -637,7 +673,9 @@ async function copyMessage(){
 function openSheet(){
   if(!lastSummary) return;
   lastFocus = document.activeElement; $('copied').textContent=''; $('fallbackBox').innerHTML='';
-  $('appLink').checked = appLinkOn; renderPreview();
+  $('appLink').checked = appLinkOn; payOn = true; $('payOn').checked = true;
+  $('placeName').value = S.place || ''; $('payVenmo').value = payInfo.venmo || ''; $('payZelle').value = payInfo.zelle || '';
+  renderPayHint(); renderTotals(); renderPreview();
   $('shareBtn').hidden = !navigator.share;
   $('copyBtn').classList.toggle('primary', !navigator.share);
   $('sendSheet').hidden = false; ($('shareBtn').hidden ? $('copyBtn') : $('shareBtn')).focus();
@@ -659,6 +697,18 @@ $('shareBtn').addEventListener('click', async ()=>{
   try{ await navigator.share({text: lastSummary}); }
   catch(e){ if(!e || e.name!=='AbortError') copyMessage(); }
 });
+function renderPayHint(){
+  const payer = S.people.find(p=>p.id===S.payer), other = payer && S.me && payer.id !== S.me;
+  $('payHint').textContent = other ? `Added only when you paid. ${payer.name} paid this bill.` : 'Saved on this phone. Zelle has no payment links, so friends copy your email or phone.';
+  $('payToggle').hidden = !!other || !(venmoHandle(payInfo.venmo) || String(payInfo.zelle||'').trim());
+}
+$('placeName').addEventListener('input', e=>{ S.place = e.target.value.replace(/\s+/g,' ').trimStart().slice(0,40); save(); renderTotals(); renderPreview(); });
+['payVenmo','payZelle'].forEach(id=>$(id).addEventListener('input', e=>{
+  payInfo[id==='payVenmo'?'venmo':'zelle'] = e.target.value.trim();
+  try{ localStorage.setItem('splitslip_pay', JSON.stringify(payInfo)); }catch(_){}
+  renderPayHint(); renderTotals(); renderPreview();
+}));
+$('payOn').addEventListener('change', e=>{ payOn = e.target.checked; renderTotals(); renderPreview(); });
 $('appLink').addEventListener('change', e=>{ appLinkOn = e.target.checked; try{ localStorage.setItem('splitslip_applink', appLinkOn?'1':'0'); }catch(_){} renderTotals(); renderPreview(); });
 
 // ---- receipt scanning: Claude when available, otherwise free on-device reader (Tesseract.js) ----
@@ -729,12 +779,21 @@ function parseReceipt(text){
   let taxSeen = false; const after = [], seq = [], itemAt = [];   // seq: every amount in order   // a tax label anywhere; amounts printed below the subtotal
   let pending = '';   // a name line whose price ended up on the next line
   let pastItems = false;   // below Subtotal only tax, totals and payment lines follow
+  let sawDigit = false;
   const PRICE = /(-)?\$?\s?([\dOoDQSsIl|iBZz]{1,4})\s?[.,]\s?([\dOoDQSsIl|iBZz]{2})(?![\d%])\s*(-)?/g;
   for(const raw of String(text).split(/\r?\n/)){
     const line = raw.replace(/\s+/g,' ').trim(); if(!line) continue;
     // use the LAST price on the line; anything after it is usually tax flags or specks
     let m = null; for(const x of line.matchAll(PRICE)){ if(/\d/.test(x[2]) || x[0].includes('$')) m = x; }
     if(/sub\s*-?\s*total/i.test(line)) pastItems = true;
+    // The restaurant name: a short all-letters line at the top, before any price
+    if(/\d/.test(line)) sawDigit = true;   // the name sits above the address, date and check number
+    if(!out.place && !sawDigit && !out.items.length && !seq.length){
+      const c = line.replace(/^welcome to\s+/i,'').replace(/[^A-Za-z&'’ .-]/g,'').replace(/\s+/g,' ').trim();
+      const letters = (line.match(/[A-Za-z]/g)||[]).length, solid = line.replace(/\s/g,'').length;
+      if(c.length >= 4 && c.length <= 40 && letters/solid >= 0.85 && c.split(' ').filter(w=>w.length>=2).length >= 2
+        && !/\b(server|check|table|guest|order|date|time|tel|phone|www|street|st|ave|avenue|blvd|road|rd|suite|thank|receipt|cashier|host|dine|visa|closed)\b/i.test(c)) out.place = c;
+    }
     if(/\b(tax|hst|gst|pst|vat)\b/i.test(line)) taxSeen = true;
     if(/\btip\b|gratuity/i.test(line) && !/suggest|%/i.test(line)) out.tipSeen = true;
     if(!m){ const nm = cleanName(line); pending = looksLikeName(nm) && !/^\d+[\/:]/.test(line) ? nm : ''; continue; }
@@ -1019,8 +1078,8 @@ function askAddOrReplace(nFound, nHave){
 const PENNY_CHEER = '<svg class="penny" viewBox="100 88 180 228" width="52" height="66" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><path d="M160 188 q5 -7 10 0" fill="none" stroke="#2e2547" stroke-width="3" stroke-linecap="round"/><path d="M210 188 q5 -7 10 0" fill="none" stroke="#2e2547" stroke-width="3" stroke-linecap="round"/><path d="M176 204 q14 16 28 0z" fill="#fff" stroke="#2e2547" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><circle cx="112" cy="150" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="268" cy="150" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>';
 const PROMPT = `You read restaurant receipts. Extract every ordered line item from the attached receipt photo.
 Return ONLY JSON, no prose, in this shape:
-{"items":[{"name":"string","price":12.50}],"subtotal":40.00,"tax":1.23,"tip":0,"tipPct":0,"total":45.67}
-Rules: price is the line total in dollars (quantity x unit price). Keep one entry per printed line, with the quantity at the start of the name if printed.
+{"place":"Restaurant name","items":[{"name":"string","price":12.50}],"subtotal":40.00,"tax":1.23,"tip":0,"tipPct":0,"total":45.67}
+Rules: place is the restaurant or business name printed on the receipt, or "" if none. price is the line total in dollars (quantity x unit price). Keep one entry per printed line, with the quantity at the start of the name if printed.
 Skip lines priced $0.00. Discounts are items with negative prices. Do not include subtotal, tax, tip, gratuity, or total lines as items, but do include service or restaurant fees that are part of the subtotal.
 subtotal is the printed subtotal. tip is the tip or gratuity amount actually charged; tipPct is its percentage only if the receipt prints one (ignore suggested-tip tables). If subtotal, tax, tip, or total is not printed, use 0. Never estimate tax or tip. If the image is not a receipt, return {"items":[]}.`;
 // Put scanned items into the bill. opt.choice skips the add/replace question (used when Claude re-reads).
@@ -1039,6 +1098,7 @@ async function applyScan(data, usedOcr, opt={}){
   const printedTotal = dataTotal >= itemsCents - 1 ? dataTotal : (scanTotals.filter(t=>t >= itemsCents - 1).sort((a,b)=>a-b)[0] || 0);
   if(choice==='add'){
     S.receiptTotal = S.receiptTotal && printedTotal ? S.receiptTotal + printedTotal : null;
+    if(!S.place && typeof data.place === 'string') S.place = data.place.replace(/\s+/g,' ').trim().slice(0,40);
     S.items = [...S.items, ...items];
     S.tax = (S.tax||0) + taxC;
     if(tipC){ if(S.tipMode!=='amt'){ S.tipMode='amt'; S.tipAmt=0; } S.tipAmt = (S.tipAmt||0) + tipC; }
@@ -1048,6 +1108,7 @@ async function applyScan(data, usedOcr, opt={}){
     ensureMe();
     S.tax = taxC;   // not on the receipt -> $0, never a guess or a leftover
     S.receiptTotal = printedTotal || null;
+    S.place = typeof data.place === 'string' ? data.place.replace(/\s+/g,' ').trim().slice(0,40) : '';
     if(tipPctR){ S.tipMode='pct'; S.tipPct=tipPctR; S.tipAmt=0; } else if(tipC){ S.tipMode='amt'; S.tipAmt=tipC; S.tipPct=0; } else { S.tipMode='pct'; S.tipPct=0; S.tipAmt=0; }
   }
   renderAll();

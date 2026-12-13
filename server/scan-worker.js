@@ -18,8 +18,8 @@ const MAX_IMAGE_BYTES = 4_500_000;
 
 const PROMPT = `You read restaurant receipts. Extract every ordered line item from the attached receipt photo.
 Return ONLY JSON, no prose, in this shape:
-{"items":[{"name":"string","price":12.50}],"subtotal":40.00,"tax":1.23,"tip":0,"tipPct":0,"total":45.67}
-Rules: price is the line total in dollars (quantity x unit price). Keep one entry per printed line, with the quantity at the start of the name if printed (e.g. "2 Fish Tacos").
+{"place":"Restaurant name","items":[{"name":"string","price":12.50}],"subtotal":40.00,"tax":1.23,"tip":0,"tipPct":0,"total":45.67}
+Rules: place is the restaurant or business name printed on the receipt, or "" if none. price is the line total in dollars (quantity x unit price). Keep one entry per printed line, with the quantity at the start of the name if printed (e.g. "2 Fish Tacos").
 Skip lines priced $0.00. Discounts are items with negative prices. Do not include subtotal, tax, tip, gratuity, fees paid by card, or total lines as items, but do include service or restaurant fees that are part of the subtotal.
 subtotal is the printed subtotal. tax is the printed tax. tip is the tip or gratuity actually charged; tipPct is its percentage only if the receipt prints one (ignore suggested-tip tables). total is the printed bill total before any tip written in by hand.
 If subtotal, tax, tip, or total is not printed, use 0. Never estimate tax or tip. If the image is not a receipt, return {"items":[]}.`;

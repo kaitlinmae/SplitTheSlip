@@ -8,6 +8,9 @@ Split the Slip is a free web app for splitting a restaurant bill with friends. I
 
 ## How it works
 
+When you send the split, you can add how friends pay you back (Venmo and/or Zelle, saved on your phone) and name the tab after the restaurant.
+
+
 1. **People:** add everyone at the table, starting with who paid (usually you; the app remembers your name on this phone) and then who's splitting.
 2. **Receipt:** tap **Add receipt photo** to take a photo or pick one from your library, or type items in by hand. Then tap names under each item to say who had it. Shared items are split evenly between the people tapped. For items with a quantity, like "3 Tacos", tap a name and use − / + to say how many each person had.
 3. **Tax and tip:** enter the tax and a tip (% or $). Choose **Proportional** (people who ordered more pay more) or **Even**.
