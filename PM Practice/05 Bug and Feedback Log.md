@@ -6,10 +6,11 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-33 of 43 issues are fixed, 8 are open (each tied to a backlog story), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), and 32–43 from a visual regression pass on Dec 12.
+34 of 44 issues are fixed, 8 are open (each tied to a backlog story), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), 32–43 from a visual regression pass on Dec 12, and 44 from in-app browser testing (B04).
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
+| 44 | Inside Instagram, Copy made you select and copy the message by hand | In-app browsers block the modern clipboard and have no share sheet | Second copy method tried first; the hand-copy box only shows if both are blocked, pre-selected (v1.8.2) | Medium | Fixed |
 | 43 | On iPhone SE, the tab-name box slides under the Send title when scrolling, with no divider | The scrolling area has no top edge | Fold into B29 (slim Send) | Low | Open |
 | 42 | In landscape, the Send screen opens scrolled down, leaving the "Saved on this phone" hint without its fields | Focus jumps to the Share/Copy button, scrolling past the fields | Fold into B29 | Low | Open |
 | 41 | No thousands separator: "$1250.00" | Money formatting didn't group digits | Shows "$1,250.00" everywhere, in the app and the message (v1.8.1) | Low | Fixed |

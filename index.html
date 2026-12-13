@@ -228,7 +228,7 @@ body.has-bar .wrap{padding-bottom:132px}
 .cheer b{display:block;color:var(--good);font-weight:600}
 .cheer small{display:block;color:var(--ink);font-size:13px}
 @media(prefers-reduced-motion:no-preference){.sheet-back:not([hidden]) .sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}}.cheer:not([hidden]) .penny{animation:hop .5s ease-out}@keyframes hop{30%{transform:translateY(-6px)}}}
-textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex Mono",monospace}
+textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;box-sizing:border-box;border:1.5px solid var(--rule);border-radius:12px;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;line-height:1.45;resize:none}
 @media(max-width:420px){h1{font-size:26px}.itop{grid-template-columns:minmax(0,1fr) 84px 32px}}
 @media(prefers-reduced-motion:no-preference){.stub[open] .brk{animation:drop .2s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-4px)}}}
 </style>
@@ -327,7 +327,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.8.1</p>
+   <p class="ver">v1.8.2</p>
   </div>
  </div>
 </div>
@@ -695,8 +695,18 @@ $('backStart').addEventListener('click', ()=>{ S = BLANK(); save(); hideUndo(); 
 let lastFocus = null;
 async function copyMessage(){
   $('copied').textContent=''; $('fallbackBox').innerHTML='';
-  try{ await navigator.clipboard.writeText(lastSummary); $('copied').textContent='Copied! Paste it in your group chat.'; }
-  catch(e){ const t=document.createElement('textarea'); t.className='fallback'; t.value=lastSummary; t.setAttribute('aria-label','Message to copy'); $('fallbackBox').appendChild(t); t.select(); $('copied').textContent='Select and copy the text below.'; }
+  const done = () => { $('copied').textContent='Copied! Paste it in your group chat.'; };
+  try{ await navigator.clipboard.writeText(lastSummary); done(); return; }catch(e){}
+  if(legacyCopy(lastSummary)){ done(); return; }
+  const t=document.createElement('textarea'); t.className='fallback'; t.value=lastSummary; t.readOnly=true; t.setAttribute('aria-label','Message to copy'); $('fallbackBox').appendChild(t); t.focus(); t.setSelectionRange(0, t.value.length); $('copied').textContent='Press and hold the text below to copy it.';
+}
+// In-app browsers (Instagram, Facebook, TikTok) often block the modern clipboard but allow this older way.
+function legacyCopy(text){
+  const t=document.createElement('textarea'); t.value=text; t.readOnly=true; t.setAttribute('aria-hidden','true');
+  t.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(t); const back=document.activeElement;
+  let ok=false; try{ t.focus(); t.setSelectionRange(0, text.length); ok=document.execCommand('copy'); }catch(e){}
+  t.remove(); back?.focus?.({preventScroll:true}); return ok;
 }
 function openSheet(){
   if(!lastSummary) return;

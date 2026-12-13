@@ -35,7 +35,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 
 | Rank | ID | User story | Epic | Source | Priority | Points | Status | Created |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Carried from Sprint 1; Sprint 2 | Must | 2 | In sprint | Nov 28 |
+| 1 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Carried from Sprint 1; v1.8.2 passes in emulators; real Android phone check left | Must | 2 | In sprint | Nov 28 |
 | 2 | B46 | As a payer on the Send screen, I want the Share button pinned to the bottom, so I never have to scroll to find it | E7 | Bug #36; Review 3 (pulled out of B29) | Must | 1 | Ready | Dec 12 |
 | 3 | B16 | As the PM, I want privacy-friendly counts of visits, splits sent, link opens and friends who start their own split | E5 | Reviews 1–3 (first in Sprint 3) | Must | 3 | Backlog | Nov 28 |
 | 4 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian; replaces B23 | Must | 5 | Backlog | Dec 12 |
