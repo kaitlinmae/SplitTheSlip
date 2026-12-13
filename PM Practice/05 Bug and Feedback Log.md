@@ -6,10 +6,11 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-41 of 44 issues are fixed, 1 is open (#19, screen readers, backlog B07), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), 32–43 from a visual regression pass on Dec 12, and 44 from in-app browser testing (B04).
+42 of 45 issues are fixed, 1 is open (#19, screen readers, backlog B07), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), 32–43 from a visual regression pass on Dec 12, 44 from in-app browser testing (B04), and 45 from a question about splitting for a friend.
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
+| 45 | Splitting for a friend: if the app didn't know who you were, it said "You'll get $X back" and added your Venmo to a bill someone else paid | When "you" wasn't set, the app assumed you paid | "You" and pay-back info only when the app knows you're the payer (v1.9.1) | Medium | Fixed |
 | 44 | Inside Instagram, Copy made you select and copy the message by hand | In-app browsers block the modern clipboard and have no share sheet | Second copy method tried first; the hand-copy box only shows if both are blocked, pre-selected (v1.8.2) | Medium | Fixed |
 | 43 | On iPhone SE, the tab-name box slides under the Send title when scrolling, with no divider | The scrolling area has no top edge | Divider appears under the title once the Send screen scrolls (v1.8.3) | Low | Fixed |
 | 42 | In landscape, the Send screen opens scrolled down, leaving the "Saved on this phone" hint without its fields | Focus jumps to the Share/Copy button, scrolling past the fields | Send opens at the top; Share and Copy moved to a footer, so focus no longer scrolls (v1.8.3) | Low | Fixed |

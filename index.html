@@ -358,7 +358,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.9.0</p>
+   <p class="ver">v1.9.1</p>
   </div>
  </div>
 </div>
@@ -514,7 +514,7 @@ let payInfo = {venmo:'', zelle:''}; try{ payInfo = {...payInfo, ...JSON.parse(lo
 let payOn = true;
 const venmoHandle = v => String(v||'').trim().replace(/^@+/,'').replace(/^https?:\/\/(www\.)?venmo\.com\/(u\/)?/i,'').replace(/[^A-Za-z0-9_-]/g,'');
 function payLines(payer){
-  if(!payOn || !payer || (S.me && payer.id !== S.me)) return [];
+  if(!payOn || !payer || !S.me || payer.id !== S.me) return [];
   const v = venmoHandle(payInfo.venmo), z = String(payInfo.zelle||'').trim();
   if(v && z) return ['', 'Pay me back:', `Venmo: https://venmo.com/u/${v}`, `Zelle: ${z}`, ''];
   if(v) return ['', `Pay me back on Venmo: https://venmo.com/u/${v}`, ''];
@@ -783,7 +783,7 @@ function a2hsSeen(){ try{ return localStorage.getItem('splitslip_a2hs') === '1';
 function a2hsDone(){ try{ localStorage.setItem('splitslip_a2hs','1'); }catch(e){} $('a2hs').hidden = true; }
 function celebrate(how){
   const r = compute(S), payer = S.people.find(p=>p.id===S.payer), owing = r.rows.filter(x=>x.id!==S.payer);
-  const back = owing.reduce((a,x)=>a+x.total,0), mine = payer && (payer.id===S.me || (!S.me && !S.sample));
+  const back = owing.reduce((a,x)=>a+x.total,0), mine = !!payer && !!S.me && payer.id===S.me;
   $('sentTitle').textContent = how==='copy' ? 'Copied! 🎉' : 'Sent! 🎉';
   $('sentAmt').textContent = payer && back ? (mine ? `You'll get ${money(back)} back` : `${payer.name} gets ${money(back)} back`) : '';
   $('sentSub').textContent = how==='copy' ? 'Paste it in your group chat.' : `${owing.length} friend${owing.length===1?'':'s'} can see what they owe.`;
@@ -816,7 +816,7 @@ $('shareBtn').addEventListener('click', async ()=>{
   catch(e){ if(!e || e.name!=='AbortError') copyMessage(); }
 });
 function renderPayHint(){
-  const payer = S.people.find(p=>p.id===S.payer), other = payer && S.me && payer.id !== S.me;
+  const payer = S.people.find(p=>p.id===S.payer), other = payer && payer.id !== S.me;
   $('payHint').textContent = other ? `Added only when you paid. ${payer.name} paid this bill.` : 'Saved on this phone. Zelle has no payment links, so friends copy your email or phone.';
   $('payToggle').hidden = !!other || !(venmoHandle(payInfo.venmo) || String(payInfo.zelle||'').trim());
 }
