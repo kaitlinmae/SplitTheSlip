@@ -4,7 +4,7 @@ Nov 28, 2026 · Kaitlin Mae Frani · Living copy: the **Product Backlog** doc in
 
 ## How this backlog works
 
-The single ranked list of everything Split the Slip could do next: 20 stories pulled from the other PM docs, with the top 4 planned as Sprint 1 (Nov 30 – Dec 6).
+The single ranked list of everything Split the Slip could do next: 25 stories pulled from the other PM docs and user feedback, with the top 4 planned as Sprint 1 (Nov 30 – Dec 6).
 
 Where items come from: the Bug and Feedback Log (open bugs #19, #20), the Decision Log (deferred features #2, #10, #11, #32), the Product Roadmap (Tier 2 and 3), User Feedback, and unchecked items in the Launch Readiness Checklist and Retrospective.
 
@@ -18,35 +18,45 @@ Points measure size, not hours: 1 = an hour or two, 2 = half a day, 3 = a day, 5
 | --- | --- | --- |
 | E1 Trust the totals | Everyone believes the numbers are right before they send them | 4 |
 | E2 Accurate scanning | Most receipts read right on the first try, on any phone | 4 |
-| E3 Faster splitting | A big group can be split in under a minute | 4 |
+| E3 Faster splitting | A big group, or a night with several receipts, can be split in under a minute | 5 |
 | E4 Getting paid back | Friends pay the payer without extra steps | 2 |
 | E5 Learn from users | Decisions come from real testers and usage, not guesses | 3 |
-| E6 Quality and upkeep | It works for everyone, looks polished, and the scan server and key stay healthy | 3 |
+| E6 Quality and upkeep | It works for everyone, looks polished, and the scan server and key stay healthy | 4 |
+| E7 Sharing the split | The message and link friends get are clear, specific and easy to act on | 3 |
 
 ## Product backlog
 
+Re-ranked Dec 12 after adding B21–B25 (Kaitlin's ideas, Keslin's and Lillian's feedback); B14 and B15 moved up because testers asked for them.
+
 | Rank | ID | User story | Epic | Source | Priority | Points | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | B01 | As the PM, I want 4 more people to test the app, so I know the P1–P3 fixes worked and can find new problems | E5 | User Feedback | Must | 3 | In sprint |
-| 2 | B02 | As a user with a hard receipt, I want the Claude double-check to actually run, so my items come out right | E2 | Release 1.3.0 | Must | 1 | In sprint |
-| 3 | B03 | As a payer, I want to see "Receipt says $133.29 ✓ Matches" next to the bill total, so I know nothing was missed | E1 | Bugs #23–25 | Must | 5 | Done (v1.5.0) |
+| 1 | B01 | As the PM, I want 4 more people to test the app, so I know the P1–P3 fixes worked and can find new problems | E5 | User Feedback (3 of 5 testers) | Must | 3 | In sprint |
+| 2 | B02 | As a user with a hard receipt, I want the Claude double-check to actually run | E2 | Release 1.3.0; Console usage (Nov 29) | Must | 1 | In sprint |
+| 3 | B03 | As a payer, I want "Receipt says $X ✓ Matches" next to the bill total | E1 | Bugs #23–25 | Must | 5 | Done (v1.5.0) |
 | 4 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Launch checklist, Retro | Must | 2 | In sprint |
-| 5 | B05 | As the owner, I want the Claude key replaced before it expires (Feb 28, 2027) | E6 | Decision #40 | Must | 1 | Ready |
-| 6 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20 | Should | 2 | Ready |
-| 7 | B07 | As a screen reader user, I want clear labels and calm progress updates | E6 | Bug #19 | Should | 2 | Ready |
-| 8 | B08 | As the PM, I want 10 real receipt photos to run before every scanner change | E2 | Retrospective | Should | 3 | Ready |
-| 9 | B09 | As a user, I want the back gesture to return to the start screen | E3 | Nov 28 follow-up | Should | 2 | Ready |
-| 10 | B10 | As the PM, I want an in-app "Did these totals look right?" prompt | E5 | Roadmap | Should | 3 | Backlog |
-| 11 | B11 | As the PM, I want to ask testers whether getting paid back is the bigger pain | E4 | PRD, Decision #2 | Should | 2 | Backlog |
-| 12 | B12 | As a first-time user, I want the photo reader to preload so my first scan is faster | E2 | Roadmap | Should | 2 | Backlog |
-| 13 | B13 | As a big group, I want to tap a person and pick all their items | E3 | Roadmap | Should | 8 | Backlog |
-| 14 | B14 | As two people who shared one taco, I want to split a single unit of a counted item | E1 | Decision #43 | Could | 3 | Backlog |
-| 15 | B15 | As a payer, I want Venmo and Cash App request links in the message | E4 | Decisions #2, #32 | Could | 5 | Backlog |
-| 16 | B16 | As the PM, I want privacy-friendly visit counts | E5 | Roadmap, Launch checklist | Could | 3 | Backlog |
-| 17 | B17 | As a payer, I want to send the split as an image | E1 | Decision #10 | Could | 5 | Backlog |
-| 18 | B18 | As a new user, I want one step at a time instead of four stacked cards | E3 | Roadmap | Could | 8 | Backlog |
-| 19 | B19 | As a user, I want consistent icons and spacing | E6 | Roadmap | Could | 3 | Backlog |
-| 20 | B20 | As a returning user, I want a native iPhone app | E3 | Roadmap (only if people come back) | Won't (for now) | — | Backlog |
+| 5 | B05 | As the owner, I want the Claude key replaced before Feb 28, 2027 | E6 | Decision #40 | Must | 1 | Ready |
+| 6 | B07 | As a screen reader user, I want clear labels and calm progress updates | E6 | Bug #19 | Should | 2 | Ready |
+| 7 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20 | Should | 2 | Ready |
+| 8 | B24 | As a user on the totals step, I want an arrow showing each person's breakdown expands | E6 | Keslin | Should | 1 | Ready |
+| 9 | B22 | As a payer, I want the message titled with the restaurant ("Lou Malnati's tab"), from the receipt or typed by me | E7 | Kaitlin | Should | 3 | Backlog |
+| 10 | B14 | As two people who shared one piece of a counted item, I want to split that one unit | E1 | Keslin (sushi), Decision #43 | Should | 3 | Backlog |
+| 11 | B08 | As the PM, I want 10 real receipt photos to run before every scanner change | E2 | Retrospective | Should | 3 | Ready |
+| 12 | B09 | As a user, I want the back gesture to return to the start screen | E3 | Nov 28 follow-up | Should | 2 | Ready |
+| 13 | B15 | As a payer, I want to save how I like to be paid (Venmo, Zelle, Cash App + handle) so it's in the message | E4 | Keslin, Decisions #2, #32 | Should | 5 | Backlog |
+| 14 | B23 | As a payer, I want to send just totals or the full breakdown | E7 | Keslin | Could | 3 | Backlog |
+| 15 | B10 | As the PM, I want an in-app "Did these totals look right?" prompt | E5 | Roadmap | Should | 3 | Backlog |
+| 16 | B11 | As the PM, I want to ask testers whether getting paid back is the bigger pain | E4 | PRD, Decision #2; Keslin's ask | Should | 2 | Backlog |
+| 17 | B12 | As a first-time user, I want the photo reader to preload | E2 | Roadmap | Should | 2 | Backlog |
+| 18 | B21 | As someone out with the same group at several places, I want to stack receipts into one split, each with its own tax and tip | E3 | Kaitlin | Should | 8 | Backlog |
+| 19 | B13 | As a big group, I want to tap a person and pick all their items | E3 | Roadmap | Should | 8 | Backlog |
+| 20 | B25 | As a friend in the group chat, I want the link preview to show the receipt overview | E7 | Lillian | Could | 8 | Backlog |
+| 21 | B16 | As the PM, I want privacy-friendly visit counts | E5 | Roadmap, Launch checklist | Could | 3 | Backlog |
+| 22 | B17 | As a payer, I want to send the split as an image | E1 | Decision #10 | Could | 5 | Backlog |
+| 23 | B18 | As a new user, I want one step at a time | E3 | Roadmap | Could | 8 | Backlog |
+| 24 | B19 | As a user, I want consistent icons and spacing | E6 | Roadmap | Could | 3 | Backlog |
+| 25 | B20 | As a returning user, I want a native iPhone app | E3 | Roadmap | Won't (for now) | — | Backlog |
+
+B21, B13, B25 and B18 are 8 points: split them before a sprint. B25 needs the scan server to draw a preview image per split.
 
 ## Sprint 1 plan
 

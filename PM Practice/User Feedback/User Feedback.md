@@ -53,8 +53,8 @@ Wrap-up questions:
 | # | Date | Tester | Phone | Task 1 time (sec) | Finished task 1 (on their own / with a hint / didn't finish) | What they said | Problems seen | Would use it (yes / maybe / no) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Nov 28 | Tester 1 | | | | "I thought taking it from the camera was the only option"; "I couldn't do 2 for Selina and 1 for Keslin" | P1, P2 | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
+| 2 | | Keslin | | | | Sushi receipt: wanted to share one piece of a counted item; option for simple totals or breakdown; preferred payment method; arrow on step 4 rows | P4–P7 | |
+| 3 | | Lillian | | | | "Make the link the overview of receipt when doing the share to group chat." | P8 | |
 | 4 | | | | | | | | |
 | 5 | | | | | | | | |
 
@@ -73,6 +73,11 @@ A problem seen by 2 or more testers is a pattern; fix those first. Severity: Hig
 
 | # | Problem (what got in their way) | Evidence | Why it happens | Impact | Testers (of 5) | Severity | Fix | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P8 | The group-chat link preview doesn't show the split | Lillian: "Make the link the overview of receipt when doing the share to group chat." | Every split shares the same preview image | Friends must open the link to see what they owe | 1 | Low | Backlog B25 | To do |
+| P7 | Didn't notice people on the totals step expand | Keslin: "In step 4, add a little accordion carat to indicate it can expand and collapse." | Nothing shows the rows open | Breakdowns go unseen | 1 | Medium | Backlog B24 | To do |
+| P6 | No way to tell friends how to pay you | Keslin: "Add an option to add preferred method of payment such as Venmo or Zelle and their related info." | The message only lists amounts | Repayment is slower | 1 | Medium | Backlog B15 | To do |
+| P5 | The message is one fixed format | Keslin: "Give the option of sending just the simple total or a breakdown shown in step 4." | One message style for every group | Some groups want short totals, others detail | 1 | Low | Backlog B23 | To do |
+| P4 | Can't split one piece of a counted item | Keslin: "If we shared one item within the multiple amounts of that one item" (sushi receipt) | Counts are whole numbers per person | Shared pieces force a manual edit or a wrong total | 1 | High | Backlog B14 | To do |
 | P3 | Unsure who paid the bill in the People step | Feedback: "can be a little misleading or unsure who paid the bill since the star is closely in transparency color" | The payer only had a faint outline and a purple star next to grey stars | People may mark the wrong payer, so the split says the wrong person is owed | 1 | Medium | Solid purple chip with a filled ★; outline ☆ on everyone else (v1.4.1, label dropped in v1.4.2) | Shipped |
 | P2 | Couldn't split an item with a quantity unevenly (3 tacos: 2 for Selina, 1 for Keslin) | Tester 1: "I couldn't do 2 for Selina and 1 for Keslin so the numbers for that was a bit off." | Shared items always split evenly between the people tapped | Wrong totals get sent to friends | 1 | High | Per-person counts (− / +) on items with a quantity (v1.4.0) | Shipped |
 | P1 | Didn't know a photo already in the library would work | Tester 1: "When I first saw scan I thought taking it from the camera was the only option til I clicked on it." | "Scan" means camera; the button never mentioned the library | People who photographed the receipt earlier may not try the app | 1 | Medium | Renamed to "Add receipt photo" + "Take a photo or choose one from your library" (v1.3.4) | Shipped |
