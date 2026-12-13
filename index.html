@@ -786,7 +786,7 @@ function celebrate(how){
   const back = owing.reduce((a,x)=>a+x.total,0), mine = !!payer && !!S.me && payer.id===S.me;
   $('sentTitle').textContent = how==='copy' ? 'Copied! 🎉' : 'Sent! 🎉';
   $('sentAmt').textContent = payer && back ? (mine ? `You'll get ${money(back)} back` : `${payer.name} gets ${money(back)} back`) : '';
-  $('sentSub').textContent = how==='copy' ? 'Paste it in your group chat.' : `${owing.length} friend${owing.length===1?'':'s'} can see what they owe.`;
+  $('sentSub').textContent = how==='copy' ? 'Paste it in your group chat.' : (owing.length <= 2 ? `${owing.map(x=>x.name.split(' ')[0]).join(' and ')} now ${owing.length===1?'knows':'know'} what they owe.` : `${owing.length} friends now know what they owe.`);
   const pen = document.querySelector('.welcome .penny');
   if(pen && !$('sentView').querySelector('svg')) { const c = pen.cloneNode(true); c.setAttribute('class','sent-svg'); c.removeAttribute('width'); c.removeAttribute('height'); document.querySelector('.sent-penny').appendChild(c); }
   const offer = !isStandalone() && !a2hsSeen() && !S.sample && (installEvt || iosSafari);
