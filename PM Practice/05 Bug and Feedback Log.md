@@ -6,11 +6,11 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-26 of 31 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
+28 of 31 issues are fixed, 2 low-severity items are still open, and 2 reports turned out not to be bugs. Issues 1 and 2 come from the Nov 24 build; the rest from Nov 26 testing and review.
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
-| 31 | Penny covers the "Back to start" button when the Send screen opens (example bill) | Penny sits above the sheet at a fixed spot, over the banner behind it | Backlog B32 | Low | Open |
+| 31 | Penny covers the "Back to start" button when the Send screen opens (example bill) | Penny sits above the sheet at a fixed spot, over the banner behind it | Penny moved inside the Send screen's header (B32, v1.8.0) | Low | Fixed |
 | 30 | Still confusing who paid vs who's splitting in step 1 (second tester) | One list mixed the payer with everyone else; the star had to be learned | Step 1 split into "Who paid the bill?" and "Who's splitting it?"; payer name remembered | Medium | Fixed |
 | 29 | Tip and paid total ($124.02) not detected from the Amount / Tip / Payment row | The reader lost the "10" in $107.25, so tip + amount didn't add up; and since items matched the subtotal, the read counted as good and Claude never double-checked | Match tip + an already-found total to the payment; reads with a missed tip or an unexplained bigger total go to Claude | High | Fixed |
 | 28 | Hard to tell who paid in the People step (user feedback) | Payer only had a faint lavender outline and a purple star next to grey stars | Solid purple chip with a filled ★; outline ☆ on everyone else ("Paid" label dropped in 1.4.2) | Medium | Fixed |
@@ -21,7 +21,7 @@ Every issue found through owner testing and the release review, with its root ca
 | 23 | Total added as an item; app showed $255.29 instead of $133.29 | "Subtotal" misread as "total" and a garbled "Total" label read as a food name | Subtotal recognised by its maths; fuzzy total labels; nothing below the subtotal becomes an item | High | Fixed |
 | 22 | Second real receipt read as noise; "SER" shown as an item | Receipt tilted about 20° plus sideways; light wooden table treated as paper; fixed-width font lines up in columns too | Search every angle, try a quarter turn, find paper by colour against the lighting, drop capital scraps | High | Fixed |
 | 21 | No way back to the first screen from the example | No link or button back | Pinned "Example bill" banner with "← Back to start" | Medium | Fixed |
-| 20 | Breakdown lines can differ by a cent from a person's Items total | Each line rounds on its own; the total uses exact allocation | Show each person's exact cent share per line | Low | Open |
+| 20 | Breakdown lines can differ by a cent from a person's Items total | Each line rounds on its own; the total uses exact allocation | Show each person's exact cent share per line | Low | Fixed (v1.8.0) |
 | 19 | Screen readers announce every 1% of scan progress; price fields all called "Price" | Live region updates too often; generic labels | Throttle updates; label "Price for &lt;item&gt;" | Low | Open |
 | 18 | Long item names cut off | Item name was a single-line field | Wrapping text box that grows; breakdown keeps prices on screen | Medium | Fixed |
 | 17 | Proportional vs Even showed no change after a scan | Tax and tip only shared for assigned items; all were unassigned | Even splits straight away; note for Proportional | Medium | Fixed |

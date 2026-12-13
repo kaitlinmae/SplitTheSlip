@@ -13,8 +13,8 @@ const grab = (start, end) => {
   if (!m) throw new Error(`markers ${start}/${end} not found in index.html`);
   return m[1];
 };
-const { alloc, compute, parseReceipt, qtyOf, receiptCheck } = new Function(
-  grab('CALC START', 'CALC END') + grab('PARSE START', 'PARSE END') + 'return { alloc, compute, parseReceipt, qtyOf, receiptCheck };'
+const { alloc, compute, parseReceipt, qtyOf, receiptCheck, lineCents } = new Function(
+  grab('CALC START', 'CALC END') + grab('PARSE START', 'PARSE END') + 'return { alloc, compute, parseReceipt, qtyOf, receiptCheck, lineCents };'
 )();
 
 const people = (...ids) => ids.map(id => ({ id, name: id }));
@@ -398,4 +398,18 @@ bod Medium stuffed DD Chicago classic
 $37.15`).place, undefined);
   assert.equal(parseReceipt(`Server: Daniel
 Strawberry Soju 12.00`).place, undefined);
+});
+
+test('breakdown lines add up to each person\'s items total (bug #20)', () => {
+  const s = bill({ people: people('a', 'b', 'c'), items: [
+    { name: 'Spicy tuna roll', price: 1450, who: ['a'] }, { name: 'Edamame', price: 650, who: ['a', 'b', 'c'] },
+    { name: 'Sake', price: 1800, who: ['a', 'c'] }, { name: 'Ramen', price: 1695, who: ['b'] }] });
+  const r = compute(s);
+  for (const x of r.rows) {
+    const cents = lineCents(x.lines.map(l => l.price * l.c / l.k), x.items);
+    assert.equal(cents.reduce((a, b) => a + b, 0), x.items, x.name);
+  }
+  assert.deepEqual(lineCents([216.67, 216.67], 433), [217, 216]);
+  assert.deepEqual(lineCents([216.67, 216.67], 432), [216, 216]);
+  assert.deepEqual(lineCents([216.67], 216), [216]);   // global rounding gave this person the smaller cent
 });

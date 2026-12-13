@@ -38,13 +38,13 @@ Re-ranked Dec 12 after the Sprint 1 review and two UI/UX reviews (Review 1: conv
 | 6 | B15 | As a payer, I want Venmo and/or Zelle in the message | E4 | All 5 testers; v1.7.0 | Must | 5 | Done | Nov 28 |
 | 7 | B22 | As a payer, I want the message titled with the restaurant | E7 | Kaitlin; v1.7.0–1.7.1 | Should | 3 | Done | Dec 12 |
 | 8 | B24 | As a user, I want an arrow showing step 4 rows expand | E6 | Keslin; v1.7.0 | Should | 1 | Done | Dec 12 |
-| 9 | B32 | As a payer opening Send, I want Penny to stop covering "Back to start" | E6 | Review 1 (bug #31) | Must | 1 | Ready | Dec 12 |
-| 10 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20; Sprint 2 stretch | Should | 2 | Ready | Nov 28 |
+| 9 | B32 | As a payer opening Send, I want Penny to stop covering "Back to start" | E6 | Review 1 (bug #31) | Must | 1 | Done (v1.8.0) | Dec 12 |
+| 10 | B06 | As a friend, I want each breakdown line to add up to my total to the cent | E1 | Bug #20; Sprint 2 stretch | Should | 2 | Done (v1.8.0) | Nov 28 |
 | 11 | B04 | As an Android or Instagram user, I want the app to work when I open the link | E2 | Sprint 2 stretch | Must | 2 | Ready | Nov 28 |
 | 12 | B27 | As a friend in the group chat, I want my own "see what you had" link with my items and amount | E7 | Review 1 #1, Review 2, Lillian | Must | 5 | Backlog | Dec 12 |
 | 13 | B28 | As a friend on my page, I want "Pay Kaitlin $26.20 on Venmo" with the amount filled in | E4 | Review 2; all 5 testers | Must | 2 | Backlog | Dec 12 |
 | 14 | B16 | As the PM, I want privacy-friendly counts: visits, splits sent, link opens, friends who start their own split | E5 | Reviews 1 and 2 (moved up) | Must | 3 | Backlog | Nov 28 |
-| 15 | B30 | As a visitor, I want one solid purple primary button per screen | E6 | Reviews 1 and 2 | Should | 1 | Ready | Dec 12 |
+| 15 | B30 | As a visitor, I want one solid purple primary button per screen | E6 | Reviews 1 and 2 | Should | 1 | Done (v1.8.0) | Dec 12 |
 | 16 | B29 | As a payer, I want Send to show the preview and Share right away, with pay-back setup as one line | E7 | Review 1 #2; keep the app-link switch (Review 2) | Should | 3 | Backlog | Dec 12 |
 | 17 | B17 | As a payer, I want to share the split as a picture card | E1 | Decision #10; Review 2 (moved up) | Should | 5 | Backlog | Nov 28 |
 | 18 | B37 | As a payer who just sent, I want a Penny celebration, "You'll get $X back", and an add-to-home-screen offer | E7 | Review 2 | Should | 2 | Backlog | Dec 12 |

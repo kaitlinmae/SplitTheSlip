@@ -8,6 +8,7 @@ Every release from the first build to v1.0, newest first. Testers should reload 
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 1.8.0 | Dec 12 | **Quick fixes.** Primary buttons are solid purple with white text, and the top "Add receipt photo" turns quiet once a bill has items so Send is the one primary button (B30). Penny sits inside the Send screen instead of covering the page behind it (B32, bug #31). Each person's breakdown lines now add up exactly to their Items total (B06, bug #20) |
 | 1.7.1 | Dec 12 | Message keeps "The split is in!" and adds the tab name after it: "🧾 The split is in! Lou Malnati's tab: Kaitlin paid $124.02" |
 | 1.7.0 | Dec 12 | **Get paid back (Sprint 2: B15, B22, B24).** The Send step asks how friends should pay you back (Venmo and/or Zelle, saved on this phone) and adds "Pay me back" with a tappable Venmo link or your Zelle email/phone, only when you paid; it can be switched off per message. The message is titled with the restaurant ("🧾 Lou Malnati's tab: Kaitlin paid $124.02"), read from the receipt or typed. Step 4 rows show an arrow that turns when a breakdown opens |
 | 1.6.0 | Dec 12 | **Step 1 asks two questions.** "Who paid the bill?" (usually you; your name is remembered on this device and filled in on every new bill) and "Who's splitting it?". "Someone else paid" changes the payer for this bill only; tapping the payer's name edits it. No more stars on everyone (backlog B26, user feedback P3) |

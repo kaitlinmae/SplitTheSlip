@@ -61,8 +61,9 @@ section:nth-of-type(4) h2 .n{background:var(--sky)}
 button,input,select{font:inherit;color:inherit}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--chip);cursor:pointer;font-weight:500;transition:background .15s,filter .15s}
 .btn:hover{background:var(--rule)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center}
-.btn.primary:hover{background:var(--accent);filter:brightness(.96)}
+label.btn.scanbtn{display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--accent-text);color:var(--chip-on-ink);display:inline-flex;align-items:center}
+.btn.primary:hover{background:var(--accent-text);filter:brightness(1.08)}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap;flex:none}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -198,7 +199,7 @@ body.has-bar .wrap{padding-bottom:132px}
 .sheet .prose p{margin:12px 0 0;font-size:15px;line-height:1.5}
 .sheet .prose .ver{margin-top:16px;font-size:12px;color:var(--quiet)}
 .footlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.sheet .penny{position:absolute;right:56px;top:-46px}
+.sheet .penny{position:absolute;right:58px;top:6px;width:40px;height:51px}
 .sheet .btn.wide{width:100%;justify-content:center;margin-top:10px}
 .msg{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:14px;padding:12px 14px;font:14px/1.5 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
 .msg .lnk{color:var(--quiet)}
@@ -321,7 +322,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;font:13px "IBM Plex
   <div class="prose">
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.7.1</p>
+   <p class="ver">v1.8.0</p>
   </div>
  </div>
 </div>
@@ -398,6 +399,14 @@ function receiptCheck(s, r){
   const rt = s.receiptTotal; if(!(rt > 0)) return null;
   const pre = r.fullSub + (s.tax||0), best = [pre, r.grand].reduce((a,b)=>Math.abs(rt-b) < Math.abs(rt-a) ? b : a);
   const diff = rt - best; return {rt, diff: Math.abs(diff) <= 1 ? 0 : diff, beforeTip: best === pre && r.grand !== pre};
+}
+// Round one person's item shares so the lines add up exactly to their Items total (largest remainder).
+function lineCents(raw, total){
+  const fl = raw.map(Math.floor); let left = total - fl.reduce((a,b)=>a+b,0);
+  const order = raw.map((r,i)=>[r-Math.floor(r),i]);
+  if(left >= 0){ order.sort((a,b)=>b[0]-a[0]||a[1]-b[1]); for(let k=0; left>0 && order.length; k=(k+1)%order.length, left--) fl[order[k][1]]++; }
+  else { order.sort((a,b)=>a[0]-b[0]||a[1]-b[1]); for(let k=0; left<0 && order.length; k=(k+1)%order.length, left++) fl[order[k][1]]--; }
+  return fl;
 }
 // ===== CALC END =====
 
@@ -540,12 +549,14 @@ function renderTotals(){
   }
   const w = $('unassignedWarn'); w.hidden = !r.unassigned.length;
   w.textContent = r.unassigned.length ? `${r.unassigned.length} item${r.unassigned.length>1?'s':''} not assigned yet (${money(r.unassigned.reduce((a,i)=>a+i.price,0))}). Tap who had ${r.unassigned.length>1?'them':'it'}.` : '';
+  $('uploadBtn').classList.toggle('primary', !S.items.length);
   const unIds = new Set(r.unassigned.map(i=>i.id)); document.querySelectorAll('.item[data-id]').forEach(li=>li.classList.toggle('unassigned', unIds.has(li.dataset.id)));
   const payer = S.people.find(p=>p.id===S.payer);
   const openIds = new Set([...document.querySelectorAll('.stub[open]')].map(d=>d.dataset.id));
   $('results').innerHTML = r.rows.map(x=>{
     const isPayer = x.id===S.payer;
-    const lines = x.lines.map(l=>`<div><span>${esc(l.name)}${l.byCount?` <span class="muted">(${l.c} of ${l.k})</span>`:l.k>1?` <span class="muted">(${money(l.price)} ÷ ${l.k})</span>`:''}</span><span class="price">${money(Math.round(l.price*l.c/l.k))}</span></div>`).join('');
+    const cents = lineCents(x.lines.map(l=>l.price*l.c/l.k), x.items);
+    const lines = x.lines.map((l,i)=>`<div><span>${esc(l.name)}${l.byCount?` <span class="muted">(${l.c} of ${l.k})</span>`:l.k>1?` <span class="muted">(${money(l.price)} ÷ ${l.k})</span>`:''}</span><span class="price">${money(cents[i])}</span></div>`).join('');
     return `<details class="stub ${isPayer?'payer':''}" data-id="${esc(x.id)}" ${openIds.has(x.id)?'open':''}><summary><span class="who">${esc(x.name)}<small>${isPayer?'Paid the bill':payer?`Owes ${esc(payer.name)}`:'Share'}</small></span><span class="amt price">${money(x.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
       <div class="brk">${lines||'<div class="muted">No items assigned</div>'}
       <div class="muted"><span>Items</span><span class="price">${money(x.items)}</span></div>
