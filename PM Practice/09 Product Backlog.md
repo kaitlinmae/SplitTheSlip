@@ -60,7 +60,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 
 ## Shipped and removed
 
-**Shipped:** 17 stories, 40 points.
+**Shipped:** 18 stories, 42 points.
 
 | ID | Story | Points | Shipped |
 | --- | --- | --- | --- |
@@ -81,6 +81,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 | B45 | Design polish pass (colour jobs, step ✓, slim header, playful lines) | 5 | v1.9.0 (Sprint 3) |
 | B31 | First screen in thumb reach, example button, reader warms up early | 3 | v1.9.0 (Sprint 3) |
 | B37 | Send celebration and add-to-home-screen offer | 2 | v1.9.0 (Sprint 3) |
+| B48 | Copy pass from a UX writing audit (about 40 lines) | 2 | v1.10.0 |
 
 **Removed or merged on Dec 12 (Review 3):**
 
