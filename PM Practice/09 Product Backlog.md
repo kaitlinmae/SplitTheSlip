@@ -141,25 +141,27 @@ Learned: all 5 testers asked for a way to get paid back (answers B11, makes B15 
 
 **B16 · Usage counts** (3 points, Must)
 
-- [ ] The app sends anonymous counts to the scan server: welcome views, splits started, splits sent, personal links opened, and splits started by someone who arrived from a shared link
-- [ ] Stored as daily totals only: no names, items, amounts, IP addresses or device IDs
-- [ ] The example bill is counted separately
-- [ ] A stats link only you can open (secret key) shows the last 7 and 30 days
-- [ ] The Privacy sheet says what's counted, in one plain line
+- [x] The app sends anonymous counts to the scan server: welcome views, splits started, splits sent, personal links opened, and splits started by someone who arrived from a shared link
+- [x] Stored as daily totals only: no names, items, amounts, IP addresses or device IDs
+- [x] The example bill is counted separately
+- [x] A stats link only you can open (secret key) shows the last 7 and 30 days
+- [x] The Privacy sheet says what's counted, in one plain line
 
 **B27 · Each friend's own link** (5 points, Must)
 
-- [ ] Each friend's line in the message ends with their own link
-- [ ] The link holds only that friend's share (items, tax and tip, total), plus who paid and the tab name; nothing is stored on a server
-- [ ] Opening it shows a "Your share" page: Penny, tab name, who paid, their items and total, and "Split your own bill"
-- [ ] Under 500 characters for a 6-item share
+- [x] Each friend's line in the message ends with their own link
+- [x] The link holds only that friend's share (items, tax and tip, total), plus who paid and the tab name; nothing is stored on a server
+- [x] Opening it shows a "Your share" page: Penny, tab name, who paid, their items and total, and "Split your own bill"
+- [x] Under 500 characters for a 6-item share
 - [ ] Opens correctly in Safari, Chrome and the Instagram in-app browser
 
 **B28 · Pay in one tap** (2 points, Must)
 
-- [ ] With Venmo saved: "Pay Kaitlin $26.20 on Venmo" opens Venmo with the amount and a note filled in
-- [ ] With Zelle saved: the email or phone with a Copy button
+- [x] With Venmo saved: "Pay Kaitlin $26.20 on Venmo" opens Venmo with the amount and a note filled in
+- [x] With Zelle saved: the email or phone with a Copy button
 - [ ] Tested on a real iPhone and a real Android phone with the Venmo app
+
+**Built Dec 25 in v1.11.0** (ahead of the sprint start). 11 of 13 checks done. Left: paste the updated scan server into Cloudflare and add the `STATS_KEY` secret; then test a friend link and the Venmo button on a real iPhone and Android phone.
 
 **Carried over** (no points):
 
