@@ -23,3 +23,13 @@ Cloudflare dashboard (Worker → **Edit code** → **Deploy**). It is not deploy
 1. Claude Console → API Keys → Create key (same settings).
 2. Cloudflare → Worker → Settings → Variables and Secrets → edit `ANTHROPIC_API_KEY`.
 3. Delete the old key in the Console.
+
+## Usage counts (B16, v1.11.0)
+
+The same Worker also keeps anonymous usage counts:
+
+- `POST /count` with `{"e":"welcome"}` adds 1 to today's total for that event. Events: `welcome`, `start`, `sent`, `open` (a friend opened their link), `refstart` (a split started by someone who arrived from a shared link), `ex_start`, `ex_sent` (the example bill, kept apart).
+- Only daily totals are stored, in the same `SCANS` KV namespace, as `c:YYYY-MM-DD:event`. No names, items, amounts, IP addresses or device IDs.
+- `GET /stats?key=YOUR_STATS_KEY` shows today, 7 days and 30 days, plus the last 14 days.
+
+Setup: in the Worker's Settings → Variables and Secrets, add a **Secret** named `STATS_KEY` with any long password. Bookmark `https://splittheslip-scan.kaitlinfrani.workers.dev/stats?key=…` on your phone.
