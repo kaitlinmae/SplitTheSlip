@@ -56,7 +56,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 | 19 | B13 | As a big group, I want to tap a person and see and pick their items in one place | E3 | Roadmap (cut from 8 to 3) | Could | 3 | Backlog | Nov 28 |
 | 20 | B17 | As a payer, I want to share the split as a picture card | E7 | Decision #10; Review 2; only if B16 shows links aren't opened | Could | 5 | Backlog | Nov 28 |
 
-**Sprint 3, looks designed: shipped Dec 12 as v1.9.0** (B45, B31, B37, 10 points), built ahead of its dates without the rituals; its success test (3 new people tap the main button within 10 seconds, 2 call it polished) is still to run. **Sprint 4, one closed loop: planned Dec 13 for Dec 14–20** (see Sprint 4 plan): B16 counts, B27 personal link, B28 prefilled Venmo button (10 points). Success: one friend opens their link, pays, and starts their own split. **Then:** B42 saved groups, B29 slim Send, B44 recent splits and B38 mark paid. B17 only if B16 shows people aren't opening links. Test B28 on real iPhones and Androids.
+**Sprint 3, looks designed: shipped Dec 12 as v1.9.0** (B45, B31, B37, 10 points), built ahead of its dates without the rituals; its success test (3 new people tap the main button within 10 seconds, 2 call it polished) is still to run. **Sprint 4, one closed loop: re-planned for Dec 28 – Jan 3** (see Sprint 4 plan): B16 counts, B27 personal link, B28 prefilled Venmo button (10 points). Success: one friend opens their link, pays, and starts their own split. **Then:** B42 saved groups, B29 slim Send, B44 recent splits and B38 mark paid. B17 only if B16 shows people aren't opening links. Test B28 on real iPhones and Androids.
 
 ## Shipped and removed
 
@@ -135,9 +135,9 @@ Learned: all 5 testers asked for a way to get paid back (answers B11, makes B15 
 
 ## Sprint 4 plan
 
-**Sprint goal:** one closed loop. A friend opens their own link, pays you back in one tap, and you can see it happen in the numbers. **Dates:** Mon Dec 14 – Sun Dec 20. **Planned:** 10 points (B16, B27, B28), plus 2 carry-over tests with no points. **Planned on:** Sun Dec 13, the first sprint run with every ritual.
+**Sprint goal:** one closed loop. A friend opens their own link, pays you back in one tap, and you can see it happen in the numbers. **Dates:** Mon Dec 28 – Sun Jan 3 (first planned for Dec 14–20, paused over the holidays with nothing started; re-planned Dec 25 with the same goal and scope). **Planned:** 10 points (B16, B27, B28), plus 2 carry-over tests with no points. **Planned on:** Sun Dec 13, the first sprint run with every ritual.
 
-**Order of work:** B16 first, so link opens are counted from day one; then B27; then B28. Test the Venmo button on real phones by Wednesday.
+**Order of work:** B16 first, so link opens are counted from day one; then B27; then B28. Test the Venmo button on real phones by Wed Dec 30.
 
 **B16 · Usage counts** (3 points, Must)
 
@@ -168,11 +168,11 @@ Learned: all 5 testers asked for a way to get paid back (answers B11, makes B15 
 
 Not carried: B04's real-phone check (back to Ready), the home-screen offer check, and the Sprint 3 review write-up.
 
-**Success measure:** by Dec 20, at least one friend opens their link and pays through the Venmo button, and the counts show the link open.
+**Success measure:** by Jan 3, at least one friend opens their link and pays through the Venmo button, and the counts show the link open.
 
 **Daily check-in** (2 minutes, in your notes): finished yesterday, doing today, what's in the way.
 
-**Sprint review, Sun Dec 20:** demo the full loop with a tester, then show the week's counts. **Retro:** one thing to keep, one to change.
+**Sprint review, Sun Jan 3:** demo the full loop with a tester, then show the week's counts. **Retro:** one thing to keep, one to change.
 
 ## Definition of Ready and Done
 
