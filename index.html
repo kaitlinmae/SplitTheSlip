@@ -36,11 +36,11 @@
    COLOUR and TYPE: lavender-white background, white cards, pastel lavender/peach/mint/sky accents; DM Sans with tabular figures.
    LAYOUT: one centred column (max 520px): receipt, people, tax & tip, who owes what. */
 :root{color-scheme:light dark;
- --bg:#f7f4fb;--paper:#ffffff;--ink:#3a3646;--quiet:#6e6980;--rule:#ece8f2;--accent:#cdbdf3;--accent-ink:#2e2547;--accent-text:#7b5ccc;--chip:#f4f1f9;--sel:#e9e1fc;--lav:#e6ddfb;--peach:#ffe1d4;--mint:#d6f2e4;--sky:#d8e9fb;--good:#2f7350;--warn:#9a5f12;--warnbar:#e3b06a;--chip-on-ink:#fff;--err:#c0566b}
+ --bg:#f7f4fb;--paper:#ffffff;--ink:#3a3646;--quiet:#5f5a71;--rule:#ece8f2;--accent:#cdbdf3;--accent-ink:#2e2547;--accent-text:#7b5ccc;--chip:#f4f1f9;--sel:#e9e1fc;--lav:#e6ddfb;--peach:#ffe1d4;--mint:#d6f2e4;--sky:#d8e9fb;--good:#2f7350;--warn:#9a5f12;--warnbar:#e3b06a;--chip-on-ink:#fff;--err:#c0566b}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
- --bg:#17161c;--paper:#211f28;--ink:#ece8f4;--quiet:#a19cae;--rule:#322f3b;--accent:#7f6bc4;--accent-ink:#ffffff;--accent-text:#c4b3f5;--chip:#2a2732;--sel:#433a66;--lav:#3a3159;--peach:#4a3029;--mint:#24402f;--sky:#233648;--good:#8fdcb2;--warn:#f2c27d;--warnbar:#f2c27d;--chip-on-ink:#17161c;--err:#f29aa9}}
+ --bg:#17161c;--paper:#211f28;--ink:#ece8f4;--quiet:#b3aec0;--rule:#322f3b;--accent:#7f6bc4;--accent-ink:#ffffff;--accent-text:#c4b3f5;--chip:#2a2732;--sel:#433a66;--lav:#3a3159;--peach:#4a3029;--mint:#24402f;--sky:#233648;--good:#8fdcb2;--warn:#f2c27d;--warnbar:#f2c27d;--chip-on-ink:#17161c;--err:#f29aa9}}
 :root[data-theme=dark]{
- --bg:#17161c;--paper:#211f28;--ink:#ece8f4;--quiet:#a19cae;--rule:#322f3b;--accent:#7f6bc4;--accent-ink:#ffffff;--accent-text:#c4b3f5;--chip:#2a2732;--sel:#433a66;--lav:#3a3159;--peach:#4a3029;--mint:#24402f;--sky:#233648;--good:#8fdcb2;--warn:#f2c27d;--warnbar:#f2c27d;--chip-on-ink:#17161c;--err:#f29aa9}
+ --bg:#17161c;--paper:#211f28;--ink:#ece8f4;--quiet:#b3aec0;--rule:#322f3b;--accent:#7f6bc4;--accent-ink:#ffffff;--accent-text:#c4b3f5;--chip:#2a2732;--sel:#433a66;--lav:#3a3159;--peach:#4a3029;--mint:#24402f;--sky:#233648;--good:#8fdcb2;--warn:#f2c27d;--warnbar:#f2c27d;--chip-on-ink:#17161c;--err:#f29aa9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -53,7 +53,8 @@ h1 span{color:var(--accent-text)}
  box-shadow:0 1px 2px rgba(60,50,90,.04),0 10px 28px -18px rgba(60,50,90,.2)}
 h2{font-size:17px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:10px}
 h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lav);color:var(--ink);font-size:13px;font-weight:600;flex:none}
-h2 .n.done{background:var(--mint);color:var(--good);font-size:14px}
+h2 .n.done{background:var(--mint);color:var(--good);position:relative}
+h2 .n.done::after{content:"✓";position:absolute;right:-7px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--good);color:var(--paper);font-size:10px;line-height:16px;text-align:center;font-weight:700}
 /* Colour jobs: purple = tap this or selected · mint = done, settled, matches · peach/amber = check this · lavender = neutral */
 .hint{color:var(--quiet);font-size:14px;margin:0 0 14px}
 .mono,.price{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
@@ -296,13 +297,13 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <svg class="penny" viewBox="100 88 180 228" width="132" height="168" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><path d="M156 226 h68 v66 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7 l-8.5 -7 l-8.5 7z" fill="#fff" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><rect x="166" y="238" width="30" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="238" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="250" width="24" height="4" rx="2" fill="#d9cff5"/><rect x="204" y="250" width="10" height="4" rx="2" fill="#d9cff5"/><rect x="166" y="262" width="48" height="2" rx="1" fill="#b9a6ee"/><path d="M183 273 l5 5 l10 -10" fill="none" stroke="#3f8f66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="154" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="226" cy="252" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
   <p class="w-brand">Split the Slip</p>
   <h1 class="w-title">Split any bill <br>in 30 seconds</h1>
-  <p class="w-sub">Snap the receipt. Tap who had what. Send.</p>
+  <p class="w-sub">Take a photo of the receipt. Choose who had what. Send.</p>
  </div>
  <div class="w-actions">
   <label class="btn primary w-scan scanbtn" for="file" role="button" tabindex="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Add receipt photo</label>
-  <p class="w-hint">Take a photo or choose one from your library</p>
+  <p class="w-hint">Take a photo or choose one from your photos</p>
   <div class="w-alt"><button type="button" class="btn" id="wType">Type it in</button><button type="button" class="btn" id="wExample">See an example</button></div>
-  <p class="w-trust">free · no sign-up · nothing to download</p>
+  <p class="w-trust">Free · No account needed · Nothing to download</p>
  </div>
  <footer class="foot">© 2026 Kaitlin Mae Frani. All rights reserved. · <button type="button" class="footlink" data-privacy>Privacy</button></footer>
 </main>
@@ -318,7 +319,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
  </div>
  <button type="button" class="linkbtn" id="shBack" hidden>Not you? Pick your name</button>
  <button type="button" class="btn wide" id="shOwn">Split your own bill</button>
- <p class="share-foot">Made with Split the Slip · This page lives in the link. Nothing is saved anywhere.</p>
+ <p class="share-foot">Made with Split the Slip · We don’t keep this bill anywhere.</p>
 </main>
 <div class="wrap" id="app">
  <header>
@@ -357,7 +358,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
 
  <section class="slip" aria-labelledby="h-receipt">
   <h2 id="h-receipt"><span class="n" data-n="2">2</span>Receipt</h2>
-  <p class="hint">Tap who had what.</p>
+  <p class="hint">Tap the names of who ate each item.</p>
   <ul class="items" id="items"></ul>
   <div class="row" style="margin-top:10px"><button class="btn small" id="addItem" type="button">+ Add item</button><label class="linkbtn scanbtn" id="scanAgain" for="file" role="button" tabindex="0">Add another photo</label></div>
   <div class="check"><span>Subtotal</span><span class="price" id="subtotal">$0.00</span></div>
@@ -366,12 +367,12 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
 
  <section class="slip" aria-labelledby="h-tax">
   <h2 id="h-tax"><span class="n" data-n="3">3</span>Tax &amp; tip</h2>
-  <p class="hint">Even splits tax and tip equally. Proportional means you pay more if you ordered more.</p>
+  <p class="hint">Equal: everyone pays the same share. By what you ordered: order more, pay more. Only add a tip if the receipt shows one.</p>
   <div class="settings">
    <div class="setting"><label class="lbl" for="tax">Tax</label>
-    <div class="field"><input id="tax" class="price" inputmode="decimal" placeholder="0.00"><div class="seg" data-key="taxSplit"><button type="button" data-v="even">Even</button><button type="button" data-v="prop">Proportional</button></div></div></div>
+    <div class="field"><input id="tax" class="price" inputmode="decimal" placeholder="0.00"><div class="seg" data-key="taxSplit"><button type="button" data-v="even">Equal</button><button type="button" data-v="prop">By what you ordered</button></div></div></div>
    <div class="setting"><label class="lbl" for="tip">Tip</label>
-    <div class="field"><input id="tip" class="price" inputmode="decimal" placeholder="0"><div class="seg" data-key="tipMode"><button type="button" data-v="pct">%</button><button type="button" data-v="amt">$</button></div><div class="seg" data-key="tipSplit"><button type="button" data-v="even">Even</button><button type="button" data-v="prop">Proportional</button></div></div></div>
+    <div class="field"><input id="tip" class="price" inputmode="decimal" placeholder="0"><div class="seg" data-key="tipMode"><button type="button" data-v="pct">%</button><button type="button" data-v="amt">$</button></div><div class="seg" data-key="tipSplit"><button type="button" data-v="even">Equal</button><button type="button" data-v="prop">By what you ordered</button></div></div></div>
   </div>
   <p class="warnline" id="propNote" hidden>Tax and tip fill in as you tap names.</p>
   <div class="check"><span>Bill total</span><span class="price" id="grand">$0.00</span></div>
@@ -382,7 +383,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
 
  <section class="slip" aria-labelledby="h-res">
   <h2 id="h-res"><span class="n" data-n="4">4</span>Who owes what</h2>
-  <p class="hint">Tap a name to see the math.</p>
+  <p class="hint">Tap a name to see how we got this amount.</p>
   <div class="results" id="results"></div>
   <div class="row" style="margin-top:14px"><button class="btn primary" id="openSend" type="button">Send the split</button></div>
  </section>
@@ -399,7 +400,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>To learn what helps, the app counts visits and splits sent as daily totals. Never names, items or amounts.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.12.0</p>
+   <p class="ver">v1.13.0</p>
   </div>
  </div>
 </div>
@@ -408,8 +409,8 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <svg class="penny" viewBox="100 88 180 228" width="58" height="74" aria-hidden="true" focusable="false"><path d="M190 118 q-2 -16 10 -24 q4 14 -10 24z" fill="#9fd8b8" stroke="#5b45a8" stroke-width="2" stroke-linejoin="round"/><path d="M190 120 v8" stroke="#5b45a8" stroke-width="2" stroke-linecap="round"/><ellipse cx="160" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="220" cy="300" rx="20" ry="9" fill="#b9a6ee" stroke="#5b45a8" stroke-width="2"/><ellipse cx="190" cy="212" rx="82" ry="88" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="165" cy="186" r="5.5" fill="#2e2547"/><circle cx="215" cy="186" r="5.5" fill="#2e2547"/><circle cx="167" cy="184" r="1.6" fill="#fff"/><circle cx="217" cy="184" r="1.6" fill="#fff"/><path d="M179 204 q11 10 22 0" fill="none" stroke="#2e2547" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="150" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><ellipse cx="230" cy="204" rx="10" ry="5.5" fill="#f4a9bf" opacity="0.75"/><circle cx="270" cy="140" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/><circle cx="118" cy="250" r="13" fill="#cdbdf3" stroke="#5b45a8" stroke-width="2"/></svg>
   <div class="row" style="justify-content:space-between"><h2 id="sendTitle">Send the split</h2><button type="button" class="del" id="closeSend" aria-label="Close">×</button></div>
   <div class="sbody">
-  <label class="slab" for="placeName">Name the tab</label>
-  <input class="sin" id="placeName" placeholder="Restaurant (optional)" autocomplete="off" maxlength="40">
+  <label class="slab" for="placeName">Restaurant name</label>
+  <input class="sin" id="placeName" placeholder="Optional" autocomplete="off" maxlength="40">
   <p class="slab" id="payLab">Get paid back</p>
   <div class="payfields" role="group" aria-labelledby="payLab">
    <label class="payfield"><span>Venmo</span><input class="sin" id="payVenmo" placeholder="@username" autocomplete="off" autocapitalize="off" maxlength="40"></label>
@@ -422,7 +423,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   </div>
   <div class="sfoot">
   <button class="btn primary wide" id="shareBtn" type="button">Share to group chat</button>
-  <button class="btn wide" id="copyBtn" type="button">Copy</button>
+  <button class="btn wide" id="copyBtn" type="button">Copy message</button>
   <p class="copied" id="copied" aria-live="polite" style="margin:8px 0 0;text-align:center"></p>
   <div id="fallbackBox"></div>
   </div>
@@ -619,7 +620,7 @@ function renderPeople(){
   const payer = S.people.find(p=>p.id===S.payer), others = S.people.filter(p=>p.id!==S.payer);
   let h;
   if(payer && !payerMode){
-    h = `<div class="payrow"><span class="person payer"><button type="button" class="pname" data-act="editpayer" aria-label="${esc(payer.name)} paid the bill. Edit name">${esc(payer.name)}</button><span class="paidtag" role="img" aria-label="Paid the bill">★</span><button type="button" data-act="rmp" data-p="${payer.id}" aria-label="Remove ${esc(payer.name)}">×</button></span>`
+    h = `<div class="payrow"><span class="person payer"><button type="button" class="pname" data-act="editpayer" aria-label="${esc(payer.name)} paid the bill. Edit name">${esc(payer.name)}</button><span class="paidtag" role="img" aria-label="Paid the bill">★</span><button type="button" data-act="rmp" title="Remove" data-p="${payer.id}" aria-label="Remove ${esc(payer.name)}">×</button></span>`
       + `<button type="button" class="linkbtn" data-act="otherpaid">Someone else paid</button></div>`;
   } else {
     const mode = payerMode || (S.me || myName || S.sample ? 'other' : 'new');
@@ -627,10 +628,10 @@ function renderPeople(){
     const ph = mode==='other' ? 'Who paid?' : 'Your name';
     h = `<form class="addp" id="payerForm" data-mode="${payerMode==='edit'?'edit':mode}"><input id="payerName" value="${val}" placeholder="${ph}" autocomplete="off" maxlength="40" aria-label="${payerMode==='edit'?'Edit name':ph}"><button class="btn" type="submit">${payerMode==='edit'?'Save':'Done'}</button></form>`;
     const pickable = payerMode==='edit' ? [] : others;
-    if(pickable.length || payerMode) h += `<div class="paypick">${pickable.length?'Or pick someone:':''}${pickable.map(p=>`<button type="button" class="chip" data-act="pickpayer" data-p="${p.id}">${esc(p.name)}</button>`).join('')}${payerMode && payer?'<button type="button" class="linkbtn" data-act="cancelpayer">Cancel</button>':''}</div>`;
+    if(pickable.length || payerMode) h += `<div class="paypick">${pickable.length?'Or choose from the list:':''}${pickable.map(p=>`<button type="button" class="chip" data-act="pickpayer" data-p="${p.id}">${esc(p.name)}</button>`).join('')}${payerMode && payer?'<button type="button" class="linkbtn" data-act="cancelpayer">Cancel</button>':''}</div>`;
   }
   $('payerBox').innerHTML = h;
-  $('people').innerHTML = others.map(p=>`<span class="person"><span class="pn">${esc(p.name)}</span><button type="button" data-act="rmp" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || `<span class="status">${payer ? 'Just you so far. Who else ate?' : 'No one added yet.'}</span>`;
+  $('people').innerHTML = others.map(p=>`<span class="person"><span class="pn">${esc(p.name)}</span><button type="button" data-act="rmp" title="Remove" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || `<span class="status">${payer ? 'Just you so far. Who else ate?' : 'No one added yet.'}</span>`;
 }
 function renderSettings(){
   document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', S[g.dataset.key]===b.dataset.v)));
@@ -655,7 +656,7 @@ function groupData(payer, owing){
   const names = [], at = new Map(), idx = n => { if(!at.has(n)){ at.set(n, names.length); names.push(n); } return at.get(n); };
   const r = owing.map(x=>{
     const cents = lineCents(x.lines.map(l=>l.price*l.c/l.k), x.items);
-    return [cut(x.name,24), x.total, x.tax, x.tip, x.lines.map((l,j)=>{ const lab = l.byCount ? `${l.c} of ${l.k}` : l.k>1 ? `÷ ${l.k}` : ''; return lab ? [idx(cut(l.name,26)), cents[j], lab] : [idx(cut(l.name,26)), cents[j]]; })];
+    return [cut(x.name,24), x.total, x.tax, x.tip, x.lines.map((l,j)=>{ const lab = l.byCount ? `${l.c} of ${l.k}` : l.k>1 ? `shared by ${l.k}` : ''; return lab ? [idx(cut(l.name,26)), cents[j], lab] : [idx(cut(l.name,26)), cents[j]]; })];
   });
   const d = {v:2, t:cut(S.place||'',40), p:cut(payer.name,24), it:names, r};
   if(payer.id===S.me && payOn){ const v = venmoHandle(payInfo.venmo), z = String(payInfo.zelle||'').trim(); if(v) d.vm = v; if(z) d.z = cut(z,60); }
@@ -686,9 +687,9 @@ function showPick(g){
   if(g.r.length === 1) return showShare(personOf(g, 0), null);
   shareChrome(); window.scrollTo(0,0);
   const first = String(g.p).split(' ')[0];
-  document.title = `${g.t ? g.t + ' tab' : 'The split'} · Split the Slip`;
-  $('shK').textContent = g.t ? `${g.t} tab` : 'The split';
-  $('shH').textContent = 'Who are you?';
+  document.title = `${g.t ? g.t + ' bill' : 'The split'} · Split the Slip`;
+  $('shK').textContent = g.t ? `${g.t} bill` : 'The split';
+  $('shH').textContent = 'Find your name';
   $('shAmt').hidden = true; $('shPay').hidden = true; $('shBrkBox').hidden = true; $('shBack').hidden = true;
   $('shPick').hidden = false;
   $('shPick').innerHTML = `<p class="share-sub">${esc(first)} paid. Tap your name to see what you had.</p>` + g.r.map((x,i)=>`<button type="button" class="btn" data-i="${i}"><span>${esc(x[0])}</span><span>${money(x[1])}</span></button>`).join('');
@@ -705,7 +706,7 @@ function showShare(d, group){
   $('shBack').hidden = !group; $('shBack').onclick = group ? ()=>showPick(group) : null;
   const first = String(d.p).split(' ')[0];
   document.title = `${d.n}, you owe ${first} ${money(d.f)} · Split the Slip`;
-  $('shK').textContent = d.t ? `${d.t} tab` : 'Your share';
+  $('shK').textContent = d.t ? `${d.t} bill` : 'Your share';
   $('shH').textContent = `${d.n}, you owe ${first}`;
   $('shAmt').textContent = money(d.f);
   const amt = (d.f/100).toFixed(2), note = `${d.t ? d.t + ' · ' : ''}Split the Slip`;
@@ -719,12 +720,12 @@ function showShare(d, group){
   $('shZelle')?.addEventListener('click', async e=>{ const b = e.currentTarget; let ok = false; try{ await navigator.clipboard.writeText(d.z); ok = true; }catch(_){ ok = legacyCopy(d.z); } b.textContent = ok ? 'Copied' : 'Copy'; });
 }
 function buildMessage(r, payer, owing){
-  const intro = S.place ? `🧾 The split is in! ${S.place} tab:` : '🧾 The split is in!';
+  const intro = S.place ? `🧾 The split is in! ${S.place} bill:` : '🧾 The split is in!';
   const head = payer ? `${intro} ${payer.name} paid ${short(r.grand)}` : `${intro} ${short(r.grand)} total`;
   return [head,
     ...(payer ? owing : r.rows).map(x=>`${x.name}: ${short(x.total)}`),
     ...(r.unassigned.length?[`(${r.unassigned.length} item${r.unassigned.length>1?'s':''} unassigned)`]:[]),
-    ...(payer && owing.length ? ['', `See what you had + pay → ${groupLink(payer, owing)}`] : []),
+    ...(payer && owing.length ? ['', `Tap to see your share and pay (Split the Slip): ${groupLink(payer, owing)}`] : []),
     ...payLines(payer),
     ...(appLinkOn?[`Made with Split the Slip → ${APP_URL}/?r=1`]:[])
   ].join('\n').trim();
@@ -732,7 +733,7 @@ function buildMessage(r, payer, owing){
 function renderPreview(){
   const el = $('msgPreview'); if(!el) return;
   const lines = lastSummary.split('\n');
-  el.innerHTML = lines.map(l => l.startsWith('See what you had + pay → ') ? `<span class="lnk">See what you had + pay → link</span>` : l.startsWith('Made with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : /^(Pay me back|Venmo: |Zelle: )/.test(l) ? `<span class="pay">${esc(l)}</span>` : esc(l)).join('\n');
+  el.innerHTML = lines.map(l => l.startsWith('Tap to see your share and pay (Split the Slip): ') ? `<span class="lnk">Tap to see your share and pay (Split the Slip): link</span>` : l.startsWith('Made with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : /^(Pay me back|Venmo: |Zelle: )/.test(l) ? `<span class="pay">${esc(l)}</span>` : esc(l)).join('\n');
 }
 function renderTotals(){
   const r = compute(S);
@@ -743,7 +744,7 @@ function renderTotals(){
   if(rc){
     box.className = 'rcheck ' + (rc.diff ? 'off' : 'ok');
     const tipNote = rc.beforeTip ? ' before tip' : '';
-    box.innerHTML = `<span>Receipt says ${money(rc.rt)}${tipNote} · ${rc.diff === 0 ? '✓ Matches' : rc.diff > 0 ? `${money(rc.diff)} short. Check the tax or a missing item.` : `${money(-rc.diff)} over. Check for an extra item or a wrong price.`}</span><button type="button" class="linkbtn" id="rtEditBtn">Edit</button>`;
+    box.innerHTML = `<span>Receipt says ${money(rc.rt)}${tipNote} · ${rc.diff === 0 ? '✓ Matches' : rc.diff > 0 ? `${money(rc.diff)} less than the receipt. Check the tax or a missing item.` : `${money(-rc.diff)} more than the receipt. Check for an extra item or a wrong price.`}</span><button type="button" class="linkbtn" id="rtEditBtn">Edit</button>`;
   }
   const w = $('unassignedWarn'); w.hidden = !r.unassigned.length;
   w.textContent = r.unassigned.length ? `${r.unassigned.length} item${r.unassigned.length>1?'s':''} still need${r.unassigned.length>1?'':'s'} a name (${money(r.unassigned.reduce((a,i)=>a+i.price,0))})` : '';
@@ -754,12 +755,12 @@ function renderTotals(){
   $('results').innerHTML = r.rows.map(x=>{
     const isPayer = x.id===S.payer;
     const cents = lineCents(x.lines.map(l=>l.price*l.c/l.k), x.items);
-    const lines = x.lines.map((l,i)=>`<div><span>${esc(l.name)}${l.byCount?` <span class="muted">(${l.c} of ${l.k})</span>`:l.k>1?` <span class="muted">(${money(l.price)} ÷ ${l.k})</span>`:''}</span><span class="price">${money(cents[i])}</span></div>`).join('');
+    const lines = x.lines.map((l,i)=>`<div><span>${esc(l.name)}${l.byCount?` <span class="muted">(${l.c} of ${l.k})</span>`:l.k>1?` <span class="muted">(${money(l.price)} shared by ${l.k})</span>`:''}</span><span class="price">${money(cents[i])}</span></div>`).join('');
     return `<details class="stub ${isPayer?'payer':''}" data-id="${esc(x.id)}" ${openIds.has(x.id)?'open':''}><summary><span class="who">${esc(x.name)}<small>${isPayer?'Paid the bill':payer?`Owes ${esc(payer.name.split(' ')[0])}`:'Share'}</small></span><span class="amt price">${money(x.total)}</span><span class="chev" aria-hidden="true">›</span></summary>
       <div class="brk">${lines||'<div class="muted">No items assigned</div>'}
       <div class="muted"><span>Items</span><span class="price">${money(x.items)}</span></div>
-      <div class="muted"><span>Tax (${S.taxSplit==='prop'?'proportional':'even'})</span><span class="price">${money(x.tax)}</span></div>
-      <div class="muted"><span>Tip (${S.tipSplit==='prop'?'proportional':'even'})</span><span class="price">${money(x.tip)}</span></div>
+      <div class="muted"><span>Tax (${S.taxSplit==='prop'?'by what you ordered':'equal'})</span><span class="price">${money(x.tax)}</span></div>
+      <div class="muted"><span>Tip (${S.tipSplit==='prop'?'by what you ordered':'equal'})</span><span class="price">${money(x.tip)}</span></div>
       <div class="tot"><span>Total</span><span class="price">${money(x.total)}</span></div></div></details>`;
   }).join('') || '<p class="status">Add people to see the split.</p>';
   const owing = r.rows.filter(x=>x.id!==S.payer);
@@ -773,9 +774,9 @@ function renderTotals(){
   }
   $('propNote').hidden = !(nU && S.people.length && ((S.taxSplit==='prop' && S.tax) || (S.tipSplit==='prop' && r.tip)));
   const canSend = !!lastSummary && !nU && owing.length > 0;
-  const step = (id, ok) => { const n = document.querySelector(`#${id} .n`); if(!n) return; n.classList.toggle('done', !!ok); n.textContent = ok ? '✓' : n.dataset.n; n.setAttribute('aria-label', ok ? `Step ${n.dataset.n}, done` : `Step ${n.dataset.n}`); };
+  const step = (id, ok) => { const n = document.querySelector(`#${id} .n`); if(!n) return; n.classList.toggle('done', !!ok); n.textContent = n.dataset.n; n.setAttribute('aria-label', ok ? `Step ${n.dataset.n}, done` : `Step ${n.dataset.n}`); };
   step('h-people', payer && S.people.length > 1); step('h-receipt', S.items.length && !nU); step('h-tax', S.items.length && !nU && !(rc && rc.diff)); step('h-res', canSend);
-  const waitLabel = nU ? `${nU} item${nU>1?'s':''} to go` : '';
+  const waitLabel = nU ? `${nU} item${nU>1?'s':''} left` : '';
   $('openSend').disabled = !canSend; $('openSend').textContent = waitLabel || 'Send the split';
   $('barSend').disabled = !canSend; $('barSend').textContent = waitLabel || 'Send';
   // sticky who-owes-what bar
@@ -788,7 +789,7 @@ function renderTotals(){
       : (payer && shown.length >= 3) ? `${shown.length} friends owe ${owedTo} ${money(shown.reduce((a,x)=>a+x.total,0))}`
       : shown.map(x=>`${x.name} ${money(x.total)}`).join(' · ');
     const oneLeft = nU===1 && tidyName(r.unassigned[0].name);
-    $('oweSub').textContent = oneLeft ? `Who had the ${oneLeft.length>28 ? oneLeft.slice(0,27)+'…' : oneLeft}? 👀` : nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Add who paid in step 1';
+    $('oweSub').textContent = oneLeft ? `Who had the ${oneLeft.length>28 ? oneLeft.slice(0,27)+'…' : oneLeft}?` : nU ? `${nU} item${nU>1?'s':''} left to assign` : payer ? `${payer.name} paid ${money(r.grand)}` : 'Add who paid in step 1';
   }
   // "Back to start" shows until the visitor starts a bill of their own (example, or a blank bill)
   $('exampleBanner').hidden = !S.sample;
@@ -1275,7 +1276,7 @@ function turn180(c){
   const x=o.getContext('2d'); x.translate(c.width,c.height); x.rotate(Math.PI); x.drawImage(c,0,0); return o;
 }
 async function readWithOcr(file, opt={}){
-  status('Warming up… first time takes a sec');
+  status('Getting ready… the first time takes a few seconds');
   const T = await loadTesseract();
   status('Straightening it out…');
   await new Promise(r=>setTimeout(r,30));
@@ -1291,11 +1292,11 @@ async function readWithOcr(file, opt={}){
     const getFull = async()=> full || (full = await prepForOcr(file, false));
     const tries = [
       ['', async()=>{ const q=await getMasked(); return rotateCanvas(q.c,q.a); }],
-      ['Tilting it a little…', async()=>{ const q=await getMasked(); return turn180(rotateCanvas(q.c,q.a)); }],
-      ['Tilting it a little…', async()=>{ const q=await getMasked(); return rotateCanvas(q.c,q.a+90); }],
-      ['Tilting it a little…', async()=>{ const q=await getMasked(); return rotateCanvas(q.c,q.a-90); }],
-      ['Tilting it a little…', async()=>{ const q=await getFull(); return rotateCanvas(q.c,q.a); }],
-      ['Tilting it a little…', async()=>{ const q=await getFull(); return turn180(rotateCanvas(q.c,q.a)); }]];
+      ['Turning the photo…', async()=>{ const q=await getMasked(); return turn180(rotateCanvas(q.c,q.a)); }],
+      ['Turning the photo…', async()=>{ const q=await getMasked(); return rotateCanvas(q.c,q.a+90); }],
+      ['Turning the photo…', async()=>{ const q=await getMasked(); return rotateCanvas(q.c,q.a-90); }],
+      ['Turning the photo…', async()=>{ const q=await getFull(); return rotateCanvas(q.c,q.a); }],
+      ['Turning the photo…', async()=>{ const q=await getFull(); return turn180(rotateCanvas(q.c,q.a)); }]];
     for(let t=0;t<tries.length;t++){
       if(tries[t][0]) status(tries[t][0]);
       const cv = await tries[t][1]();
@@ -1386,9 +1387,9 @@ async function applyScan(data, usedOcr, opt={}){
   const gapNote = !taxC && gap > 1 && Math.abs(gap - tipC) > 1 ? ` The receipt total is ${money(gap)} more than the items. If that’s tax, enter it in Tax & tip.` : '';
   const noTax = taxC ? '' : ((tipC||tipPctR) ? ' No tax listed, so tax is $0.' : ' No tax or tip listed, so both are $0.') + gapNote;
   if(sub && Math.abs(sub-itemsSum)<=1){
-    $('scanCheer').innerHTML = PENNY_CHEER + `<div><b>Got all ${items.length} ✓</b><small>Matches the ${money(sub)} subtotal</small></div>`;
+    $('scanCheer').innerHTML = PENNY_CHEER + `<div><b>Found all ${items.length} item${items.length===1?'':'s'} ✓</b><small>Matches the ${money(sub)} subtotal</small></div>`;
     $('scanCheer').hidden = false;
-    status((noTax + (usedOcr?' Quick look: names and prices right?':'')).trim());
+    status((noTax + (usedOcr?' Please check the names and prices.':'')).trim());
   }
   else status(`Found ${items.length} item${items.length===1?'':'s'}.` + noTax + (tot && Math.abs(tot-printed)>1 ? ` Receipt total ${money(tot)} vs ${money(printed)} here — some items may be missing or misread.` : usedOcr ? ' Photo reading can slip up, so check each name and price.' : ' Check them against the receipt.'), !!(tot && Math.abs(tot-printed)>1));
   if(tipNote) $('scanStatus').textContent += tipNote;
