@@ -249,6 +249,12 @@ body.has-bar .wrap{padding-bottom:132px}
 .share-brk summary::-webkit-details-marker{display:none}
 .share-brk summary::after{content:"⌄";float:right;color:var(--quiet)}
 .share-brk[open] summary::after{content:"⌃"}
+.share-pick{display:flex;flex-direction:column;gap:10px;margin:16px 0 4px}
+.share-pick[hidden],.share-amt[hidden],.share-brk[hidden],.share-pay[hidden]{display:none}
+.share-pick .btn{display:flex;width:100%;justify-content:space-between;gap:12px;padding:0 18px;min-height:52px;font-size:16px}
+.share-pick .btn span:last-child{font-variant-numeric:tabular-nums;color:var(--quiet)}
+.share-sub{margin:6px 0 0;color:var(--quiet);font-size:14.5px}
+#shBack{align-self:center}
 .share-foot{margin:0;text-align:center;color:var(--quiet);font-size:13px}
 .sheet .btn.wide{width:100%;justify-content:center;margin-top:10px}
 .msg{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:14px;padding:12px 14px;font:14px/1.5 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
@@ -306,9 +312,11 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
   <p class="share-k" id="shK"></p>
   <h1 class="share-h" id="shH"></h1>
   <p class="share-amt" id="shAmt"></p>
+  <div class="share-pick" id="shPick" hidden></div>
   <div class="share-pay" id="shPay"></div>
-  <details class="share-brk" open><summary>What you had</summary><div class="brk" id="shBrk"></div></details>
+  <details class="share-brk" id="shBrkBox" open><summary>What you had</summary><div class="brk" id="shBrk"></div></details>
  </div>
+ <button type="button" class="linkbtn" id="shBack" hidden>Not you? Pick your name</button>
  <button type="button" class="btn wide" id="shOwn">Split your own bill</button>
  <p class="share-foot">Made with Split the Slip · This page lives in the link. Nothing is saved anywhere.</p>
 </main>
@@ -391,7 +399,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>To learn what helps, the app counts visits and splits sent as daily totals. Never names, items or amounts.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.11.0</p>
+   <p class="ver">v1.12.0</p>
   </div>
  </div>
 </div>
@@ -635,19 +643,66 @@ const short = c => c%100===0 ? (c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString
 const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64u = s => decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 const cut = (s, n) => { s = tidyName(s); return s.length > n ? s.slice(0, n-1) + '…' : s; };
-function shareLink(x, payer){
-  const cents = lineCents(x.lines.map(l=>l.price*l.c/l.k), x.items);
-  const d = {v:1, t:cut(S.place||'',40), p:cut(payer.name,24), n:cut(x.name,24), f:x.total, x:x.tax, g:x.tip,
-    i:x.lines.map((l,j)=>[cut(l.name,26), cents[j], l.byCount ? `${l.c} of ${l.k}` : l.k>1 ? `÷ ${l.k}` : ''])};
+// ---- B49: one group link for the whole table. Everyone's share is packed into the part after "#" (never sent to a server),
+// shared items are listed once, and the browser's built-in compression keeps it short. Friends tap their name. ----
+const b64uBytes = u8 => { let s=''; for(const x of u8) s+=String.fromCharCode(x); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const bytesB64u = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), ch=>ch.charCodeAt(0));
+const canZip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+async function zip(str){ const cs = new CompressionStream('deflate-raw'), w = cs.writable.getWriter(); w.write(new TextEncoder().encode(str)); w.close(); return b64uBytes(new Uint8Array(await new Response(cs.readable).arrayBuffer())); }
+async function unzip(b){ const ds = new DecompressionStream('deflate-raw'), w = ds.writable.getWriter(); w.write(bytesB64u(b)); w.close(); return new Response(ds.readable).text(); }
+let zCache = {json:'', link:'', pending:''};
+function groupData(payer, owing){
+  const names = [], at = new Map(), idx = n => { if(!at.has(n)){ at.set(n, names.length); names.push(n); } return at.get(n); };
+  const r = owing.map(x=>{
+    const cents = lineCents(x.lines.map(l=>l.price*l.c/l.k), x.items);
+    return [cut(x.name,24), x.total, x.tax, x.tip, x.lines.map((l,j)=>{ const lab = l.byCount ? `${l.c} of ${l.k}` : l.k>1 ? `÷ ${l.k}` : ''; return lab ? [idx(cut(l.name,26)), cents[j], lab] : [idx(cut(l.name,26)), cents[j]]; })];
+  });
+  const d = {v:2, t:cut(S.place||'',40), p:cut(payer.name,24), it:names, r};
   if(payer.id===S.me && payOn){ const v = venmoHandle(payInfo.venmo), z = String(payInfo.zelle||'').trim(); if(v) d.vm = v; if(z) d.z = cut(z,60); }
-  return `${APP_URL}/#s=${b64u(JSON.stringify(d))}`;
+  return d;
+}
+function groupLink(payer, owing){
+  const json = JSON.stringify(groupData(payer, owing));
+  if(zCache.json === json && zCache.link) return zCache.link;
+  const plain = `${APP_URL}/#g=j${b64u(json)}`;
+  if(canZip && zCache.pending !== json){
+    zCache.pending = json;
+    zip(json).then(z=>{ if(zCache.pending !== json) return; const zl = `${APP_URL}/#g=z${z}`; zCache = {json, link: zl.length < plain.length ? zl : plain, pending:''}; renderTotals(); }).catch(()=>{});
+  }
+  return plain;
+}
+async function readGroupLink(){
+  const m = location.hash.match(/^#g=([jz])([A-Za-z0-9_-]+)$/); if(!m) return null;
+  try{ const d = JSON.parse(m[1]==='z' ? await unzip(m[2]) : unb64u(m[2])); return d && d.v===2 && d.p && Array.isArray(d.r) && d.r.length && Array.isArray(d.it) ? d : null; }catch(_){ return null; }
+}
+const personOf = (g, i) => { const [n,f,x,tip,lines] = g.r[i]; return {v:1, t:g.t, p:g.p, n, f, x, g:tip, i:lines.map(([ii,c,l])=>[g.it[ii]||'', c, l||'']), vm:g.vm, z:g.z}; };
+function shareChrome(){
+  $('welcome').hidden = true; $('app').hidden = true; $('owebar').hidden = true; document.body.classList.remove('has-bar'); $('share').hidden = false;
+  const pen = document.querySelector('.welcome .penny');
+  if(pen && !document.querySelector('.share-penny svg')){ const c = pen.cloneNode(true); c.setAttribute('class','share-svg'); c.removeAttribute('width'); c.removeAttribute('height'); document.querySelector('.share-penny').appendChild(c); }
+  $('shOwn').onclick = ()=>{ location.href = location.pathname + '?r=1'; };
+}
+function showPick(g){
+  if(g.r.length === 1) return showShare(personOf(g, 0), null);
+  shareChrome(); window.scrollTo(0,0);
+  const first = String(g.p).split(' ')[0];
+  document.title = `${g.t ? g.t + ' tab' : 'The split'} · Split the Slip`;
+  $('shK').textContent = g.t ? `${g.t} tab` : 'The split';
+  $('shH').textContent = 'Who are you?';
+  $('shAmt').hidden = true; $('shPay').hidden = true; $('shBrkBox').hidden = true; $('shBack').hidden = true;
+  $('shPick').hidden = false;
+  $('shPick').innerHTML = `<p class="share-sub">${esc(first)} paid. Tap your name to see what you had.</p>` + g.r.map((x,i)=>`<button type="button" class="btn" data-i="${i}"><span>${esc(x[0])}</span><span>${money(x[1])}</span></button>`).join('');
+  $('shPick').querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click', ()=>showShare(personOf(g, +b.dataset.i), g)));
+  $('shPick').querySelector('button')?.focus({preventScroll:true});
 }
 function readShareLink(){
   const m = location.hash.match(/^#s=([A-Za-z0-9_-]+)$/); if(!m) return null;
   try{ const d = JSON.parse(unb64u(m[1])); return d && d.v===1 && typeof d.f==='number' && d.n && d.p ? d : null; }catch(_){ return null; }
 }
-function showShare(d){
-  $('welcome').hidden = true; $('app').hidden = true; $('owebar').hidden = true; document.body.classList.remove('has-bar'); $('share').hidden = false;
+function showShare(d, group){
+  shareChrome(); window.scrollTo(0,0);
+  $('shPick').hidden = true; $('shAmt').hidden = false; $('shPay').hidden = false; $('shBrkBox').hidden = false;
+  $('shBack').hidden = !group; $('shBack').onclick = group ? ()=>showPick(group) : null;
   const first = String(d.p).split(' ')[0];
   document.title = `${d.n}, you owe ${first} ${money(d.f)} · Split the Slip`;
   $('shK').textContent = d.t ? `${d.t} tab` : 'Your share';
@@ -661,17 +716,15 @@ function showShare(d){
   $('shPay').innerHTML = pay;
   $('shBrk').innerHTML = (d.i||[]).map(([n,c,l])=>`<div><span>${esc(n)}${l?` <span class="muted">(${esc(l)})</span>`:''}</span><span class="price">${money(c)}</span></div>`).join('')
     + (d.x ? `<div class="muted"><span>Tax</span><span class="price">${money(d.x)}</span></div>` : '') + (d.g ? `<div class="muted"><span>Tip</span><span class="price">${money(d.g)}</span></div>` : '') + `<div class="tot"><span>Total</span><span class="price">${money(d.f)}</span></div>`;
-  const pen = document.querySelector('.welcome .penny');
-  if(pen && !document.querySelector('.share-penny svg')){ const c = pen.cloneNode(true); c.setAttribute('class','share-svg'); c.removeAttribute('width'); c.removeAttribute('height'); document.querySelector('.share-penny').appendChild(c); }
   $('shZelle')?.addEventListener('click', async e=>{ const b = e.currentTarget; let ok = false; try{ await navigator.clipboard.writeText(d.z); ok = true; }catch(_){ ok = legacyCopy(d.z); } b.textContent = ok ? 'Copied' : 'Copy'; });
-  $('shOwn').onclick = ()=>{ location.href = location.pathname + '?r=1'; };
 }
 function buildMessage(r, payer, owing){
   const intro = S.place ? `🧾 The split is in! ${S.place} tab:` : '🧾 The split is in!';
   const head = payer ? `${intro} ${payer.name} paid ${short(r.grand)}` : `${intro} ${short(r.grand)} total`;
   return [head,
-    ...(payer ? owing.map(x=>`${x.name}: ${short(x.total)} → ${shareLink(x, payer)}`) : r.rows.map(x=>`${x.name}: ${short(x.total)}`)),
+    ...(payer ? owing : r.rows).map(x=>`${x.name}: ${short(x.total)}`),
     ...(r.unassigned.length?[`(${r.unassigned.length} item${r.unassigned.length>1?'s':''} unassigned)`]:[]),
+    ...(payer && owing.length ? ['', `See what you had + pay → ${groupLink(payer, owing)}`] : []),
     ...payLines(payer),
     ...(appLinkOn?[`Made with Split the Slip → ${APP_URL}/?r=1`]:[])
   ].join('\n').trim();
@@ -679,7 +732,7 @@ function buildMessage(r, payer, owing){
 function renderPreview(){
   const el = $('msgPreview'); if(!el) return;
   const lines = lastSummary.split('\n');
-  el.innerHTML = lines.map(l => / → https?:\/\/\S+#s=/.test(l) ? `${esc(l.replace(/ → https?:\/\/\S+$/,''))} <span class="lnk">→ their link</span>` : l.startsWith('Made with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : /^(Pay me back|Venmo: |Zelle: )/.test(l) ? `<span class="pay">${esc(l)}</span>` : esc(l)).join('\n');
+  el.innerHTML = lines.map(l => l.startsWith('See what you had + pay → ') ? `<span class="lnk">See what you had + pay → link</span>` : l.startsWith('Made with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : /^(Pay me back|Venmo: |Zelle: )/.test(l) ? `<span class="pay">${esc(l)}</span>` : esc(l)).join('\n');
 }
 function renderTotals(){
   const r = compute(S);
@@ -1401,10 +1454,18 @@ $('file').addEventListener('change', async e=>{
   }finally{ scanning=false; $('file').disabled=false; btns.forEach(b=>{ b.style.pointerEvents=''; b.removeAttribute('aria-disabled'); }); }
 });
 
-const shared = readShareLink();
-if(!shared && isFresh(S)){ if(S.sample) S = BLANK(); showWelcome(); }
+const hasLink = /^#(s|g)=/.test(location.hash);
+if(hasLink) $('app').hidden = true;   // a friend's link: don't flash the app while it opens
+else if(isFresh(S)){ if(S.sample) S = BLANK(); showWelcome(); }
 try{ renderAll(); }catch(e){ loadFailed = true; S = BLANK(); renderAll(); status('Couldn’t load your last bill, so this is a fresh one.', true); }
-if(shared){ showShare(shared); track('open'); } else track('welcome');
+if(hasLink){
+  (async ()=>{
+    const one = readShareLink(), group = one ? null : await readGroupLink();   // old one-person links (v1.11) still open
+    if(one){ showShare(one, null); track('open'); }
+    else if(group){ showPick(group); track('open'); }
+    else { $('app').hidden = false; if(isFresh(S)){ if(S.sample) S = BLANK(); showWelcome(); } renderAll(); track('welcome'); }
+  })();
+} else track('welcome');
 }
 </script>
 </body>
