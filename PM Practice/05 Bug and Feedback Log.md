@@ -6,10 +6,12 @@ Every issue found through owner testing and the release review, with its root ca
 
 ## Issues
 
-42 of 45 issues are fixed, 1 is open (#19, screen readers, backlog B07), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), 32–43 from a visual regression pass on Dec 12, 44 from in-app browser testing (B04), and 45 from a question about splitting for a friend.
+44 of 47 issues are fixed, 1 is open (#19, screen readers, backlog B07), and 2 reports turned out not to be bugs. Issues 1–2 come from the Nov 24 build, 3–20 from Nov 26 testing and review, 21–31 from real receipts and tester feedback (Nov 27 – Dec 12), 32–43 from a visual regression pass on Dec 12, 44 from in-app browser testing (B04), 45 from a question about splitting for a friend, and 46–47 from a real dinner at Chili's (Dec 26).
 
 | # | Issue | Root cause | Fix | Severity | Status |
 | --- | --- | --- | --- | --- | --- |
+| 47 | The "$5.00 each" note under a counted item showed $0.00 until something else changed | The note wasn't redrawn when the price was typed | Note refreshes as you type the price (v1.13.1) | Low | Fixed |
+| 46 | Chili's "3 For Me" was read as 3 items, so it needed three taps of counts | Any name starting with 2–20 counted as a quantity, with no way to say no | Menu-style names ("3 For Me", "2 for $25", "3 Cheese Pizza", "7 Layer Dip", "6 pc Wings") are one item; a "Not 3 items?" link turns counts off for any item (v1.13.1) | Medium | Fixed |
 | 45 | Splitting for a friend: if the app didn't know who you were, it said "You'll get $X back" and added your Venmo to a bill someone else paid | When "you" wasn't set, the app assumed you paid | "You" and pay-back info only when the app knows you're the payer (v1.9.1) | Medium | Fixed |
 | 44 | Inside Instagram, Copy made you select and copy the message by hand | In-app browsers block the modern clipboard and have no share sheet | Second copy method tried first; the hand-copy box only shows if both are blocked, pre-selected (v1.8.2) | Medium | Fixed |
 | 43 | On iPhone SE, the tab-name box slides under the Send title when scrolling, with no divider | The scrolling area has no top edge | Divider appears under the title once the Send screen scrolls (v1.8.3) | Low | Fixed |

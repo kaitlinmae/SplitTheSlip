@@ -413,3 +413,11 @@ test('breakdown lines add up to each person\'s items total (bug #20)', () => {
   assert.deepEqual(lineCents([216.67, 216.67], 432), [216, 216]);
   assert.deepEqual(lineCents([216.67], 216), [216]);   // global rounding gave this person the smaller cent
 });
+
+test('menu names that start with a number are one item (Chili\'s "3 For Me")', () => {
+  for (const name of ['3 For Me', '2 for $25', '2 For 1 Margaritas', '3 Cheese Pizza', '7 Layer Dip', '2 Person Platter', '4 Meat Combo', '2 Egg Breakfast', '6 pc Wings', '12 ct Nuggets'])
+    assert.equal(qtyOf({ name }), 0, name);
+  for (const [name, q] of [['3 Al Pastor Tacos', 3], ['2 Beers', 2], ['2x Iced Tea', 2], ['4 Eggs', 4], ['3 Cheeseburgers', 3]])
+    assert.equal(qtyOf({ name }), q, name);
+  assert.equal(qtyOf({ name: '3 Al Pastor Tacos', noQty: true }), 0, 'Not 3 items? override');
+});

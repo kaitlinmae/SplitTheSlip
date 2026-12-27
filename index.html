@@ -109,6 +109,7 @@ label.linkbtn{display:inline-flex;align-items:center;font-size:14px}
 .del::after,.chip.qty .st::after,.person button:not(.pname)::after,.rcheck .linkbtn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 .chip.qty .st,.person button:not(.pname),.rcheck .linkbtn{position:relative}
 .chip.qty .st{flex:none}
+.qfix{font-size:13px;min-height:28px;padding:0 4px;margin-left:2px}
 .chip.qty{max-width:100%}
 .chip.qty .qn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip.qty .n{min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
@@ -400,7 +401,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>To learn what helps, the app counts visits and splits sent as daily totals. Never names, items or amounts.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.13.0</p>
+   <p class="ver">v1.13.1</p>
   </div>
  </div>
 </div>
@@ -449,8 +450,12 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
 // "3 Al Pastor Tacos" -> 3. Items with a quantity of 2+ are split by count (who repeats a person per unit),
 // unless shared evenly with Everyone. "12 oz Steak" is a size, not a quantity.
 function qtyOf(it){
-  const m = /^\s*(\d{1,2})\s*[x×]?\s+(\S+)/i.exec(it.name||''); if(!m) return 0;
-  if(/^(oz|lb|lbs|g|kg|ml|cl|l|in|inch|pc|pcs|piece|pieces|"|')\b/i.test(m[2])) return 0;
+  if(it.noQty) return 0;   // the person said "Not 3 items?"
+  const m = /^\s*(\d{1,2})\s*([x×])?\s+(\S+)/i.exec(it.name||''); if(!m) return 0;
+  if(/^(oz|lb|lbs|g|kg|ml|cl|l|in|inch|pc|pcs|piece|pieces|pk|pack|ct|count|"|')\b/i.test(m[3])) return 0;
+  // Menu names that start with a number but are one dish: "3 For Me", "2 for $25", "3 Cheese Pizza", "7 Layer Dip", "2 Person Platter".
+  // "2x ..." is always a count.
+  if(!m[2] && /^(for|way|ways|person|people|ppl|course|courses|layer|cheese|meat|meats|bean|topping|toppings|egg|item|items|flavor|flavors)\b/i.test(m[3])) return 0;
   const q = +m[1]; return q >= 2 && q <= 20 ? q : 0;
 }
 function alloc(raw, total){
@@ -530,7 +535,7 @@ function normalize(s){
   if(!s || typeof s!=='object' || !Array.isArray(s.items)) return BLANK();
   const b = BLANK(); s = {...b, ...s};
   s.people = (Array.isArray(s.people)?s.people:[]).filter(p=>p && typeof p.id==='string' && typeof p.name==='string');
-  s.items = s.items.filter(i=>i && typeof i.id==='string').map(i=>({id:i.id, name:typeof i.name==='string'?i.name:'', price:Number.isFinite(i.price)?Math.round(i.price):0, who:Array.isArray(i.who)?i.who.filter(x=>typeof x==='string'):[], ...(i.shared?{shared:true}:{})}));
+  s.items = s.items.filter(i=>i && typeof i.id==='string').map(i=>({id:i.id, name:typeof i.name==='string'?i.name:'', price:Number.isFinite(i.price)?Math.round(i.price):0, who:Array.isArray(i.who)?i.who.filter(x=>typeof x==='string'):[], ...(i.noQty?{noQty:true}:{}), ...(i.shared?{shared:true}:{})}));
   for(const k of ['tax','tipAmt']) s[k] = Number.isFinite(s[k]) ? Math.max(0,Math.round(s[k])) : 0;
   s.tipPct = Number.isFinite(s.tipPct) ? Math.min(100,Math.max(0,s.tipPct)) : b.tipPct;
   if(!['pct','amt'].includes(s.tipMode)) s.tipMode = b.tipMode;
@@ -597,7 +602,7 @@ function itemChips(it){
       + (S.people.length>1 ? `<button type="button" class="chip everyone" data-act="everyone" data-item="${it.id}" aria-pressed="${all}" aria-label="Everyone had ${esc(it.name||'this item')}">Everyone</button>` : '');
     const used = it.shared ? 0 : who.length, left = q - used, each = q ? money(Math.round(it.price/q)) + ' each' : '';
     const qnote = !q || !S.people.length ? '' : it.shared ? `<span class="qnote">Shared evenly · ${each}</span>`
-      : used === 0 ? `<span class="qnote">Tap who had them · ${each}</span>`
+      : used === 0 ? `<span class="qnote">Tap who had them · ${each}</span><button type="button" class="linkbtn qfix" data-act="noqty" data-item="${it.id}">Not ${q} items?</button>`
       : left > 0 ? `<span class="qnote warn">${left} of ${q} left · ${each}</span>`
       : left < 0 ? `<span class="qnote warn">That’s ${q-left}, but there were only ${q}.</span>`
       : `<span class="qnote ok">✓ All ${q} assigned · ${each}</span>`;
@@ -803,6 +808,7 @@ document.addEventListener('click', e=>{
   const act=b.dataset.act;
   if(act==='del' || act==='rmp') touch();   // tapping names/Everyone/★ just explores; removing things makes it your bill
   if(act==='assign'){ const it=S.items.find(i=>i.id===b.dataset.item); const p=b.dataset.p; it.who = it.who.includes(p)? it.who.filter(x=>x!==p) : [...it.who,p]; b.setAttribute('aria-pressed', it.who.includes(p)); renderItemsKeepFocus(b); }
+  if(act==='noqty'){ const it=S.items.find(i=>i.id===b.dataset.item); it.noQty=true; it.shared=false; it.who=[...new Set(it.who)]; renderAll(); document.querySelector(`.item[data-id="${it.id}"] .chip`)?.focus(); return; }
   if(act==='qadd' || act==='qplus' || act==='qminus'){ const it=S.items.find(i=>i.id===b.dataset.item), p=b.dataset.p;
     if(it.shared){ it.shared=false; it.who=[]; }
     if(act==='qminus'){ const k=it.who.lastIndexOf(p); if(k>=0) it.who.splice(k,1); } else it.who.push(p);
@@ -824,7 +830,7 @@ function renderItemsKeepFocus(btn){ const sel=`[data-item="${btn.dataset.item}"]
 $('items').addEventListener('input', e=>{
   const li=e.target.closest('.item'); const it=li && S.items.find(i=>i.id===li.dataset.id); if(!it) return; touch();
   if(e.target.dataset.f==='name'){ if(/\n/.test(e.target.value)) e.target.value = e.target.value.replace(/\s*\n\s*/g,' '); it.name = e.target.value; fitName(e.target); }
-  if(e.target.dataset.f==='price') it.price = toCents(e.target.value);
+  if(e.target.dataset.f==='price'){ it.price = toCents(e.target.value); if(qtyOf(it)){ const ch = li.querySelector('.chips'); if(ch) ch.outerHTML = itemChips(it); } }
   renderTotals(); save();
 });
 $('items').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('textarea.iname')){ e.preventDefault(); e.target.blur(); } });
