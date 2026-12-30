@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  Split the Slip
+  Copyright (c) 2026 Kaitlin Mae Frani. All rights reserved.
+  Use of this code is governed by the LICENSE file in this repository.
+
+  The friend link. Chat apps read this page to draw the "See your share and pay" card.
+  The bill itself is after the # in the link: browsers never send that part to any server,
+  so chat apps and GitHub never see it. This page just hands the link to the app.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>See your share and pay · Split the Slip</title>
+<meta name="description" content="Tap your name to see what you had.">
+<meta name="theme-color" content="#7b5ccc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Split the Slip">
+<meta property="og:title" content="See your share and pay">
+<meta property="og:description" content="Tap your name to see what you had.">
+<meta property="og:url" content="https://kaitlinmae.github.io/SplitTheSlip/s/">
+<meta property="og:image" content="https://kaitlinmae.github.io/SplitTheSlip/og-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Penny, the Split the Slip mascot, holding a receipt next to the words See your share and pay">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>location.replace('../' + location.search + location.hash);</script>
+<style>body{font:17px/1.5 system-ui,sans-serif;background:#f7f4fb;color:#3a3646;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#7b5ccc;font-weight:600}</style>
+</head>
+<body>
+<p>Opening your share… <a id="go" href="../">Tap here if nothing happens</a></p>
+<script>document.getElementById('go').href = '../' + location.search + location.hash;</script>
+</body>
+</html>

@@ -60,7 +60,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 
 ## Shipped and removed
 
-**Shipped:** 20 stories, 47 points.
+**Shipped:** 21 stories, 49 points.
 
 | ID | Story | Points | Shipped |
 | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ Ranked top to bottom; Priority uses MoSCoW. Re-ranked Dec 12 after the Sprint 1 
 | B48 | Copy pass from a UX writing audit (about 40 lines) | 2 | v1.10.0 |
 | B49 | One group link with a name picker, instead of a link per friend | 3 | v1.12.0 (added to Sprint 4 on Dec 26) |
 | B50 | Plain-language pass for older and second-language users | 2 | v1.13.0 |
+| B51 | Share link shows as a "See your share and pay" card | 2 | v1.14.0 |
 
 **Removed or merged on Dec 12 (Review 3):**
 

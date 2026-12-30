@@ -257,6 +257,10 @@ body.has-bar .wrap{padding-bottom:132px}
 .share-pick .btn span:last-child{font-variant-numeric:tabular-nums;color:var(--quiet)}
 .share-sub{margin:6px 0 0;color:var(--quiet);font-size:14.5px}
 #shBack{align-self:center}
+.pcard{display:block;margin-top:10px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--paper);white-space:normal}
+.pcard::before{content:"";display:block;aspect-ratio:1200/630;background:var(--lav) url(og-share.png) center/cover no-repeat}
+.pcard b{display:block;padding:8px 12px 0;font-size:14px;font-weight:600}
+.pcard small{display:block;padding:2px 12px 9px;color:var(--quiet);font-size:12px}
 .share-foot{margin:0;text-align:center;color:var(--quiet);font-size:13px}
 .sheet .btn.wide{width:100%;justify-content:center;margin-top:10px}
 .msg{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:14px;padding:12px 14px;font:14px/1.5 "DM Sans",system-ui,sans-serif;margin:14px 0 4px}
@@ -401,7 +405,7 @@ textarea.fallback{width:100%;min-height:120px;margin-top:8px;padding:10px 12px;b
    <p>No account needed. Your bill is saved only on this device.</p>
    <p>To learn what helps, the app counts visits and splits sent as daily totals. Never names, items or amounts.</p>
    <p>Receipts are read right on your phone. If one is hard to read, the photo is sent securely to Claude (by Anthropic) for a second look. Split the Slip doesn’t keep it.</p>
-   <p class="ver">v1.13.1</p>
+   <p class="ver">v1.14.0</p>
   </div>
  </div>
 </div>
@@ -644,6 +648,15 @@ function renderSettings(){
   if(document.activeElement!==$('tip')) $('tip').value = S.tipMode==='pct' ? (S.tipPct||'') : (S.tipAmt ? (S.tipAmt/100).toFixed(2) : '');
 }
 let lastSummary = '';
+// The friend link travels on its own line. Share sends it separately as {url}, so chat apps draw the
+// "See your share and pay" card (from /s/) instead of showing the long address; Copy keeps it as text.
+const LINK_LEAD = 'Tap to see your share and pay (Split the Slip): ';
+function shareParts(){
+  const lines = lastSummary.split('\n'), i = lines.findIndex(l=>l.startsWith(LINK_LEAD));
+  if(i < 0) return {text: lastSummary};
+  const url = lines[i].slice(LINK_LEAD.length); lines.splice(i, 1);
+  return {text: lines.join('\n').replace(/\n{3,}/g, '\n\n').trim(), url};
+}
 const short = c => c%100===0 ? (c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US') : money(c);
 // ---- B27: each friend's own link. Their share is packed into the part after "#", which browsers never send to a server. ----
 const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -670,10 +683,10 @@ function groupData(payer, owing){
 function groupLink(payer, owing){
   const json = JSON.stringify(groupData(payer, owing));
   if(zCache.json === json && zCache.link) return zCache.link;
-  const plain = `${APP_URL}/#g=j${b64u(json)}`;
+  const plain = `${APP_URL}/s/#g=j${b64u(json)}`;
   if(canZip && zCache.pending !== json){
     zCache.pending = json;
-    zip(json).then(z=>{ if(zCache.pending !== json) return; const zl = `${APP_URL}/#g=z${z}`; zCache = {json, link: zl.length < plain.length ? zl : plain, pending:''}; renderTotals(); }).catch(()=>{});
+    zip(json).then(z=>{ if(zCache.pending !== json) return; const zl = `${APP_URL}/s/#g=z${z}`; zCache = {json, link: zl.length < plain.length ? zl : plain, pending:''}; renderTotals(); }).catch(()=>{});
   }
   return plain;
 }
@@ -730,15 +743,17 @@ function buildMessage(r, payer, owing){
   return [head,
     ...(payer ? owing : r.rows).map(x=>`${x.name}: ${short(x.total)}`),
     ...(r.unassigned.length?[`(${r.unassigned.length} item${r.unassigned.length>1?'s':''} unassigned)`]:[]),
-    ...(payer && owing.length ? ['', `Tap to see your share and pay (Split the Slip): ${groupLink(payer, owing)}`] : []),
+    ...(payer && owing.length ? ['', LINK_LEAD + groupLink(payer, owing)] : []),
     ...payLines(payer),
     ...(appLinkOn?[`Made with Split the Slip → ${APP_URL}/?r=1`]:[])
   ].join('\n').trim();
 }
 function renderPreview(){
   const el = $('msgPreview'); if(!el) return;
-  const lines = lastSummary.split('\n');
-  el.innerHTML = lines.map(l => l.startsWith('Tap to see your share and pay (Split the Slip): ') ? `<span class="lnk">Tap to see your share and pay (Split the Slip): link</span>` : l.startsWith('Made with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : /^(Pay me back|Venmo: |Zelle: )/.test(l) ? `<span class="pay">${esc(l)}</span>` : esc(l)).join('\n');
+  const asCard = !!navigator.share && lastSummary.includes(LINK_LEAD);
+  const lines = (asCard ? shareParts().text : lastSummary).split('\n');
+  const card = asCard ? `<span class="pcard" aria-label="Link card: See your share and pay"><b>See your share and pay</b><small>Tap your name to see what you had · kaitlinmae.github.io</small></span>` : '';
+  el.innerHTML = lines.map(l => l.startsWith(LINK_LEAD) ? `<span class="lnk">${esc(LINK_LEAD)}link</span>` : l.startsWith('Made with Split the Slip') ? `<span class="lnk">${esc(l)}</span>` : /^(Pay me back|Venmo: |Zelle: )/.test(l) ? `<span class="pay">${esc(l)}</span>` : esc(l)).join('\n') + card;
 }
 function renderTotals(){
   const r = compute(S);
@@ -959,7 +974,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('privacyShee
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('sendSheet').hidden) closeSheet(); });
 $('copyBtn').addEventListener('click', copyMessage);
 $('shareBtn').addEventListener('click', async ()=>{
-  try{ await navigator.share({text: lastSummary}); celebrate('share'); }
+  try{ await navigator.share(shareParts()); celebrate('share'); }
   catch(e){ if(!e || e.name!=='AbortError') copyMessage(); }
 });
 function renderPayHint(){
